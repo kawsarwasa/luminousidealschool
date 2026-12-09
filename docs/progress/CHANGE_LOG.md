@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-09 — M04-05 output specification checkpoint
+
+- Owner approved 51 output IDs (15 OUT, 12 SUM, 10 TBL, 8 AO, 6 RPT), 24 SC-OR rules, 24 SC-OT tests, 8 SC-OF findings and report design/filter specification.
+- Added `docs/modules/M04_School_Configuration/05_Output_Specification.md`; tracker 5/10 approved. M04-06 proposal authorized, not approved.
+- Preserved scope, calculation/permission/version constraints and unresolved dependencies; documentation only, no source changes or runtime tests.
+
 ## 2026-12-09 — M04-04 input specification checkpoint
 
 - Owner approved 80 logical IDs (47 SC baseline, 13 SC-FLT, 8 SC-X, 12 SC-A), 30 SC-IV rules, 25 SC-IT tests, 8 SC-IF findings, conditional fields and security.
