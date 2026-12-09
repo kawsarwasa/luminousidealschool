@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-09 — M04-08 database mapping Revision 02 and original design protection checkpoint
+
+- Owner approved 22 table designs, 7 columns, 2 nullable changes, 84 input IDs, 51 output traceability, 24 constraints, 16 index candidates, 30 rules, 32 DB tests, ERD/transaction/security; 15 DP rules and 10 DP tests.
+- Added `docs/modules/M04_School_Configuration/08_Database_Mapping.md`; updated architecture ARCH-013 and master prompt to supersede emerald branding with original index.html/dashboard.html design; historical specs retained, latest policy controls. Tracker 8/10 approved; M04-09 proposal authorized only.
+- Documentation-only: source/logo/assets untouched; no actual DB/migrations/visual/runtime tests. Remaining cross-module decisions retained.
+
 ## 2026-12-09 — M04-07 module integration checkpoint
 
 - Owner approved 26 module mappings, 15 SC-INT contracts, 16 SC-EVT families, 14 event fields, 12 SC-REQ/12 SC-RES fields, 9 response statuses, 51 output traceability, 30 SC-IR rules, 24 SC-ITG tests and 10 SC-IG findings.
