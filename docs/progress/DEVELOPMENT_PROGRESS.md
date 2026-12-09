@@ -22,7 +22,8 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - M05-06 Business Rules approved: 100 rules, 12 decisions, 40 tests, 10 findings; lifecycle, role/scope, approval, last-admin, password recovery, TOTP/MFA, sessions, audit/report security and atomic integration. Checkpoint: docs/modules/M05_User_Permission_Management/06_Business_Rules.md.
 - M05-07 Module Integration approved: 26 module mappings, 16 contracts, 16 event families, 14 envelope fields, 12 request/12 response fields, 10 statuses, 52 output mappings, 30 rules, 30 tests, 12 findings, existing contracts/shared events/design. Checkpoint: docs/modules/M05_User_Permission_Management/07_Module_Integration.md.
 - M05-08 Database Mapping approved: 21 objects (19 physical + 2 derived views), 5 new tables, 25 columns, 3 definition changes, 71 input/52 output mappings, 28 constraints, 18 indexes, 30 rules, 34 tests, 12 dependency decisions, grant-specific scope/revision/atomic shared infrastructure and design. Checkpoint: docs/modules/M05_User_Permission_Management/08_Database_Mapping.md.
-- Current module: M05 — User & Permission Management; M05-09 UI/UX Wireframe proposal authorized, not approved.
+- M05-09 UI/UX Wireframe approved: 18 wireframes, 73 sections, 5 navigation groups, 12 dialogs, 71 inputs, 52 outputs, 24 components, 25 UX rules, 32 tests, 6 findings, responsive/common states and original effective CSS reconciliation. Checkpoint: docs/modules/M05_User_Permission_Management/09_UI_UX_Wireframe.md. Architecture and master prompt design references reconciled.
+- Current module: M05 — User & Permission Management; M05-10 Final Documentation proposal authorized, not accepted.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -31,7 +32,7 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M02 | Content Management System | Final specification accepted | Not verified / pending |
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
 | M04 | School Configuration | Final specification accepted (10/10) | Not verified / pending |
-| M05 | User & Permission Management | M05-08 approved; M05-09 proposal authorized (8/10 approved) | Not verified / pending |
+| M05 | User & Permission Management | M05-09 approved; M05-10 proposal authorized (9/10 approved) | Not verified / pending |
 | M06 | Student Management | Pending | Not verified / pending |
 | M07 | Teacher Management | Pending | Not verified / pending |
 | M08 | Employee Management | Pending | Not verified / pending |
@@ -74,7 +75,7 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-09 UI/UX Wireframe | Approved; documentation checkpoint |
 | M04-10 Final Documentation | Accepted; documentation checkpoint |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-09 UI/UX Wireframe for review; do not persist it as approved or begin M05-10 before explicit approval.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-10 Final Documentation for review; do not persist it as accepted or begin M06 before explicit acceptance.
 
 ## M05 step tracker
 
@@ -88,5 +89,5 @@ Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-
 | M05-06 Business Rules | Approved; documentation checkpoint |
 | M05-07 Module Integration | Approved; documentation checkpoint |
 | M05-08 Database Mapping | Approved; documentation checkpoint |
-| M05-09 UI/UX Wireframe | Proposal authorized; awaiting content approval |
-| M05-10 Final Documentation | Pending |
+| M05-09 UI/UX Wireframe | Approved; documentation checkpoint |
+| M05-10 Final Documentation | Proposal authorized; awaiting final acceptance |

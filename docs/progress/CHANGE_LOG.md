@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-09 — M05-09 UI/UX and original CSS reference reconciliation
+
+- Owner approved 18 wireframes, 73 sections, five navigation groups, 12 dialogs, 71 inputs, 52 outputs, 24 component mappings, 25 UX rules, 32 tests, six findings, responsive/common states and original design. Added `docs/modules/M05_User_Permission_Management/09_UI_UX_Wireframe.md`.
+- Updated `docs/master/ARCHITECTURE_V1.0.md` and `docs/master/School_AI_Master_Prompt.txt` only in design reference paragraph to reflect actual later CSS overrides and complete cascade, not a new theme. Original HTML/assets unchanged.
+- M05 9/10 approved; M05-10 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M05-08 database mapping checkpoint
 
 - Owner approved 21 objects (19 physical, 2 views), five new tables, 25 added columns, three definition changes, 71 inputs including UP-X-023, 52 outputs, 28 constraints, 18 index candidates, 30 rules, 34 tests, 12 dependency decisions, ERD, grant scope, atomic revision/shared infrastructure and original design. Added `docs/modules/M05_User_Permission_Management/08_Database_Mapping.md`.
