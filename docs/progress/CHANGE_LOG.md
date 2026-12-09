@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05 final specification accepted
+
+- Owner accepted M05-10 Final Specification V1.0, all nine checkpoints, 14 reconciliations, original design and carry-forward dependencies. Added `docs/modules/M05_User_Permission_Management/10_Final_Specification_V1.0.md`.
+- M05 requirements 10/10; 5/27 accepted (18.52%), 22 remaining. M06-01 Function List proposal authorized only. 234 planned M05 tests and 10 project-wide design tests, none executed. No source/asset edits, migration or implementation.
+
 ## 2026-12-09 — M05-09 UI/UX and original CSS reference reconciliation
 
 - Owner approved 18 wireframes, 73 sections, five navigation groups, 12 dialogs, 71 inputs, 52 outputs, 24 component mappings, 25 UX rules, 32 tests, six findings, responsive/common states and original design. Added `docs/modules/M05_User_Permission_Management/09_UI_UX_Wireframe.md`.
