@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-06 business rules checkpoint
+
+- Owner approved 100 business rules, 12 decisions, 40 tests, 10 findings, account lifecycle, dynamic roles, scoped permission, approval/last-admin, recovery/TOTP, sessions, audit/report security, atomic integration and design. Added `docs/modules/M05_User_Permission_Management/06_Business_Rules.md`.
+- M05 6/10 approved; M05-07 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M05-05 output specification checkpoint
 
 - Owner approved 52 outputs, calculation/security, page/dialog mappings, five reports, 30 output rules, 28 tests, 10 findings, source mapping, cross-module consistency and original design. Added `docs/modules/M05_User_Permission_Management/05_Output_Specification.md`.

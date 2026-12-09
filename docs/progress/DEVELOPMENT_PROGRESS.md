@@ -19,7 +19,8 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - M05-03 Page Structure approved: 18 pages, 73 sections, 16 filter/context controls, 18 baseline placements, 12 dialog structures, 20 filter rules, 24 tests, 8 findings, common states/security/design. Checkpoint: docs/modules/M05_User_Permission_Management/03_Page_Structure.md.
 - M05-04 Input Specification approved: 70 IDs (18 baseline + 22 additional + 16 filter/context + 14 automatic), 18 page/12 dialog mappings, password/MFA/role/scope security, 36 rules, 32 tests, 10 findings, preliminary storage and original design. Checkpoint: docs/modules/M05_User_Permission_Management/04_Input_Specification.md.
 - M05-05 Output Specification approved: 52 output IDs (18+8+9+12+5), calculation/security, 18 page/12 dialog mappings, 30 rules, 28 tests, 10 findings, source mapping and original design. Checkpoint: docs/modules/M05_User_Permission_Management/05_Output_Specification.md.
-- Current module: M05 — User & Permission Management; M05-06 Business Rules proposal authorized, not approved.
+- M05-06 Business Rules approved: 100 rules, 12 decisions, 40 tests, 10 findings; lifecycle, role/scope, approval, last-admin, password recovery, TOTP/MFA, sessions, audit/report security and atomic integration. Checkpoint: docs/modules/M05_User_Permission_Management/06_Business_Rules.md.
+- Current module: M05 — User & Permission Management; M05-07 Module Integration proposal authorized, not approved.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -28,7 +29,7 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M02 | Content Management System | Final specification accepted | Not verified / pending |
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
 | M04 | School Configuration | Final specification accepted (10/10) | Not verified / pending |
-| M05 | User & Permission Management | M05-05 approved; M05-06 proposal authorized (5/10 approved) | Not verified / pending |
+| M05 | User & Permission Management | M05-06 approved; M05-07 proposal authorized (6/10 approved) | Not verified / pending |
 | M06 | Student Management | Pending | Not verified / pending |
 | M07 | Teacher Management | Pending | Not verified / pending |
 | M08 | Employee Management | Pending | Not verified / pending |
@@ -71,7 +72,7 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-09 UI/UX Wireframe | Approved; documentation checkpoint |
 | M04-10 Final Documentation | Accepted; documentation checkpoint |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-06 Business Rules for review; do not persist it as approved or begin M05-07 before explicit approval.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-07 Module Integration for review; do not persist it as approved or begin M05-08 before explicit approval.
 
 ## M05 step tracker
 
@@ -82,8 +83,8 @@ Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-
 | M05-03 Page Structure & Filter Applicability | Approved; documentation checkpoint |
 | M05-04 Input Specification | Approved; documentation checkpoint |
 | M05-05 Output Specification | Approved; documentation checkpoint |
-| M05-06 Business Rules | Proposal authorized; awaiting content approval |
-| M05-07 Module Integration | Pending |
+| M05-06 Business Rules | Approved; documentation checkpoint |
+| M05-07 Module Integration | Proposal authorized; awaiting content approval |
 | M05-08 Database Mapping | Pending |
 | M05-09 UI/UX Wireframe | Pending |
 | M05-10 Final Documentation | Pending |
