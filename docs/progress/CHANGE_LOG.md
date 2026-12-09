@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-09 — M04-07 module integration checkpoint
+
+- Owner approved 26 module mappings, 15 SC-INT contracts, 16 SC-EVT families, 14 event fields, 12 SC-REQ/12 SC-RES fields, 9 response statuses, 51 output traceability, 30 SC-IR rules, 24 SC-ITG tests and 10 SC-IG findings.
+- Added `docs/modules/M04_School_Configuration/07_Module_Integration.md`; tracker 7/10 approved. M04-08 proposal authorized, not approved.
+- Preserved M01–M03 compatibility, version/security and outstanding event/schema decisions; documentation only, no source or runtime changes.
+
 ## 2026-12-09 — M04-06 business rules checkpoint
 
 - Owner approved 110 SC-BR rules, 40 SC-BT tests, 12 SC-DEC decisions, 8 SC-BF findings, readiness, approval matrix, version and security.
