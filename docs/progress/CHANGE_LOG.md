@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M04-09 UI/UX wireframe checkpoint
+
+- Owner approved 15 wireframes, 70 sections, 9 navigation groups, 10 dialogs, 84 input placements, 51 outputs, 22 components, 25 SC-UXR rules and 30 SC-UT tests; responsive layout and original design protection.
+- Added `docs/modules/M04_School_Configuration/09_UI_UX_Wireframe.md`; tracker 9/10 approved. M04-10 proposal authorized only. Conceptual illustrations documented as textual layouts; no runtime/browser tests or source changes.
+
 ## 2026-12-09 — M04-08 database mapping Revision 02 and original design protection checkpoint
 
 - Owner approved 22 table designs, 7 columns, 2 nullable changes, 84 input IDs, 51 output traceability, 24 constraints, 16 index candidates, 30 rules, 32 DB tests, ERD/transaction/security; 15 DP rules and 10 DP tests.
