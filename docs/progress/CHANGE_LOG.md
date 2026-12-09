@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-03 page structure checkpoint
+
+- Owner approved 18 pages, 73 sections, 16 controls, 18 baseline placements, 12 dialogs, 20 filter rules, 24 tests, 8 findings, common states/security/original design. Added `docs/modules/M05_User_Permission_Management/03_Page_Structure.md`.
+- M05 3/10 approved; M05-04 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migrations or runtime testing.
+
 ## 2026-12-09 — M05-02 page inventory checkpoint
 
 - Owner approved 18 logical pages, 38 function mappings, 5 admin navigation groups, 12 dialogs, 14 page acceptance criteria, routes/file ownership/security/original design. Added `docs/modules/M05_User_Permission_Management/02_Page_Inventory.md`.
