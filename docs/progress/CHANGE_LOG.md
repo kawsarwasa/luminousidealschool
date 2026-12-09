@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M06-01 function list checkpoint
+
+- Owner approved 40 functions, 12 findings, permanent identity, guardian relationships, year-wise enrollment, rolls/subjects, Excel import, historical preservation, account/admission/promotion integration, security and original design. Added `docs/modules/M06_Student_Management/01_Function_List.md`.
+- M06 1/10 approved; M06-02 proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M05 final specification accepted
 
 - Owner accepted M05-10 Final Specification V1.0, all nine checkpoints, 14 reconciliations, original design and carry-forward dependencies. Added `docs/modules/M05_User_Permission_Management/10_Final_Specification_V1.0.md`.
