@@ -1,5 +1,13 @@
 # Project Change Log
 
+## 2026-12-09 — Per-step documentation policy and M04-01
+
+- Owner approved the new GitHub documentation checkpoint after every explicitly approved step, superseding final-only pushes. ARCH-015 updated; all other architecture rules retained.
+- Updated the AI Master Prompt to honor the standing documentation-only push authorization, resume from the current tracker, and reconcile M16 with the already approved Printable ID Card decision.
+- Recorded M04-01 approval: SCF-001–030 and SC-DF-001–010 in `docs/modules/M04_School_Configuration/01_Function_List.md`.
+- Updated progress: M01–M03 accepted; M04 1/10 steps approved; M04-02 Page Inventory proposed and awaiting approval. No M04-02 approved file created.
+- Documentation only. No changes to index.html, dashboard.html, logo, other assets, source code, database or migrations. No runtime tests executed.
+
 ## 2026-12-09 — Documentation milestone: M01–M03
 
 - Archive the original combined Master SRS V3.0, Master Database Design V1.0 and Roadmap in master/School_Management_Master_Plan.md; retain its review-draft status for unreviewed modules.

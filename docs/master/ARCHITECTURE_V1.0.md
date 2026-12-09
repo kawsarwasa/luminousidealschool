@@ -99,8 +99,19 @@ Typical app: __init__.py, apps.py, models.py, forms.py, views.py, urls.py, servi
 | ARCH-012 | Keep Git commit history of approved changes. |
 | ARCH-013 | Preserve the approved dashboard theme, logo and design. |
 | ARCH-014 | Present proposed file/folder list before each step. |
-| ARCH-015 | Push approved implementation only after testing; approved final documentation may be pushed at its own milestone. |
+| ARCH-015 | Push each explicitly approved documentation step as a separate Markdown file with tracker and change log updates; push approved implementation only after testing. |
 
 ## Approval gate
 
 Before each step present scope, functions, inputs, outputs, database implications, design, integrations, files and acceptance tests. Wait for explicit APPROVE STEP before implementation; report actual results, then wait for ACCEPT STEP before proceeding. Follow the master prompt and latest accepted module specifications. No source changes or migrations in this documentation commit.
+
+## Per-step documentation push policy — owner approved 2026-12-09
+
+This policy supersedes the earlier final-documentation-only push cadence. ARCH-001–014 remain unchanged; ARCH-015 is revised as above. Save each explicitly approved requirements/design step as a separate Markdown file in GitHub immediately after approval, before advancing to the next step. This is standing authorization for documentation-only commits within the approved scope; no separate push confirmation is required for these approved step documents. Unapproved proposals must not be recorded as approved. Do not implement code during Phase 00.
+
+Use docs/modules/Mxx_Module_Name/ with stable filenames:
+01_Function_List.md, 02_Page_Inventory.md, 03_Page_Structure.md, 04_Input_Specification.md, 05_Output_Specification.md, 06_Business_Rules.md, 07_Module_Integration.md, 08_Database_Mapping.md, 09_UI_UX_Wireframe.md, 10_Final_Specification_V1.0.md.
+
+Each file records step ID, revision, owner approval, stable IDs, approved decisions, unresolved dependencies and source references. Preserve existing accepted M01–M03 final documents. Do not backfill missing historical step files by guessing. Keep DEVELOPMENT_PROGRESS.md and CHANGE_LOG.md updated in the same commit. GitHub is the authoritative record of approved project decisions; preserve superseded decisions in Git history and document precedence explicitly.
+
+Before committing, read current branch and existing files, verify scope and approvals, check for secrets and accidental changes. Commit only approved documentation. Use non-force updates, verify the resulting branch head and diff, report commit SHA and links. If write or verification fails, report the actual outcome; do not silently move on. Existing index.html, dashboard.html, logo, assets and application code must remain untouched during documentation pushes. Implementation commits still require explicit approval and actual testing; no destructive changes, migrations or deployment are authorized by this policy.
