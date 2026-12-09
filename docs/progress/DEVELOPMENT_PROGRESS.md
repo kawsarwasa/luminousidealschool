@@ -17,7 +17,8 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - M05-01 Function List approved: 38 functions, 12 dependency findings, dynamic roles and object-level scope, single/multi-user approval, security, module integration and original design protection. Checkpoint: docs/modules/M05_User_Permission_Management/01_Function_List.md.
 - M05-02 Page Inventory approved: 18 pages, 38 function mappings, 5 admin navigation groups, 12 dialogs, 14 acceptance criteria, routes/file ownership/security/design. Checkpoint: docs/modules/M05_User_Permission_Management/02_Page_Inventory.md.
 - M05-03 Page Structure approved: 18 pages, 73 sections, 16 filter/context controls, 18 baseline placements, 12 dialog structures, 20 filter rules, 24 tests, 8 findings, common states/security/design. Checkpoint: docs/modules/M05_User_Permission_Management/03_Page_Structure.md.
-- Current module: M05 — User & Permission Management; M05-04 Input Specification proposal authorized, not approved.
+- M05-04 Input Specification approved: 70 IDs (18 baseline + 22 additional + 16 filter/context + 14 automatic), 18 page/12 dialog mappings, password/MFA/role/scope security, 36 rules, 32 tests, 10 findings, preliminary storage and original design. Checkpoint: docs/modules/M05_User_Permission_Management/04_Input_Specification.md.
+- Current module: M05 — User & Permission Management; M05-05 Output Specification proposal authorized, not approved.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -26,7 +27,7 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M02 | Content Management System | Final specification accepted | Not verified / pending |
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
 | M04 | School Configuration | Final specification accepted (10/10) | Not verified / pending |
-| M05 | User & Permission Management | M05-03 approved; M05-04 proposal authorized (3/10 approved) | Not verified / pending |
+| M05 | User & Permission Management | M05-04 approved; M05-05 proposal authorized (4/10 approved) | Not verified / pending |
 | M06 | Student Management | Pending | Not verified / pending |
 | M07 | Teacher Management | Pending | Not verified / pending |
 | M08 | Employee Management | Pending | Not verified / pending |
@@ -69,7 +70,7 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-09 UI/UX Wireframe | Approved; documentation checkpoint |
 | M04-10 Final Documentation | Accepted; documentation checkpoint |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-04 Input Specification for review; do not persist it as approved or begin M05-05 before explicit approval.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-05 Output Specification for review; do not persist it as approved or begin M05-06 before explicit approval.
 
 ## M05 step tracker
 
@@ -78,8 +79,8 @@ Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-
 | M05-01 Function List | Approved; documentation checkpoint |
 | M05-02 Page Inventory | Approved; documentation checkpoint |
 | M05-03 Page Structure & Filter Applicability | Approved; documentation checkpoint |
-| M05-04 Input Specification | Proposal authorized; awaiting content approval |
-| M05-05 Output Specification | Pending |
+| M05-04 Input Specification | Approved; documentation checkpoint |
+| M05-05 Output Specification | Proposal authorized; awaiting content approval |
 | M05-06 Business Rules | Pending |
 | M05-07 Module Integration | Pending |
 | M05-08 Database Mapping | Pending |

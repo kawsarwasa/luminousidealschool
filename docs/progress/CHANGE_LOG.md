@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-04 input specification checkpoint
+
+- Owner approved 70 input/control IDs, password/MFA/role/scope policy, 18 page and 12 dialog mappings, 36 validation rules, 32 tests, 10 findings, preliminary storage and original design. Added `docs/modules/M05_User_Permission_Management/04_Input_Specification.md`.
+- M05 4/10 approved; M05-05 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M05-03 page structure checkpoint
 
 - Owner approved 18 pages, 73 sections, 16 controls, 18 baseline placements, 12 dialogs, 20 filter rules, 24 tests, 8 findings, common states/security/original design. Added `docs/modules/M05_User_Permission_Management/03_Page_Structure.md`.
