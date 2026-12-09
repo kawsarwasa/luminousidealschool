@@ -1,0 +1,44 @@
+# Development Progress Tracker
+
+Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tracks accepted specifications, not completed software.
+
+- Accepted modules: 3/27 (11.11%).
+- Remaining: 24/27.
+- Next planned step: M04-01 — School Configuration Function List. Not started or approved for execution in this milestone.
+- All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
+
+| Module | Name | Requirements status | Implementation |
+|---|---|---|---|
+| M01 | Public Website | Final specification accepted | Not verified / pending |
+| M02 | Content Management System | Final specification accepted | Not verified / pending |
+| M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
+| M04 | School Configuration | Pending | Not verified / pending |
+| M05 | User & Permission Management | Pending | Not verified / pending |
+| M06 | Student Management | Pending | Not verified / pending |
+| M07 | Teacher Management | Pending | Not verified / pending |
+| M08 | Employee Management | Pending | Not verified / pending |
+| M09 | HR Management | Pending | Not verified / pending |
+| M10 | Manual Admission | Pending | Not verified / pending |
+| M11 | Online Admission | Pending | Not verified / pending |
+| M12 | Class & Subject Management | Pending | Not verified / pending |
+| M13 | Curriculum & Syllabus | Pending | Not verified / pending |
+| M14 | Manual Class Routine | Pending | Not verified / pending |
+| M15 | Automatic Class Routine | Pending | Not verified / pending |
+| M16 | Printable ID Card Generator | Pending | Not verified / pending |
+| M17 | Question Bank | Pending | Not verified / pending |
+| M18 | Manual Question Paper Builder | Pending | Not verified / pending |
+| M19 | Automatic Question Generator | Pending | Not verified / pending |
+| M20 | Examination Management | Pending | Not verified / pending |
+| M21 | Automatic Result Processing | Pending | Not verified / pending |
+| M22 | Marksheet Generator | Pending | Not verified / pending |
+| M23 | Admit Card Generator | Pending | Not verified / pending |
+| M24 | Automatic Seat Plan | Pending | Not verified / pending |
+| M25 | Student Portal | Pending | Not verified / pending |
+| M26 | Teacher Portal | Pending | Not verified / pending |
+| M27 | Student Promotion | Pending | Not verified / pending |
+
+M03: all ten requirements review stages accepted, with explicit carry-forward verification findings (original 30 function IDs, earlier filter/page mapping reconciliation, 10 source schema gaps, and browser-rendered verification). 42 input IDs, 85 outputs, 100 BRs, 19 source contracts, 20 events, 24 integration rules, zero new M03 tables, 20 index candidates, 12 unique constraints, 24 DB rules, 11 wireframes, 20 components, 20 UX rules; 81 planned tests, none executed as runtime tests.
+
+M01 and M02 final specifications were accepted in prior reviews. Original files retain their historical compilation status; this register records subsequent acceptance. Approved architecture V1.0 and ARCH-001–015 are binding. M16 printable ID card replaces the earlier RFID proposal. Latest accepted module specs override older draft provisions only where explicitly approved. No unapproved assumptions or missing IDs are to be silently treated as verified.
+
+Next: present M04 Function List for review, after the owner requests continuation.
