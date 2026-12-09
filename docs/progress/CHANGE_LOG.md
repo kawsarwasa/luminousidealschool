@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-05 output specification checkpoint
+
+- Owner approved 52 outputs, calculation/security, page/dialog mappings, five reports, 30 output rules, 28 tests, 10 findings, source mapping, cross-module consistency and original design. Added `docs/modules/M05_User_Permission_Management/05_Output_Specification.md`.
+- M05 5/10 approved; M05-06 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M05-04 input specification checkpoint
 
 - Owner approved 70 input/control IDs, password/MFA/role/scope policy, 18 page and 12 dialog mappings, 36 validation rules, 32 tests, 10 findings, preliminary storage and original design. Added `docs/modules/M05_User_Permission_Management/04_Input_Specification.md`.
