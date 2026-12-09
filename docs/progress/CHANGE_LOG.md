@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-08 database mapping checkpoint
+
+- Owner approved 21 objects (19 physical, 2 views), five new tables, 25 added columns, three definition changes, 71 inputs including UP-X-023, 52 outputs, 28 constraints, 18 index candidates, 30 rules, 34 tests, 12 dependency decisions, ERD, grant scope, atomic revision/shared infrastructure and original design. Added `docs/modules/M05_User_Permission_Management/08_Database_Mapping.md`.
+- M05 8/10 approved; M05-09 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M05-07 module integration checkpoint
 
 - Owner approved 26 module mappings, 16 contracts, 16 event families, 14 payload fields, 12 request/12 response fields, 10 statuses, 52 outputs, 30 rules, 30 tests, 12 findings, compatibility, atomic shared events and design. Added `docs/modules/M05_User_Permission_Management/07_Module_Integration.md`.
