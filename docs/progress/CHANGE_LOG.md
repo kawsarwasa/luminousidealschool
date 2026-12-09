@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-09 — M04-02 page inventory checkpoint
+
+- Owner approved 15 pages (SC-P01–15), 30 SCF function mappings, 9 navigation groups, 10 dialogs (SC-MD-001–010), 12 page acceptance criteria (SC-PT-001–012), and proposed architecture ownership.
+- Added `docs/modules/M04_School_Configuration/02_Page_Inventory.md` and updated tracker to 2/10 approved steps. M04-03 proposal authorized but not approved; no approved file for that step.
+- No changes to source, assets, database, migration or prior approved specifications. No runtime tests.
+
 ## 2026-12-09 — Per-step documentation policy and M04-01
 
 - Owner approved the new GitHub documentation checkpoint after every explicitly approved step, superseding final-only pushes. ARCH-015 updated; all other architecture rules retained.
