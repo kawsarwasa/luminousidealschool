@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-07 module integration checkpoint
+
+- Owner approved 26 module mappings, 16 contracts, 16 event families, 14 payload fields, 12 request/12 response fields, 10 statuses, 52 outputs, 30 rules, 30 tests, 12 findings, compatibility, atomic shared events and design. Added `docs/modules/M05_User_Permission_Management/07_Module_Integration.md`.
+- M05 7/10 approved; M05-08 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M05-06 business rules checkpoint
 
 - Owner approved 100 business rules, 12 decisions, 40 tests, 10 findings, account lifecycle, dynamic roles, scoped permission, approval/last-admin, recovery/TOTP, sessions, audit/report security, atomic integration and design. Added `docs/modules/M05_User_Permission_Management/06_Business_Rules.md`.
