@@ -1,5 +1,12 @@
 # Project Change Log
 
+## 2026-12-09 — M04-03 page structure checkpoint
+
+- Owner approved 15 page structures, 13 filter/context controls, 18 filter rules, 47 baseline field placements, 10 dialog structures, 20 acceptance tests, common states and responsive layout.
+- Preserved all 70 actual section IDs; corrected earlier summary count of 67 (arithmetic only).
+- Added `docs/modules/M04_School_Configuration/03_Page_Structure.md`; updated tracker to 3/10 approved. M04-04 proposal authorized, not approved.
+- Documentation only; no source, asset, database or migration changes or runtime tests.
+
 ## 2026-12-09 — M04-02 page inventory checkpoint
 
 - Owner approved 15 pages (SC-P01–15), 30 SCF function mappings, 9 navigation groups, 10 dialogs (SC-MD-001–010), 12 page acceptance criteria (SC-PT-001–012), and proposed architecture ownership.
