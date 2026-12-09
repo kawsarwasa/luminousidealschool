@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M04 final specification V1.0 accepted
+
+- Owner accepted M04-10, all nine normative checkpoints, consistency reconciliation, original design protection and carry-forward decisions. Added `docs/modules/M04_School_Configuration/10_Final_Specification_V1.0.md`.
+- M04 documentation 10/10; accepted modules 4/27 (14.81%); M05-01 proposal authorized only. No implementation, source/asset edits, migrations or runtime tests. Preserved 207 module test requirements and 10 project-wide design tests.
+
 ## 2026-12-09 — M04-09 UI/UX wireframe checkpoint
 
 - Owner approved 15 wireframes, 70 sections, 9 navigation groups, 10 dialogs, 84 input placements, 51 outputs, 22 components, 25 SC-UXR rules and 30 SC-UT tests; responsive layout and original design protection.
