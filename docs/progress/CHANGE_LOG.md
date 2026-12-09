@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-01 function list checkpoint
+
+- Owner approved 38 UPF functions, 12 UP-DF findings, dynamic role and object-level permission architecture, single/multi-user approval, security, integration and original design protection. Added `docs/modules/M05_User_Permission_Management/01_Function_List.md`.
+- M05 1/10 approved; M05-02 proposal authorized only. Overall accepted modules unchanged 4/27. No source/asset edits, implementation, migration or runtime testing.
+
 ## 2026-12-09 — M04 final specification V1.0 accepted
 
 - Owner accepted M04-10, all nine normative checkpoints, consistency reconciliation, original design protection and carry-forward decisions. Added `docs/modules/M04_School_Configuration/10_Final_Specification_V1.0.md`.
