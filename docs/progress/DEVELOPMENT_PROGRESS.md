@@ -15,7 +15,8 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - M04-09 UI/UX Wireframe approved: 15 pages, 70 sections, 9 navigation groups, 10 dialogs, 84 inputs, 51 outputs, 22 components, 25 UX rules, 30 tests, original design and responsive layout. Checkpoint: docs/modules/M04_School_Configuration/09_UI_UX_Wireframe.md.
 - M04-10 Final Specification V1.0 accepted; checkpoint: docs/modules/M04_School_Configuration/10_Final_Specification_V1.0.md. All ten requirements steps accepted. 207 module test requirements and 10 project-wide design tests, none executed. Carry-forward decisions retained.
 - M05-01 Function List approved: 38 functions, 12 dependency findings, dynamic roles and object-level scope, single/multi-user approval, security, module integration and original design protection. Checkpoint: docs/modules/M05_User_Permission_Management/01_Function_List.md.
-- Current module: M05 — User & Permission Management; M05-02 Page Inventory proposal authorized, not approved.
+- M05-02 Page Inventory approved: 18 pages, 38 function mappings, 5 admin navigation groups, 12 dialogs, 14 acceptance criteria, routes/file ownership/security/design. Checkpoint: docs/modules/M05_User_Permission_Management/02_Page_Inventory.md.
+- Current module: M05 — User & Permission Management; M05-03 Page Structure & Filter Applicability proposal authorized, not approved.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -24,7 +25,7 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M02 | Content Management System | Final specification accepted | Not verified / pending |
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
 | M04 | School Configuration | Final specification accepted (10/10) | Not verified / pending |
-| M05 | User & Permission Management | M05-01 approved; M05-02 proposal authorized (1/10 approved) | Not verified / pending |
+| M05 | User & Permission Management | M05-02 approved; M05-03 proposal authorized (2/10 approved) | Not verified / pending |
 | M06 | Student Management | Pending | Not verified / pending |
 | M07 | Teacher Management | Pending | Not verified / pending |
 | M08 | Employee Management | Pending | Not verified / pending |
@@ -67,15 +68,15 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-09 UI/UX Wireframe | Approved; documentation checkpoint |
 | M04-10 Final Documentation | Accepted; documentation checkpoint |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-02 Page Inventory for review; do not persist it as approved or begin M05-03 before explicit approval.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M05-03 Page Structure & Filter Applicability for review; do not persist it as approved or begin M05-04 before explicit approval.
 
 ## M05 step tracker
 
 | Step | Status |
 |---|---|
 | M05-01 Function List | Approved; documentation checkpoint |
-| M05-02 Page Inventory | Proposal authorized; awaiting content approval |
-| M05-03 Page Structure & Filter Applicability | Pending |
+| M05-02 Page Inventory | Approved; documentation checkpoint |
+| M05-03 Page Structure & Filter Applicability | Proposal authorized; awaiting content approval |
 | M05-04 Input Specification | Pending |
 | M05-05 Output Specification | Pending |
 | M05-06 Business Rules | Pending |

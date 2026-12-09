@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-09 — M05-02 page inventory checkpoint
+
+- Owner approved 18 logical pages, 38 function mappings, 5 admin navigation groups, 12 dialogs, 14 page acceptance criteria, routes/file ownership/security/original design. Added `docs/modules/M05_User_Permission_Management/02_Page_Inventory.md`.
+- M05 2/10 approved; M05-03 proposal authorized only. Overall 4/27 accepted. No source/asset edits, implementation, migrations or runtime testing.
+
 ## 2026-12-09 — M05-01 function list checkpoint
 
 - Owner approved 38 UPF functions, 12 UP-DF findings, dynamic role and object-level permission architecture, single/multi-user approval, security, integration and original design protection. Added `docs/modules/M05_User_Permission_Management/01_Function_List.md`.
