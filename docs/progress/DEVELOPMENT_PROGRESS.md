@@ -7,7 +7,8 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - Current module: M04 — School Configuration. M04-01 Function List approved (30 functions and 10 dependency findings); saved under docs/modules/M04_School_Configuration/01_Function_List.md.
 - M04-02 Page Inventory approved (15 pages, 30 function mappings, 9 navigation groups, 10 dialogs, 12 acceptance criteria, architecture); checkpoint: docs/modules/M04_School_Configuration/02_Page_Inventory.md.
 - M04-03 Page Structure approved: 15 pages, 70 actual sections (corrected summary count), 13 controls, 18 filter rules, 47 baseline field placements, 10 dialogs, 20 tests, common states/responsive layout; checkpoint: docs/modules/M04_School_Configuration/03_Page_Structure.md.
-- Current review: M04-04 Input Specification; proposal authorized, content not yet approved.
+- M04-04 Input Specification approved: 80 field/control IDs (47+13+8+12), 30 input rules, 25 tests, 8 dependency findings, conditional/security specification; checkpoint: docs/modules/M04_School_Configuration/04_Input_Specification.md.
+- Current review: M04-05 Output Specification; proposal authorized, content not yet approved.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -15,7 +16,7 @@ Updated 2026-12-09. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M01 | Public Website | Final specification accepted | Not verified / pending |
 | M02 | Content Management System | Final specification accepted | Not verified / pending |
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
-| M04 | School Configuration | 3/10 steps approved; M04-04 proposal authorized | Not verified / pending |
+| M04 | School Configuration | 4/10 steps approved; M04-05 proposal authorized | Not verified / pending |
 | M05 | User & Permission Management | Pending | Not verified / pending |
 | M06 | Student Management | Pending | Not verified / pending |
 | M07 | Teacher Management | Pending | Not verified / pending |
@@ -51,12 +52,12 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-01 Function List | Approved; documentation checkpoint |
 | M04-02 Page Inventory | Approved; documentation checkpoint |
 | M04-03 Page Structure & Filter Applicability | Approved; documentation checkpoint |
-| M04-04 Input Specification | Proposal authorized; awaiting content approval |
-| M04-05 Output Specification | Pending |
+| M04-04 Input Specification | Approved; documentation checkpoint |
+| M04-05 Output Specification | Proposal authorized; awaiting content approval |
 | M04-06 Business Rules | Pending |
 | M04-07 Module Integration | Pending |
 | M04-08 Database Mapping | Pending |
 | M04-09 UI/UX Wireframe | Pending |
 | M04-10 Final Documentation | Pending |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M04-04 proposal; do not begin M04-05 or persist M04-04 as approved before explicit approval.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M04-05 proposal; do not begin M04-06 or persist M04-05 as approved before explicit approval.

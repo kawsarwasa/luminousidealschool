@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-09 — M04-04 input specification checkpoint
+
+- Owner approved 80 logical IDs (47 SC baseline, 13 SC-FLT, 8 SC-X, 12 SC-A), 30 SC-IV rules, 25 SC-IT tests, 8 SC-IF findings, conditional fields and security.
+- Added `docs/modules/M04_School_Configuration/04_Input_Specification.md`; tracker 4/10 approved. M04-05 proposal authorized, not approved.
+- Mapping candidates and unresolved schema dependencies retained, no migrations or runtime tests. Documentation only; source/assets unchanged.
+
 ## 2026-12-09 — M04-03 page structure checkpoint
 
 - Owner approved 15 page structures, 13 filter/context controls, 18 filter rules, 47 baseline field placements, 10 dialog structures, 20 acceptance tests, common states and responsive layout.
