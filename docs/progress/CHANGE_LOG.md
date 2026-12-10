@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06-05 output specification checkpoint
+
+- Owner approved 56 outputs, 11 page/12 dialog mappings, calculations, reports, source mappings, 32 rules, 30 tests, 10 findings, security/compatibility/design. Added `docs/modules/M06_Student_Management/05_Output_Specification.md`.
+- M06 5/10 approved; M06-06 proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-10 — M06-04 input specification checkpoint
 
 - Owner approved 88 inputs/controls, 11 page and 12 dialog mappings, 40 rules, 36 tests, 10 findings, guardian/age/enrollment/roll/subject/private file/import validation and preliminary storage, security and original design. Added `docs/modules/M06_Student_Management/04_Input_Specification.md`.
