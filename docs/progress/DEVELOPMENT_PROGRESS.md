@@ -30,7 +30,8 @@ Updated 2026-12-10. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - M06-04 Input Specification approved: 88 IDs (30 baseline, 23 additional, 19 filter/context, 16 automatic), 11 page and 12 dialog mappings, 40 validation rules, 36 tests, 10 findings, guardian/enrollment/age/private file/import policies and preliminary storage/design. Checkpoint: docs/modules/M06_Student_Management/04_Input_Specification.md.
 - M06-05 Output Specification approved: 56 outputs (11 page, 12 summary, 12 table, 16 automatic, 5 report), 11 page and 12 dialog mappings, 32 rules, 30 tests, 10 findings, calculations, sources, reporting/security/compatibility/design. Checkpoint: docs/modules/M06_Student_Management/05_Output_Specification.md.
 - M06-06 Business Rules approved: 110 rules, 12 decisions, 40 tests, 12 findings; identity, guardians, profile/enrollment lifecycle, dates/roll/capacity/subjects, atomic import, security, canonical ownership and history/design. Checkpoint: docs/modules/M06_Student_Management/06_Business_Rules.md.
-- Current module: M06 — Student Management; M06-07 Module Integration proposal authorized, not approved.
+- M06-07 Module Integration approved: 26 module mappings, 18 contracts, 18 event families, 14 shared envelope fields, 12 request/12 response fields, 10 statuses, 56 output mappings, 32 rules, 36 tests, 12 findings; canonical conversion/capacity/eligibility/history/promotion, atomic shared events and compatibility/design. Checkpoint: docs/modules/M06_Student_Management/07_Module_Integration.md.
+- Current module: M06 — Student Management; M06-08 Database Mapping proposal authorized, not approved.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -40,7 +41,7 @@ Updated 2026-12-10. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
 | M04 | School Configuration | Final specification accepted (10/10) | Not verified / pending |
 | M05 | User & Permission Management | Final specification accepted (10/10) | Not verified / pending |
-| M06 | Student Management | M06-06 approved; M06-07 proposal authorized (6/10 approved) | Not verified / pending |
+| M06 | Student Management | M06-07 approved; M06-08 proposal authorized (7/10 approved) | Not verified / pending |
 | M07 | Teacher Management | Pending | Not verified / pending |
 | M08 | Employee Management | Pending | Not verified / pending |
 | M09 | HR Management | Pending | Not verified / pending |
@@ -82,7 +83,7 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-09 UI/UX Wireframe | Approved; documentation checkpoint |
 | M04-10 Final Documentation | Accepted; documentation checkpoint |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M06-07 Module Integration for review; do not persist it as approved or begin M06-08 before explicit approval.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M06-08 Database Mapping for review; do not persist it as approved or begin M06-09 before explicit approval.
 
 ## M05 step tracker
 
@@ -109,7 +110,7 @@ Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-
 | M06-04 Input Specification | Approved; documentation checkpoint |
 | M06-05 Output Specification | Approved; documentation checkpoint |
 | M06-06 Business Rules | Approved; documentation checkpoint |
-| M06-07 Module Integration | Proposal authorized; awaiting content approval |
-| M06-08 Database Mapping | Pending |
+| M06-07 Module Integration | Approved; documentation checkpoint |
+| M06-08 Database Mapping | Proposal authorized; awaiting content approval |
 | M06-09 UI/UX Wireframe | Pending |
 | M06-10 Final Documentation | Pending |

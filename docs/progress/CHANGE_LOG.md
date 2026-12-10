@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06-07 module integration checkpoint
+
+- Owner approved 26 module mappings, 18 contracts/events each, 14 shared envelope fields, 12 request/12 response fields, 10 statuses, 56 output mappings, 32 rules, 36 tests, 12 findings, coordinated admission/capacity/eligibility/history/promotion, atomic shared infrastructure and compatibility/design. Added `docs/modules/M06_Student_Management/07_Module_Integration.md`.
+- M06 7/10 approved; M06-08 proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-10 — M06-06 business rules checkpoint
 
 - Owner approved 110 business rules, 12 decisions, 40 tests, 12 findings, identity, guardian, lifecycle, dates, capacity/roll, subjects, atomic import, privacy, canonical ownership, M05 eligibility and shared audit/event infrastructure/history/design. Added `docs/modules/M06_Student_Management/06_Business_Rules.md`.
