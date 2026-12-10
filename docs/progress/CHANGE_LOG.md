@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06-04 input specification checkpoint
+
+- Owner approved 88 inputs/controls, 11 page and 12 dialog mappings, 40 rules, 36 tests, 10 findings, guardian/age/enrollment/roll/subject/private file/import validation and preliminary storage, security and original design. Added `docs/modules/M06_Student_Management/04_Input_Specification.md`.
+- M06 4/10 approved; M06-05 proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-10 — M06-03 formatting correction
 
 - Restored missing Markdown column separators in the 30 approved baseline placement rows. No IDs, field values, placements, requirements, tracker status or source files changed.

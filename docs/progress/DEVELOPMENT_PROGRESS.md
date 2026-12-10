@@ -27,7 +27,8 @@ Updated 2026-12-10. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - M06-01 Function List approved: 40 functions, 12 findings, 30 baseline inputs, seven baseline table designs, permanent identity/guardian/enrollment/roll/subjects/import/history/account/admission/promotion/security and original design. Checkpoint: docs/modules/M06_Student_Management/01_Function_List.md.
 - M06-02 Page Inventory approved: 11 pages, 40 function mappings, four navigation groups, 12 dialogs, 14 tests, profile-based navigation, routes/file ownership, cross-module compatibility/security/design. Checkpoint: docs/modules/M06_Student_Management/02_Page_Inventory.md.
 - M06-03 Page Structure & Filter Applicability approved: 11 pages, 57 sections, 19 controls, 30 baseline placements, 12 dialogs, 24 rules, 24 tests, 8 findings, conditional academic filters, common states/security/design. Checkpoint: docs/modules/M06_Student_Management/03_Page_Structure.md.
-- Current module: M06 — Student Management; M06-04 Input Specification proposal authorized, not approved.
+- M06-04 Input Specification approved: 88 IDs (30 baseline, 23 additional, 19 filter/context, 16 automatic), 11 page and 12 dialog mappings, 40 validation rules, 36 tests, 10 findings, guardian/enrollment/age/private file/import policies and preliminary storage/design. Checkpoint: docs/modules/M06_Student_Management/04_Input_Specification.md.
+- Current module: M06 — Student Management; M06-05 Output Specification proposal authorized, not approved.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -37,7 +38,7 @@ Updated 2026-12-10. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
 | M04 | School Configuration | Final specification accepted (10/10) | Not verified / pending |
 | M05 | User & Permission Management | Final specification accepted (10/10) | Not verified / pending |
-| M06 | Student Management | M06-03 approved; M06-04 proposal authorized (3/10 approved) | Not verified / pending |
+| M06 | Student Management | M06-04 approved; M06-05 proposal authorized (4/10 approved) | Not verified / pending |
 | M07 | Teacher Management | Pending | Not verified / pending |
 | M08 | Employee Management | Pending | Not verified / pending |
 | M09 | HR Management | Pending | Not verified / pending |
@@ -79,7 +80,7 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-09 UI/UX Wireframe | Approved; documentation checkpoint |
 | M04-10 Final Documentation | Accepted; documentation checkpoint |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M06-04 Input Specification for review; do not persist it as approved or begin M06-05 before explicit approval.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M06-05 Output Specification for review; do not persist it as approved or begin M06-06 before explicit approval.
 
 ## M05 step tracker
 
@@ -103,8 +104,8 @@ Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-
 | M06-01 Function List | Approved; documentation checkpoint |
 | M06-02 Page Inventory | Approved; documentation checkpoint |
 | M06-03 Page Structure & Filter Applicability | Approved; documentation checkpoint |
-| M06-04 Input Specification | Proposal authorized; awaiting content approval |
-| M06-05 Output Specification | Pending |
+| M06-04 Input Specification | Approved; documentation checkpoint |
+| M06-05 Output Specification | Proposal authorized; awaiting content approval |
 | M06-06 Business Rules | Pending |
 | M06-07 Module Integration | Pending |
 | M06-08 Database Mapping | Pending |
