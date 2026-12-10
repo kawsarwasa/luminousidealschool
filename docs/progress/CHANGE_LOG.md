@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06-08 database mapping checkpoint
+
+- Owner approved 20 table designs (7 existing, 6 new, 7 shared), 15 additional columns, 4 constraint changes, 88 input/56 output mappings, 32 constraints, 20 index candidates, 36 rules, 40 tests, 12 decisions, ERD, history/identity/idempotency/transactions/revision/migration/security/design. Added `docs/modules/M06_Student_Management/08_Database_Mapping.md`.
+- M06 8/10 approved; M06-09 proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-10 — M06-07 module integration checkpoint
 
 - Owner approved 26 module mappings, 18 contracts/events each, 14 shared envelope fields, 12 request/12 response fields, 10 statuses, 56 output mappings, 32 rules, 36 tests, 12 findings, coordinated admission/capacity/eligibility/history/promotion, atomic shared infrastructure and compatibility/design. Added `docs/modules/M06_Student_Management/07_Module_Integration.md`.
