@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06-06 business rules checkpoint
+
+- Owner approved 110 business rules, 12 decisions, 40 tests, 12 findings, identity, guardian, lifecycle, dates, capacity/roll, subjects, atomic import, privacy, canonical ownership, M05 eligibility and shared audit/event infrastructure/history/design. Added `docs/modules/M06_Student_Management/06_Business_Rules.md`.
+- M06 6/10 approved; M06-07 proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-10 — M06-05 output specification checkpoint
 
 - Owner approved 56 outputs, 11 page/12 dialog mappings, calculations, reports, source mappings, 32 rules, 30 tests, 10 findings, security/compatibility/design. Added `docs/modules/M06_Student_Management/05_Output_Specification.md`.
