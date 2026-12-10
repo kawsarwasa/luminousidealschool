@@ -1,5 +1,9 @@
 # Project Change Log
 
+## 2026-12-10 — M06-03 formatting correction
+
+- Restored missing Markdown column separators in the 30 approved baseline placement rows. No IDs, field values, placements, requirements, tracker status or source files changed.
+
 ## 2026-12-10 — M06-03 page structure checkpoint
 
 - Owner approved 11 structures, 57 sections, 19 controls, 30 baseline placements, 12 dialogs, 24 rules, 24 tests, 8 findings, conditional filters, common states, security and original design. Added `docs/modules/M06_Student_Management/03_Page_Structure.md`.

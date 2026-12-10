@@ -149,36 +149,36 @@ Context references are not all visible filters or DB columns. P01 list controls 
 ## Baseline placements
 | ID | Field and baseline applicability | Placement |
 |---|---|---|
-| ST-001 | Bangla name [text,R]  P02-S02 |
-| ST-002 | English name [text,R]  P02-S02 |
-| ST-003 | DOB [date,R]  P02-S02 |
-| ST-004 | Birth registration [text,C]  P02-S02 |
-| ST-005 | Gender [select,R]  P02-S02 |
-| ST-006 | Blood group [select,O]  P02-S02 |
-| ST-007 | Religion [select,O]  P02-S02 |
-| ST-008 | Photo [image,O]  P02-S02 / MD-002 |
-| ST-009 | Father name [text,C]  P02-S03 |
-| ST-010 | Father occupation [text,O]  P02-S03 |
-| ST-011 | Mother name [text,C]  P02-S03 |
-| ST-012 | Mother occupation [text,O]  P02-S03 |
-| ST-013 | Guardian phone [text,R]  P02-S03 / P04 |
-| ST-014 | Present address [text,R]  P02-S04 |
-| ST-015 | Permanent address [text,O]  P02-S04 |
-| ST-016 | Class [FK,R]  P02-S05 / P05 |
-| ST-017 | Section [FK,C]  P02-S05 / P05 |
-| ST-018 | Academic year [FK,R]  P02-S05 / P05 |
-| ST-019 | Admission date [date,R]  P02-S05 |
-| ST-020 | Previous school [text,O]  P02-S02 |
-| ST-021 | Guardian name [text,R]  P02-S03 / P04 |
-| ST-022 | Guardian relationship [select,R]  P02-S03 / P04 |
-| ST-023 | Emergency contact [text,O]  P02-S03 / P04 |
-| ST-024 | Medium [FK,R]  P02-S05 / P05 |
-| ST-025 | Shift [FK,C]  P02-S05 / P05 |
-| ST-026 | Group [FK,C]  P02-S05 / P05 |
-| ST-027 | Optional subject [FK,C]  P02-S05 / P06 |
-| ST-028 | Roll [int,R/A]  P02-S05 / P05 |
-| ST-029 | Documents [file,O]  P02-S06 / P07 |
-| ST-030 | Student status [select,R,active]  P02-S07 / MD-010 |
+| ST-001 | Bangla name [text,R] | P02-S02 |
+| ST-002 | English name [text,R] | P02-S02 |
+| ST-003 | DOB [date,R] | P02-S02 |
+| ST-004 | Birth registration [text,C] | P02-S02 |
+| ST-005 | Gender [select,R] | P02-S02 |
+| ST-006 | Blood group [select,O] | P02-S02 |
+| ST-007 | Religion [select,O] | P02-S02 |
+| ST-008 | Photo [image,O] | P02-S02 / MD-002 |
+| ST-009 | Father name [text,C] | P02-S03 |
+| ST-010 | Father occupation [text,O] | P02-S03 |
+| ST-011 | Mother name [text,C] | P02-S03 |
+| ST-012 | Mother occupation [text,O] | P02-S03 |
+| ST-013 | Guardian phone [text,R] | P02-S03 / P04 |
+| ST-014 | Present address [text,R] | P02-S04 |
+| ST-015 | Permanent address [text,O] | P02-S04 |
+| ST-016 | Class [FK,R] | P02-S05 / P05 |
+| ST-017 | Section [FK,C] | P02-S05 / P05 |
+| ST-018 | Academic year [FK,R] | P02-S05 / P05 |
+| ST-019 | Admission date [date,R] | P02-S05 |
+| ST-020 | Previous school [text,O] | P02-S02 |
+| ST-021 | Guardian name [text,R] | P02-S03 / P04 |
+| ST-022 | Guardian relationship [select,R] | P02-S03 / P04 |
+| ST-023 | Emergency contact [text,O] | P02-S03 / P04 |
+| ST-024 | Medium [FK,R] | P02-S05 / P05 |
+| ST-025 | Shift [FK,C] | P02-S05 / P05 |
+| ST-026 | Group [FK,C] | P02-S05 / P05 |
+| ST-027 | Optional subject [FK,C] | P02-S05 / P06 |
+| ST-028 | Roll [int,R/A] | P02-S05 / P05 |
+| ST-029 | Documents [file,O] | P02-S06 / P07 |
+| ST-030 | Student status [select,R,active] | P02-S07 / MD-010 |
 Reuse same ID and authoritative validation across pages. Automatic information placement: permanent student ID P02 save result/P03 header; age P02/P03; account link P03-S05; compulsory subjects P02/P05/P06; import validation count P09-S02; created/updated timestamps authorized details. No new automatic ID approved here.
 
 ## Dialog structures
