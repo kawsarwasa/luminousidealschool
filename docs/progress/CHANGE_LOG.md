@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-10 — M07–M10 R3 final acceptance
+
+- Owner accepted all 40 R3 requirements/design files and B-01–B-16. R3 corrections and historical review evidence preserved. Technical verification deferred.
+- 10/27 requirements modules accepted (37.04%); STEP 00.03 continues. M11–M13 authorized as a batch after this checkpoint.
+- Documentation only; no source, asset, migration, runtime or deployment changes. [Acceptance record](batches/M07-M10_R3/ACCEPTANCE.md).
+
 ## 2026-12-10 — M06 final specification acceptance
 
 - Owner accepted M06 V1.0, all nine checkpoints, 16 reconciliations, 302 rule IDs, 256 planned tests, 84 recorded findings, original design and carry-forward dependencies. Added `docs/modules/M06_Student_Management/10_Final_Specification_V1.0.md`.

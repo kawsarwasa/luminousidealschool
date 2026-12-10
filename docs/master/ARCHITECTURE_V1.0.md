@@ -149,3 +149,8 @@ The two owner-supplied reference images (home page and admin dashboard, attached
 | DP-TC-008 | Button/card/table/modal consistent |
 | DP-TC-009 | Bangla/English rendering correct |
 | DP-TC-010 | Visual identity at desktop/tablet/mobile |
+
+
+## Owner-approved M07–M13 documentation batch exception (2026-12-10)
+
+M07–M10 R3 and B-01–B-16 accepted. After verified checkpoint, M11–M13 requirements/design may proceed as one batch without interim approvals; no draft push before final acceptance. Original roadmap and all implementation approval gates unchanged. See BATCH_DOCUMENTATION_POLICY_M07-M13.md.
