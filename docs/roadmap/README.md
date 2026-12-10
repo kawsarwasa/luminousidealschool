@@ -8,3 +8,8 @@ Read [Architecture V1.0](../master/ARCHITECTURE_V1.0.md), [AI Master Prompt](../
 ## M07–M13 batch exception
 
 M07–M10 R3 and B-01–B-16 accepted. After verified checkpoint, M11–M13 requirements/design may proceed as one batch without interim approvals; no draft push before final acceptance. Original roadmap and all implementation approval gates unchanged. See ../master/BATCH_DOCUMENTATION_POLICY_M07-M13.md.
+
+
+## STEP 00.04 — M14–M19 batch exception
+
+M11–M13 R2 and all 19 decisions accepted. STEP 00.03 closed upon verified checkpoint. M14–M19 requirements/design may proceed as one batch without interim approvals; no draft push before final acceptance. M16 Printable ID Card Generator replaces RFID; original roadmap and all implementation approval gates unchanged. See ../master/BATCH_DOCUMENTATION_POLICY_M14-M19.md.

@@ -1,0 +1,3 @@
+# Owner-approved STEP 00.04 batch exception — 2026-12-10
+
+Owner approved M11–M13 R2 and 19 decisions; after verified documentation checkpoint, M14–M19 may proceed as one requirements/design batch with no per-step approvals. Preserve Master SRS/DB and original Roadmap, approved M06–M13 contracts and original design. M16 is Printable ID Card Generator, not RFID. Keep 10 canonical documents per module; review all 60 drafts and proposed decisions together. Final Acceptance is required before any M14–M19 documentation push. No implementation, source or asset edits, migrations, or runtime-test claims. All implementation gates unchanged. No competing roadmap or additional functionality.

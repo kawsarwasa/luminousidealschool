@@ -1,0 +1,2522 @@
+[
+  {
+    "module": "M11",
+    "counts": {
+      "functions": 28,
+      "pages": 8,
+      "sections": 36,
+      "dialogs": 9,
+      "inputs": 41,
+      "outputs": 18,
+      "rules": 34,
+      "contracts": 9,
+      "db_objects": 15,
+      "event_rows": 4,
+      "decisions": 6,
+      "planned_tests": 62
+    },
+    "functions": [
+      {
+        "id": "OA-F-001",
+        "page": "OA-P01",
+        "name": "Read open public session"
+      },
+      {
+        "id": "OA-F-002",
+        "page": "OA-P01",
+        "name": "Resolve valid class choices"
+      },
+      {
+        "id": "OA-F-003",
+        "page": "OA-P01",
+        "name": "Show approved application instructions"
+      },
+      {
+        "id": "OA-F-004",
+        "page": "OA-P02",
+        "name": "Validate applicant identity"
+      },
+      {
+        "id": "OA-F-005",
+        "page": "OA-P02",
+        "name": "Validate guardian and address"
+      },
+      {
+        "id": "OA-F-006",
+        "page": "OA-P02",
+        "name": "Stage photo privately"
+      },
+      {
+        "id": "OA-F-007",
+        "page": "OA-P02",
+        "name": "Stage supporting documents privately"
+      },
+      {
+        "id": "OA-F-008",
+        "page": "OA-P02",
+        "name": "Review application and declaration"
+      },
+      {
+        "id": "OA-F-009",
+        "page": "OA-P02",
+        "name": "Submit atomic online application"
+      },
+      {
+        "id": "OA-F-010",
+        "page": "OA-P02",
+        "name": "Prevent duplicate submission on retry"
+      },
+      {
+        "id": "OA-F-011",
+        "page": "OA-P02",
+        "name": "Flag potential duplicates for office"
+      },
+      {
+        "id": "OA-F-012",
+        "page": "OA-P03",
+        "name": "Issue initial tracking credential"
+      },
+      {
+        "id": "OA-F-013",
+        "page": "OA-P03",
+        "name": "Generate public receipt"
+      },
+      {
+        "id": "OA-F-014",
+        "page": "OA-P04",
+        "name": "Verify tracking credential"
+      },
+      {
+        "id": "OA-F-015",
+        "page": "OA-P04",
+        "name": "Render safe status"
+      },
+      {
+        "id": "OA-F-016",
+        "page": "OA-P04",
+        "name": "End tracking session"
+      },
+      {
+        "id": "OA-F-017",
+        "page": "OA-P05",
+        "name": "Display correction request"
+      },
+      {
+        "id": "OA-F-018",
+        "page": "OA-P05",
+        "name": "Submit correction snapshot"
+      },
+      {
+        "id": "OA-F-019",
+        "page": "OA-P05",
+        "name": "Resubmit for office review"
+      },
+      {
+        "id": "OA-F-020",
+        "page": "OA-P06",
+        "name": "Find online applications"
+      },
+      {
+        "id": "OA-F-021",
+        "page": "OA-P06",
+        "name": "Review and verify application"
+      },
+      {
+        "id": "OA-F-022",
+        "page": "OA-P06",
+        "name": "Record applicable selection result"
+      },
+      {
+        "id": "OA-F-023",
+        "page": "OA-P06",
+        "name": "Manage waiting list and decisions"
+      },
+      {
+        "id": "OA-F-024",
+        "page": "OA-P06",
+        "name": "Convert approved application"
+      },
+      {
+        "id": "OA-F-025",
+        "page": "OA-P07",
+        "name": "Revoke tracking credential"
+      },
+      {
+        "id": "OA-F-026",
+        "page": "OA-P07",
+        "name": "Reissue tracking credential"
+      },
+      {
+        "id": "OA-F-027",
+        "page": "OA-P08",
+        "name": "Generate online admission status report"
+      },
+      {
+        "id": "OA-F-028",
+        "page": "OA-P08",
+        "name": "Export authorized report"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "OA-IN-001",
+        "pages": [
+          "OA-P01",
+          "OA-P02"
+        ],
+        "storage": "admission_applications.session_id"
+      },
+      {
+        "id": "OA-IN-002",
+        "pages": [
+          "OA-P02"
+        ],
+        "storage": "admission_applications.applied_class_id"
+      },
+      {
+        "id": "OA-IN-003",
+        "pages": [
+          "OA-P02"
+        ],
+        "storage": "admission_applications.medium_id"
+      },
+      {
+        "id": "OA-IN-004",
+        "pages": [
+          "OA-P02"
+        ],
+        "storage": "admission_applications.shift_id"
+      },
+      {
+        "id": "OA-IN-005",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.name_bn"
+      },
+      {
+        "id": "OA-IN-006",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.name_en"
+      },
+      {
+        "id": "OA-IN-007",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.dob"
+      },
+      {
+        "id": "OA-IN-008",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.gender"
+      },
+      {
+        "id": "OA-IN-009",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.birth_registration_no"
+      },
+      {
+        "id": "OA-IN-010",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.photo_id"
+      },
+      {
+        "id": "OA-IN-011",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.present_address"
+      },
+      {
+        "id": "OA-IN-012",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.permanent_address"
+      },
+      {
+        "id": "OA-IN-013",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_profiles.previous_school"
+      },
+      {
+        "id": "OA-IN-014",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_guardians.name"
+      },
+      {
+        "id": "OA-IN-015",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_guardians.relationship"
+      },
+      {
+        "id": "OA-IN-016",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_guardians.phone"
+      },
+      {
+        "id": "OA-IN-017",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_guardians.is_primary"
+      },
+      {
+        "id": "OA-IN-018",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_guardians.emergency_phone"
+      },
+      {
+        "id": "OA-IN-019",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_application_guardians.occupation"
+      },
+      {
+        "id": "OA-IN-020",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_documents.document_type"
+      },
+      {
+        "id": "OA-IN-021",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_documents.file_id"
+      },
+      {
+        "id": "OA-IN-022",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "admission_applications.declaration_accepted"
+      },
+      {
+        "id": "OA-IN-023",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "Proposed admission_public_submission_evidence.declaration_version_ref"
+      },
+      {
+        "id": "OA-IN-024",
+        "pages": [
+          "OA-P02",
+          "OA-P05"
+        ],
+        "storage": "M10/shared operation receipt"
+      },
+      {
+        "id": "OA-IN-025",
+        "pages": [
+          "OA-P03",
+          "OA-P04",
+          "OA-P07"
+        ],
+        "storage": "admission_applications.application_no"
+      },
+      {
+        "id": "OA-IN-026",
+        "pages": [
+          "OA-P03",
+          "OA-P04"
+        ],
+        "storage": "admission_tracking_tokens.token_hash (hash only)"
+      },
+      {
+        "id": "OA-IN-027",
+        "pages": [
+          "OA-P07"
+        ],
+        "storage": "admission_tracking_tokens.expires_at"
+      },
+      {
+        "id": "OA-IN-028",
+        "pages": [
+          "OA-P05",
+          "OA-P06"
+        ],
+        "storage": "admission_applications.revision"
+      },
+      {
+        "id": "OA-IN-029",
+        "pages": [
+          "OA-P05"
+        ],
+        "storage": "admission_reviews.id"
+      },
+      {
+        "id": "OA-IN-030",
+        "pages": [
+          "OA-P06"
+        ],
+        "storage": "admission_decisions.decision"
+      },
+      {
+        "id": "OA-IN-031",
+        "pages": [
+          "OA-P06"
+        ],
+        "storage": "Shared import staging; no new selection master"
+      },
+      {
+        "id": "OA-IN-032",
+        "pages": [
+          "OA-P06",
+          "OA-P07"
+        ],
+        "storage": "admission_reviews.reason / protected audit"
+      },
+      {
+        "id": "OA-IN-033",
+        "pages": [
+          "OA-P06",
+          "OA-P08"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "OA-IN-034",
+        "pages": [
+          "OA-P06",
+          "OA-P08"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "OA-IN-035",
+        "pages": [
+          "OA-P06",
+          "OA-P08"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "OA-IN-036",
+        "pages": [
+          "OA-P06",
+          "OA-P08"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "OA-IN-037",
+        "pages": [
+          "OA-P06",
+          "OA-P08"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "OA-IN-038",
+        "pages": [
+          "OA-P06",
+          "OA-P08"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "OA-IN-039",
+        "pages": [
+          "OA-P08"
+        ],
+        "storage": "Shared report request"
+      },
+      {
+        "id": "OA-IN-040",
+        "pages": [
+          "OA-P02",
+          "OA-P03",
+          "OA-P06"
+        ],
+        "storage": "admission_applications.source"
+      },
+      {
+        "id": "OA-IN-041",
+        "pages": [
+          "OA-P03",
+          "OA-P06"
+        ],
+        "storage": "admission_applications.submitted_at"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "OA-OUT-001",
+        "page": "OA-P01",
+        "source": "M10 sessions + M02 publication + M12 combinations"
+      },
+      {
+        "id": "OA-OUT-002",
+        "page": "OA-P01",
+        "source": "M02 approved revision"
+      },
+      {
+        "id": "OA-OUT-003",
+        "page": "OA-P02",
+        "source": "Server validators"
+      },
+      {
+        "id": "OA-OUT-004",
+        "page": "OA-P02",
+        "source": "Shared media service"
+      },
+      {
+        "id": "OA-OUT-005",
+        "page": "OA-P03",
+        "source": "admission_applications"
+      },
+      {
+        "id": "OA-OUT-006",
+        "page": "OA-P03",
+        "source": "Token issuance response"
+      },
+      {
+        "id": "OA-OUT-007",
+        "page": "OA-P04",
+        "source": "Canonical app status mapping"
+      },
+      {
+        "id": "OA-OUT-008",
+        "page": "OA-P05",
+        "source": "admission_reviews + revision"
+      },
+      {
+        "id": "OA-OUT-009",
+        "page": "OA-P06",
+        "source": "admission_applications"
+      },
+      {
+        "id": "OA-OUT-010",
+        "page": "OA-P06",
+        "source": "M10 shared review views"
+      },
+      {
+        "id": "OA-OUT-011",
+        "page": "OA-P06",
+        "source": "Shared staged import and decisions"
+      },
+      {
+        "id": "OA-OUT-012",
+        "page": "OA-P06",
+        "source": "admission_enrollments + M06/M05"
+      },
+      {
+        "id": "OA-OUT-013",
+        "page": "OA-P07",
+        "source": "admission_tracking_tokens"
+      },
+      {
+        "id": "OA-OUT-014",
+        "page": "OA-P07",
+        "source": "Token service and audit"
+      },
+      {
+        "id": "OA-OUT-015",
+        "page": "OA-P08",
+        "source": "admission_applications"
+      },
+      {
+        "id": "OA-OUT-016",
+        "page": "OA-P08",
+        "source": "admission_enrollments + applications"
+      },
+      {
+        "id": "OA-OUT-017",
+        "page": "OA-P08",
+        "source": "Canonical shared dataset"
+      },
+      {
+        "id": "OA-OUT-018",
+        "page": "OA-P08",
+        "source": "M12/M06/M10"
+      }
+    ],
+    "rules": [
+      {
+        "id": "OA-BR-001",
+        "source": "B-10"
+      },
+      {
+        "id": "OA-BR-002",
+        "source": "B-10"
+      },
+      {
+        "id": "OA-BR-003",
+        "source": "B-10"
+      },
+      {
+        "id": "OA-BR-004",
+        "source": "B-12"
+      },
+      {
+        "id": "OA-BR-005",
+        "source": "B-12"
+      },
+      {
+        "id": "OA-BR-006",
+        "source": "B-12"
+      },
+      {
+        "id": "OA-BR-007",
+        "source": "B-12"
+      },
+      {
+        "id": "OA-BR-008",
+        "source": "B-12"
+      },
+      {
+        "id": "OA-BR-009",
+        "source": "B-12"
+      },
+      {
+        "id": "OA-BR-010",
+        "source": "B-11"
+      },
+      {
+        "id": "OA-BR-011",
+        "source": "B-11"
+      },
+      {
+        "id": "OA-BR-012",
+        "source": "B-13"
+      },
+      {
+        "id": "OA-BR-013",
+        "source": "B-13"
+      },
+      {
+        "id": "OA-BR-014",
+        "source": "B-14"
+      },
+      {
+        "id": "OA-BR-015",
+        "source": "B-16"
+      },
+      {
+        "id": "OA-BR-016",
+        "source": "OA-D01"
+      },
+      {
+        "id": "OA-BR-017",
+        "source": "OA-D01"
+      },
+      {
+        "id": "OA-BR-018",
+        "source": "OA-D01"
+      },
+      {
+        "id": "OA-BR-019",
+        "source": "OA-D02"
+      },
+      {
+        "id": "OA-BR-020",
+        "source": "OA-D02"
+      },
+      {
+        "id": "OA-BR-021",
+        "source": "OA-D02"
+      },
+      {
+        "id": "OA-BR-022",
+        "source": "OA-D03"
+      },
+      {
+        "id": "OA-BR-023",
+        "source": "OA-D03"
+      },
+      {
+        "id": "OA-BR-024",
+        "source": "OA-D03"
+      },
+      {
+        "id": "OA-BR-025",
+        "source": "OA-D04"
+      },
+      {
+        "id": "OA-BR-026",
+        "source": "OA-D04"
+      },
+      {
+        "id": "OA-BR-027",
+        "source": "OA-D05"
+      },
+      {
+        "id": "OA-BR-028",
+        "source": "OA-D05"
+      },
+      {
+        "id": "OA-BR-029",
+        "source": "OA-D06"
+      },
+      {
+        "id": "OA-BR-030",
+        "source": "OA-D06"
+      },
+      {
+        "id": "OA-BR-031",
+        "source": "OA-D06"
+      },
+      {
+        "id": "OA-BR-032",
+        "source": "B-16"
+      },
+      {
+        "id": "OA-BR-033",
+        "source": "B-16"
+      },
+      {
+        "id": "OA-BR-034",
+        "source": "B-16"
+      }
+    ],
+    "dialog_aliases": [
+      {
+        "r1_alias": "OA-D01",
+        "r2_id": "OA-DLG-01",
+        "page": "OA-P02",
+        "purpose": "Review submission"
+      },
+      {
+        "r1_alias": "OA-D02",
+        "r2_id": "OA-DLG-02",
+        "page": "OA-P02",
+        "purpose": "Upload failure"
+      },
+      {
+        "r1_alias": "OA-D03",
+        "r2_id": "OA-DLG-03",
+        "page": "OA-P03",
+        "purpose": "Confirm saved credential"
+      },
+      {
+        "r1_alias": "OA-D04",
+        "r2_id": "OA-DLG-04",
+        "page": "OA-P04",
+        "purpose": "End tracking session"
+      },
+      {
+        "r1_alias": "OA-D05",
+        "r2_id": "OA-DLG-05",
+        "page": "OA-P05",
+        "purpose": "Confirm correction"
+      },
+      {
+        "r1_alias": "OA-D06",
+        "r2_id": "OA-DLG-06",
+        "page": "OA-P06",
+        "purpose": "Selection import preview"
+      },
+      {
+        "r1_alias": "OA-D07",
+        "r2_id": "OA-DLG-07",
+        "page": "OA-P07",
+        "purpose": "Reissue"
+      },
+      {
+        "r1_alias": "OA-D08",
+        "r2_id": "OA-DLG-08",
+        "page": "OA-P07",
+        "purpose": "Revoke"
+      },
+      {
+        "r1_alias": "OA-D09",
+        "r2_id": "OA-DLG-09",
+        "page": "OA-P08",
+        "purpose": "Export confirmation"
+      }
+    ]
+  },
+  {
+    "module": "M12",
+    "counts": {
+      "functions": 35,
+      "pages": 10,
+      "sections": 42,
+      "dialogs": 14,
+      "inputs": 49,
+      "outputs": 23,
+      "rules": 38,
+      "contracts": 12,
+      "db_objects": 14,
+      "event_rows": 4,
+      "decisions": 7,
+      "planned_tests": 73
+    },
+    "functions": [
+      {
+        "id": "AC-F-001",
+        "page": "AC-P01",
+        "name": "Resolve academic year context"
+      },
+      {
+        "id": "AC-F-002",
+        "page": "AC-P01",
+        "name": "Show readiness by class"
+      },
+      {
+        "id": "AC-F-003",
+        "page": "AC-P02",
+        "name": "Create class identity"
+      },
+      {
+        "id": "AC-F-004",
+        "page": "AC-P02",
+        "name": "Edit class descriptive metadata"
+      },
+      {
+        "id": "AC-F-005",
+        "page": "AC-P02",
+        "name": "Archive class"
+      },
+      {
+        "id": "AC-F-006",
+        "page": "AC-P03",
+        "name": "Maintain section master"
+      },
+      {
+        "id": "AC-F-007",
+        "page": "AC-P03",
+        "name": "Maintain shift master"
+      },
+      {
+        "id": "AC-F-008",
+        "page": "AC-P03",
+        "name": "Maintain academic group master"
+      },
+      {
+        "id": "AC-F-009",
+        "page": "AC-P03",
+        "name": "Preview dimension usage"
+      },
+      {
+        "id": "AC-F-010",
+        "page": "AC-P04",
+        "name": "Create subject master"
+      },
+      {
+        "id": "AC-F-011",
+        "page": "AC-P04",
+        "name": "Edit subject metadata"
+      },
+      {
+        "id": "AC-F-012",
+        "page": "AC-P04",
+        "name": "Archive subject"
+      },
+      {
+        "id": "AC-F-013",
+        "page": "AC-P05",
+        "name": "Create yearly class-section combination"
+      },
+      {
+        "id": "AC-F-014",
+        "page": "AC-P05",
+        "name": "Update unreferenced combination"
+      },
+      {
+        "id": "AC-F-015",
+        "page": "AC-P05",
+        "name": "Set physical capacity"
+      },
+      {
+        "id": "AC-F-016",
+        "page": "AC-P05",
+        "name": "Archive class-section"
+      },
+      {
+        "id": "AC-F-017",
+        "page": "AC-P05",
+        "name": "Show capacity measures"
+      },
+      {
+        "id": "AC-F-018",
+        "page": "AC-P06",
+        "name": "Create class-subject combination"
+      },
+      {
+        "id": "AC-F-019",
+        "page": "AC-P06",
+        "name": "Set compulsory/optional type"
+      },
+      {
+        "id": "AC-F-020",
+        "page": "AC-P06",
+        "name": "Set weekly period requirement"
+      },
+      {
+        "id": "AC-F-021",
+        "page": "AC-P06",
+        "name": "Validate optional subject selection context"
+      },
+      {
+        "id": "AC-F-022",
+        "page": "AC-P06",
+        "name": "Archive or revise subject combination"
+      },
+      {
+        "id": "AC-F-023",
+        "page": "AC-P07",
+        "name": "Create classroom"
+      },
+      {
+        "id": "AC-F-024",
+        "page": "AC-P07",
+        "name": "Edit room details/capacity"
+      },
+      {
+        "id": "AC-F-025",
+        "page": "AC-P07",
+        "name": "Archive classroom"
+      },
+      {
+        "id": "AC-F-026",
+        "page": "AC-P08",
+        "name": "List compatible teacher assignments"
+      },
+      {
+        "id": "AC-F-027",
+        "page": "AC-P08",
+        "name": "Create subject teacher assignment"
+      },
+      {
+        "id": "AC-F-028",
+        "page": "AC-P08",
+        "name": "Set class teacher"
+      },
+      {
+        "id": "AC-F-029",
+        "page": "AC-P08",
+        "name": "End or correct teacher assignment"
+      },
+      {
+        "id": "AC-F-030",
+        "page": "AC-P09",
+        "name": "Preview annual mapping"
+      },
+      {
+        "id": "AC-F-031",
+        "page": "AC-P09",
+        "name": "Apply annual mapping"
+      },
+      {
+        "id": "AC-F-032",
+        "page": "AC-P09",
+        "name": "Report mapping conflicts"
+      },
+      {
+        "id": "AC-F-033",
+        "page": "AC-P10",
+        "name": "Academic structure report"
+      },
+      {
+        "id": "AC-F-034",
+        "page": "AC-P10",
+        "name": "Capacity and weekly requirements report"
+      },
+      {
+        "id": "AC-F-035",
+        "page": "AC-P10",
+        "name": "Export authorized academic report"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "AC-IN-001",
+        "pages": [
+          "AC-P01",
+          "AC-P05",
+          "AC-P06",
+          "AC-P08",
+          "AC-P10"
+        ],
+        "storage": "class_sections.academic_year_id / class_subjects.academic_year_id or query"
+      },
+      {
+        "id": "AC-IN-002",
+        "pages": [
+          "AC-P02"
+        ],
+        "storage": "classes.name_bn"
+      },
+      {
+        "id": "AC-IN-003",
+        "pages": [
+          "AC-P02"
+        ],
+        "storage": "classes.name_en"
+      },
+      {
+        "id": "AC-IN-004",
+        "pages": [
+          "AC-P02"
+        ],
+        "storage": "classes.class_code"
+      },
+      {
+        "id": "AC-IN-005",
+        "pages": [
+          "AC-P02"
+        ],
+        "storage": "classes.level_order"
+      },
+      {
+        "id": "AC-IN-006",
+        "pages": [
+          "AC-P02",
+          "AC-P03",
+          "AC-P04",
+          "AC-P07"
+        ],
+        "storage": "classes/sections/shifts/academic_groups/subjects/classrooms.is_active"
+      },
+      {
+        "id": "AC-IN-007",
+        "pages": [
+          "AC-P03"
+        ],
+        "storage": "sections.name"
+      },
+      {
+        "id": "AC-IN-008",
+        "pages": [
+          "AC-P03"
+        ],
+        "storage": "shifts.name"
+      },
+      {
+        "id": "AC-IN-009",
+        "pages": [
+          "AC-P03"
+        ],
+        "storage": "shifts.start_time"
+      },
+      {
+        "id": "AC-IN-010",
+        "pages": [
+          "AC-P03"
+        ],
+        "storage": "shifts.end_time"
+      },
+      {
+        "id": "AC-IN-011",
+        "pages": [
+          "AC-P03"
+        ],
+        "storage": "academic_groups.name"
+      },
+      {
+        "id": "AC-IN-012",
+        "pages": [
+          "AC-P03"
+        ],
+        "storage": "academic_groups.code"
+      },
+      {
+        "id": "AC-IN-013",
+        "pages": [
+          "AC-P04"
+        ],
+        "storage": "subjects.subject_code"
+      },
+      {
+        "id": "AC-IN-014",
+        "pages": [
+          "AC-P04"
+        ],
+        "storage": "subjects.name_bn"
+      },
+      {
+        "id": "AC-IN-015",
+        "pages": [
+          "AC-P04"
+        ],
+        "storage": "subjects.name_en"
+      },
+      {
+        "id": "AC-IN-016",
+        "pages": [
+          "AC-P04"
+        ],
+        "storage": "subjects.short_name"
+      },
+      {
+        "id": "AC-IN-017",
+        "pages": [
+          "AC-P05",
+          "AC-P06"
+        ],
+        "storage": "class_sections.class_id / class_subjects.class_id"
+      },
+      {
+        "id": "AC-IN-018",
+        "pages": [
+          "AC-P05"
+        ],
+        "storage": "class_sections.section_id"
+      },
+      {
+        "id": "AC-IN-019",
+        "pages": [
+          "AC-P05"
+        ],
+        "storage": "class_sections.shift_id"
+      },
+      {
+        "id": "AC-IN-020",
+        "pages": [
+          "AC-P05",
+          "AC-P06"
+        ],
+        "storage": "class_sections.medium_id / class_subjects.medium_id"
+      },
+      {
+        "id": "AC-IN-021",
+        "pages": [
+          "AC-P05",
+          "AC-P06"
+        ],
+        "storage": "class_sections.group_id / class_subjects.group_id"
+      },
+      {
+        "id": "AC-IN-022",
+        "pages": [
+          "AC-P05"
+        ],
+        "storage": "class_sections.capacity"
+      },
+      {
+        "id": "AC-IN-023",
+        "pages": [
+          "AC-P05"
+        ],
+        "storage": "class_sections.status"
+      },
+      {
+        "id": "AC-IN-024",
+        "pages": [
+          "AC-P06"
+        ],
+        "storage": "class_subjects.subject_id"
+      },
+      {
+        "id": "AC-IN-025",
+        "pages": [
+          "AC-P06"
+        ],
+        "storage": "class_subjects.subject_type"
+      },
+      {
+        "id": "AC-IN-026",
+        "pages": [
+          "AC-P06"
+        ],
+        "storage": "class_subjects.weekly_periods"
+      },
+      {
+        "id": "AC-IN-027",
+        "pages": [
+          "AC-P07"
+        ],
+        "storage": "classrooms.room_code"
+      },
+      {
+        "id": "AC-IN-028",
+        "pages": [
+          "AC-P07"
+        ],
+        "storage": "classrooms.room_name"
+      },
+      {
+        "id": "AC-IN-029",
+        "pages": [
+          "AC-P07"
+        ],
+        "storage": "classrooms.capacity"
+      },
+      {
+        "id": "AC-IN-030",
+        "pages": [
+          "AC-P07"
+        ],
+        "storage": "classrooms.room_type"
+      },
+      {
+        "id": "AC-IN-031",
+        "pages": [
+          "AC-P08"
+        ],
+        "storage": "teacher_assignments.teacher_id / class_teacher_assignments.teacher_id via M07"
+      },
+      {
+        "id": "AC-IN-032",
+        "pages": [
+          "AC-P08"
+        ],
+        "storage": "teacher_assignments.class_section_id / class_teacher_assignments.class_section_id via M07"
+      },
+      {
+        "id": "AC-IN-033",
+        "pages": [
+          "AC-P08"
+        ],
+        "storage": "teacher_assignments.class_subject_id via M07"
+      },
+      {
+        "id": "AC-IN-034",
+        "pages": [
+          "AC-P08"
+        ],
+        "storage": "M07 assignment service effective_from"
+      },
+      {
+        "id": "AC-IN-035",
+        "pages": [
+          "AC-P08"
+        ],
+        "storage": "M07 assignment service effective_to"
+      },
+      {
+        "id": "AC-IN-036",
+        "pages": [
+          "AC-P09"
+        ],
+        "storage": "Annual mapping command only"
+      },
+      {
+        "id": "AC-IN-037",
+        "pages": [
+          "AC-P09"
+        ],
+        "storage": "Annual mapping command only"
+      },
+      {
+        "id": "AC-IN-038",
+        "pages": [
+          "AC-P09"
+        ],
+        "storage": "Annual mapping preview command"
+      },
+      {
+        "id": "AC-IN-039",
+        "pages": [
+          "AC-P09"
+        ],
+        "storage": "Shared operation receipt / proposed preview evidence"
+      },
+      {
+        "id": "AC-IN-040",
+        "pages": [
+          "AC-P02",
+          "AC-P03",
+          "AC-P04",
+          "AC-P05",
+          "AC-P06",
+          "AC-P07",
+          "AC-P08",
+          "AC-P09"
+        ],
+        "storage": "Shared protected audit/approval evidence"
+      },
+      {
+        "id": "AC-IN-041",
+        "pages": [
+          "AC-P02",
+          "AC-P03",
+          "AC-P04",
+          "AC-P05",
+          "AC-P06",
+          "AC-P07",
+          "AC-P08",
+          "AC-P09"
+        ],
+        "storage": "Canonical concurrency guard (STEP00.06)"
+      },
+      {
+        "id": "AC-IN-042",
+        "pages": [
+          "AC-P01",
+          "AC-P05",
+          "AC-P06",
+          "AC-P08",
+          "AC-P10"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "AC-IN-043",
+        "pages": [
+          "AC-P05",
+          "AC-P06",
+          "AC-P08",
+          "AC-P10"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "AC-IN-044",
+        "pages": [
+          "AC-P05",
+          "AC-P06",
+          "AC-P08",
+          "AC-P10"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "AC-IN-045",
+        "pages": [
+          "AC-P05",
+          "AC-P08",
+          "AC-P10"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "AC-IN-046",
+        "pages": [
+          "AC-P02",
+          "AC-P03",
+          "AC-P04",
+          "AC-P05",
+          "AC-P06",
+          "AC-P07",
+          "AC-P08",
+          "AC-P10"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "AC-IN-047",
+        "pages": [
+          "AC-P02",
+          "AC-P03",
+          "AC-P04",
+          "AC-P05",
+          "AC-P06",
+          "AC-P07",
+          "AC-P08",
+          "AC-P10"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "AC-IN-048",
+        "pages": [
+          "AC-P10"
+        ],
+        "storage": "Shared export request"
+      },
+      {
+        "id": "AC-IN-049",
+        "pages": [
+          "AC-P05",
+          "AC-P10"
+        ],
+        "storage": "Query only"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "AC-OUT-001",
+        "page": "AC-P01",
+        "source": "M04 + classes/class_sections/class_subjects"
+      },
+      {
+        "id": "AC-OUT-002",
+        "page": "AC-P02",
+        "source": "classes"
+      },
+      {
+        "id": "AC-OUT-003",
+        "page": "AC-P03",
+        "source": "sections/shifts/academic_groups"
+      },
+      {
+        "id": "AC-OUT-004",
+        "page": "AC-P03",
+        "source": "Class/subject combinations and dependent services"
+      },
+      {
+        "id": "AC-OUT-005",
+        "page": "AC-P04",
+        "source": "subjects"
+      },
+      {
+        "id": "AC-OUT-006",
+        "page": "AC-P05",
+        "source": "class_sections + master labels"
+      },
+      {
+        "id": "AC-OUT-007",
+        "page": "AC-P05",
+        "source": "class_sections.capacity + M06 occupancy"
+      },
+      {
+        "id": "AC-OUT-008",
+        "page": "AC-P05",
+        "source": "M10 live holds + physical source"
+      },
+      {
+        "id": "AC-OUT-009",
+        "page": "AC-P05",
+        "source": "M10 quota/confirmed/holds"
+      },
+      {
+        "id": "AC-OUT-010",
+        "page": "AC-P05",
+        "source": "Locked dependency read"
+      },
+      {
+        "id": "AC-OUT-011",
+        "page": "AC-P06",
+        "source": "class_subjects + class/subject labels"
+      },
+      {
+        "id": "AC-OUT-012",
+        "page": "AC-P06",
+        "source": "Compatible class_subjects"
+      },
+      {
+        "id": "AC-OUT-013",
+        "page": "AC-P06",
+        "source": "class_subjects.weekly_periods"
+      },
+      {
+        "id": "AC-OUT-014",
+        "page": "AC-P07",
+        "source": "classrooms"
+      },
+      {
+        "id": "AC-OUT-015",
+        "page": "AC-P07",
+        "source": "M14/M20/M24 current published refs"
+      },
+      {
+        "id": "AC-OUT-016",
+        "page": "AC-P08",
+        "source": "M07 canonical assignments + M12 labels"
+      },
+      {
+        "id": "AC-OUT-017",
+        "page": "AC-P08",
+        "source": "M07/M05"
+      },
+      {
+        "id": "AC-OUT-018",
+        "page": "AC-P09",
+        "source": "Source/target canonical read"
+      },
+      {
+        "id": "AC-OUT-019",
+        "page": "AC-P09",
+        "source": "Shared receipt and target records"
+      },
+      {
+        "id": "AC-OUT-020",
+        "page": "AC-P10",
+        "source": "class_sections/class_subjects"
+      },
+      {
+        "id": "AC-OUT-021",
+        "page": "AC-P10",
+        "source": "class_subjects"
+      },
+      {
+        "id": "AC-OUT-022",
+        "page": "AC-P10",
+        "source": "M12 + M06 + M10"
+      },
+      {
+        "id": "AC-OUT-023",
+        "page": "AC-P10",
+        "source": "M12 rooms, M07 assignments"
+      }
+    ],
+    "rules": [
+      {
+        "id": "AC-BR-001",
+        "source": "AC-D01"
+      },
+      {
+        "id": "AC-BR-002",
+        "source": "AC-D01"
+      },
+      {
+        "id": "AC-BR-003",
+        "source": "AC-D01"
+      },
+      {
+        "id": "AC-BR-004",
+        "source": "AC-D02"
+      },
+      {
+        "id": "AC-BR-005",
+        "source": "AC-D02"
+      },
+      {
+        "id": "AC-BR-006",
+        "source": "AC-D02"
+      },
+      {
+        "id": "AC-BR-007",
+        "source": "AC-D03"
+      },
+      {
+        "id": "AC-BR-008",
+        "source": "AC-D03"
+      },
+      {
+        "id": "AC-BR-009",
+        "source": "AC-D03"
+      },
+      {
+        "id": "AC-BR-010",
+        "source": "AC-D03"
+      },
+      {
+        "id": "AC-BR-011",
+        "source": "AC-D03"
+      },
+      {
+        "id": "AC-BR-012",
+        "source": "AC-D04"
+      },
+      {
+        "id": "AC-BR-013",
+        "source": "AC-D04"
+      },
+      {
+        "id": "AC-BR-014",
+        "source": "AC-D04"
+      },
+      {
+        "id": "AC-BR-015",
+        "source": "AC-D04"
+      },
+      {
+        "id": "AC-BR-016",
+        "source": "B-14"
+      },
+      {
+        "id": "AC-BR-017",
+        "source": "B-11"
+      },
+      {
+        "id": "AC-BR-018",
+        "source": "B-11"
+      },
+      {
+        "id": "AC-BR-019",
+        "source": "AC-D05"
+      },
+      {
+        "id": "AC-BR-020",
+        "source": "AC-D05"
+      },
+      {
+        "id": "AC-BR-021",
+        "source": "AC-D05"
+      },
+      {
+        "id": "AC-BR-022",
+        "source": "AC-D05"
+      },
+      {
+        "id": "AC-BR-023",
+        "source": "AC-D05"
+      },
+      {
+        "id": "AC-BR-024",
+        "source": "B-04"
+      },
+      {
+        "id": "AC-BR-025",
+        "source": "B-04"
+      },
+      {
+        "id": "AC-BR-026",
+        "source": "B-04"
+      },
+      {
+        "id": "AC-BR-027",
+        "source": "B-04"
+      },
+      {
+        "id": "AC-BR-028",
+        "source": "B-05"
+      },
+      {
+        "id": "AC-BR-029",
+        "source": "AC-D06"
+      },
+      {
+        "id": "AC-BR-030",
+        "source": "AC-D06"
+      },
+      {
+        "id": "AC-BR-031",
+        "source": "AC-D07"
+      },
+      {
+        "id": "AC-BR-032",
+        "source": "AC-D07"
+      },
+      {
+        "id": "AC-BR-033",
+        "source": "AC-D07"
+      },
+      {
+        "id": "AC-BR-034",
+        "source": "AC-D07"
+      },
+      {
+        "id": "AC-BR-035",
+        "source": "B-16"
+      },
+      {
+        "id": "AC-BR-036",
+        "source": "B-16"
+      },
+      {
+        "id": "AC-BR-037",
+        "source": "B-16"
+      },
+      {
+        "id": "AC-BR-038",
+        "source": "B-16"
+      }
+    ],
+    "dialog_aliases": [
+      {
+        "r1_alias": "AC-D01",
+        "r2_id": "AC-DLG-01",
+        "page": "AC-P02",
+        "purpose": "Class editor"
+      },
+      {
+        "r1_alias": "AC-D02",
+        "r2_id": "AC-DLG-02",
+        "page": "AC-P02",
+        "purpose": "Archive confirmation"
+      },
+      {
+        "r1_alias": "AC-D03",
+        "r2_id": "AC-DLG-03",
+        "page": "AC-P03",
+        "purpose": "Section"
+      },
+      {
+        "r1_alias": "AC-D04",
+        "r2_id": "AC-DLG-04",
+        "page": "AC-P03",
+        "purpose": "Shift"
+      },
+      {
+        "r1_alias": "AC-D05",
+        "r2_id": "AC-DLG-05",
+        "page": "AC-P03",
+        "purpose": "Group"
+      },
+      {
+        "r1_alias": "AC-D06",
+        "r2_id": "AC-DLG-06",
+        "page": "AC-P04",
+        "purpose": "Subject editor"
+      },
+      {
+        "r1_alias": "AC-D07",
+        "r2_id": "AC-DLG-07",
+        "page": "AC-P05",
+        "purpose": "Combination editor"
+      },
+      {
+        "r1_alias": "AC-D08",
+        "r2_id": "AC-DLG-08",
+        "page": "AC-P05",
+        "purpose": "Capacity adjustment"
+      },
+      {
+        "r1_alias": "AC-D09",
+        "r2_id": "AC-DLG-09",
+        "page": "AC-P06",
+        "purpose": "Combination editor"
+      },
+      {
+        "r1_alias": "AC-D10",
+        "r2_id": "AC-DLG-10",
+        "page": "AC-P07",
+        "purpose": "Room editor"
+      },
+      {
+        "r1_alias": "AC-D11",
+        "r2_id": "AC-DLG-11",
+        "page": "AC-P08",
+        "purpose": "M07 assignment"
+      },
+      {
+        "r1_alias": "AC-D12",
+        "r2_id": "AC-DLG-12",
+        "page": "AC-P08",
+        "purpose": "End assignment"
+      },
+      {
+        "r1_alias": "AC-D13",
+        "r2_id": "AC-DLG-13",
+        "page": "AC-P09",
+        "purpose": "Apply annual mapping"
+      },
+      {
+        "r1_alias": "AC-D14",
+        "r2_id": "AC-DLG-14",
+        "page": "AC-P10",
+        "purpose": "Export"
+      }
+    ]
+  },
+  {
+    "module": "M13",
+    "counts": {
+      "functions": 34,
+      "pages": 9,
+      "sections": 39,
+      "dialogs": 12,
+      "inputs": 37,
+      "outputs": 20,
+      "rules": 34,
+      "contracts": 10,
+      "db_objects": 12,
+      "event_rows": 4,
+      "decisions": 6,
+      "planned_tests": 68
+    },
+    "functions": [
+      {
+        "id": "CS-F-001",
+        "page": "CS-P01",
+        "name": "Create curriculum version"
+      },
+      {
+        "id": "CS-F-002",
+        "page": "CS-P01",
+        "name": "Edit draft curriculum metadata"
+      },
+      {
+        "id": "CS-F-003",
+        "page": "CS-P01",
+        "name": "Clone curriculum to new version"
+      },
+      {
+        "id": "CS-F-004",
+        "page": "CS-P01",
+        "name": "Review curriculum version readiness"
+      },
+      {
+        "id": "CS-F-005",
+        "page": "CS-P01",
+        "name": "Archive/supersede curriculum"
+      },
+      {
+        "id": "CS-F-006",
+        "page": "CS-P02",
+        "name": "Add curriculum subject mapping"
+      },
+      {
+        "id": "CS-F-007",
+        "page": "CS-P02",
+        "name": "Edit unapproved mapping"
+      },
+      {
+        "id": "CS-F-008",
+        "page": "CS-P02",
+        "name": "View curriculum subject dependency"
+      },
+      {
+        "id": "CS-F-009",
+        "page": "CS-P03",
+        "name": "Add chapter"
+      },
+      {
+        "id": "CS-F-010",
+        "page": "CS-P03",
+        "name": "Edit draft chapter"
+      },
+      {
+        "id": "CS-F-011",
+        "page": "CS-P03",
+        "name": "Reorder chapters"
+      },
+      {
+        "id": "CS-F-012",
+        "page": "CS-P03",
+        "name": "Remove unused draft chapter"
+      },
+      {
+        "id": "CS-F-013",
+        "page": "CS-P04",
+        "name": "Add topic"
+      },
+      {
+        "id": "CS-F-014",
+        "page": "CS-P04",
+        "name": "Edit draft topic"
+      },
+      {
+        "id": "CS-F-015",
+        "page": "CS-P04",
+        "name": "Reorder topics"
+      },
+      {
+        "id": "CS-F-016",
+        "page": "CS-P04",
+        "name": "Remove unused draft topic"
+      },
+      {
+        "id": "CS-F-017",
+        "page": "CS-P05",
+        "name": "Create syllabus draft"
+      },
+      {
+        "id": "CS-F-018",
+        "page": "CS-P05",
+        "name": "Create new syllabus version"
+      },
+      {
+        "id": "CS-F-019",
+        "page": "CS-P06",
+        "name": "Select chapters"
+      },
+      {
+        "id": "CS-F-020",
+        "page": "CS-P06",
+        "name": "Select topics"
+      },
+      {
+        "id": "CS-F-021",
+        "page": "CS-P06",
+        "name": "Attach optional syllabus PDF"
+      },
+      {
+        "id": "CS-F-022",
+        "page": "CS-P06",
+        "name": "Preview syllabus"
+      },
+      {
+        "id": "CS-F-023",
+        "page": "CS-P06",
+        "name": "Save syllabus draft"
+      },
+      {
+        "id": "CS-F-024",
+        "page": "CS-P07",
+        "name": "Submit exact version for review"
+      },
+      {
+        "id": "CS-F-025",
+        "page": "CS-P07",
+        "name": "Review/approve/reject curriculum version"
+      },
+      {
+        "id": "CS-F-026",
+        "page": "CS-P07",
+        "name": "Review/approve/reject syllabus version"
+      },
+      {
+        "id": "CS-F-027",
+        "page": "CS-P07",
+        "name": "Publish approved syllabus"
+      },
+      {
+        "id": "CS-F-028",
+        "page": "CS-P07",
+        "name": "Supersede published syllabus"
+      },
+      {
+        "id": "CS-F-029",
+        "page": "CS-P08",
+        "name": "Resolve compatible exam syllabus"
+      },
+      {
+        "id": "CS-F-030",
+        "page": "CS-P08",
+        "name": "Link exact approved syllabus to exam subject"
+      },
+      {
+        "id": "CS-F-031",
+        "page": "CS-P08",
+        "name": "View exam link history"
+      },
+      {
+        "id": "CS-F-032",
+        "page": "CS-P09",
+        "name": "Curriculum hierarchy report"
+      },
+      {
+        "id": "CS-F-033",
+        "page": "CS-P09",
+        "name": "Syllabus preview/print"
+      },
+      {
+        "id": "CS-F-034",
+        "page": "CS-P09",
+        "name": "Version history and exports"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "CS-IN-001",
+        "pages": [
+          "CS-P01"
+        ],
+        "storage": "curricula.name"
+      },
+      {
+        "id": "CS-IN-002",
+        "pages": [
+          "CS-P01"
+        ],
+        "storage": "curricula.version"
+      },
+      {
+        "id": "CS-IN-003",
+        "pages": [
+          "CS-P01",
+          "CS-P02"
+        ],
+        "storage": "curricula.medium_id"
+      },
+      {
+        "id": "CS-IN-004",
+        "pages": [
+          "CS-P01",
+          "CS-P07"
+        ],
+        "storage": "curricula.status"
+      },
+      {
+        "id": "CS-IN-005",
+        "pages": [
+          "CS-P02",
+          "CS-P03",
+          "CS-P04",
+          "CS-P06"
+        ],
+        "storage": "curriculum_subjects.curriculum_id or query"
+      },
+      {
+        "id": "CS-IN-006",
+        "pages": [
+          "CS-P02"
+        ],
+        "storage": "curriculum_subjects.class_id"
+      },
+      {
+        "id": "CS-IN-007",
+        "pages": [
+          "CS-P02"
+        ],
+        "storage": "curriculum_subjects.subject_id"
+      },
+      {
+        "id": "CS-IN-008",
+        "pages": [
+          "CS-P03",
+          "CS-P05",
+          "CS-P06"
+        ],
+        "storage": "chapters.curriculum_subject_id / syllabuses.curriculum_subject_id"
+      },
+      {
+        "id": "CS-IN-009",
+        "pages": [
+          "CS-P03"
+        ],
+        "storage": "chapters.chapter_no"
+      },
+      {
+        "id": "CS-IN-010",
+        "pages": [
+          "CS-P03"
+        ],
+        "storage": "chapters.title"
+      },
+      {
+        "id": "CS-IN-011",
+        "pages": [
+          "CS-P03"
+        ],
+        "storage": "chapters.sort_order"
+      },
+      {
+        "id": "CS-IN-012",
+        "pages": [
+          "CS-P04"
+        ],
+        "storage": "topics.chapter_id"
+      },
+      {
+        "id": "CS-IN-013",
+        "pages": [
+          "CS-P04"
+        ],
+        "storage": "topics.title"
+      },
+      {
+        "id": "CS-IN-014",
+        "pages": [
+          "CS-P04"
+        ],
+        "storage": "topics.sort_order"
+      },
+      {
+        "id": "CS-IN-015",
+        "pages": [
+          "CS-P05",
+          "CS-P06"
+        ],
+        "storage": "syllabuses.academic_year_id"
+      },
+      {
+        "id": "CS-IN-016",
+        "pages": [
+          "CS-P05"
+        ],
+        "storage": "syllabuses.title"
+      },
+      {
+        "id": "CS-IN-017",
+        "pages": [
+          "CS-P05"
+        ],
+        "storage": "syllabuses.version"
+      },
+      {
+        "id": "CS-IN-018",
+        "pages": [
+          "CS-P06"
+        ],
+        "storage": "syllabus_chapters.chapter_id"
+      },
+      {
+        "id": "CS-IN-019",
+        "pages": [
+          "CS-P06"
+        ],
+        "storage": "syllabus_topics.topic_id"
+      },
+      {
+        "id": "CS-IN-020",
+        "pages": [
+          "CS-P06"
+        ],
+        "storage": "syllabuses.file_id"
+      },
+      {
+        "id": "CS-IN-021",
+        "pages": [
+          "CS-P05",
+          "CS-P07"
+        ],
+        "storage": "syllabuses.status"
+      },
+      {
+        "id": "CS-IN-022",
+        "pages": [
+          "CS-P01",
+          "CS-P02",
+          "CS-P03",
+          "CS-P04",
+          "CS-P05",
+          "CS-P06",
+          "CS-P07"
+        ],
+        "storage": "Proposed revision guard + shared approval evidence"
+      },
+      {
+        "id": "CS-IN-023",
+        "pages": [
+          "CS-P07"
+        ],
+        "storage": "Proposed curriculum_syllabus_reviews.decision / shared workflow"
+      },
+      {
+        "id": "CS-IN-024",
+        "pages": [
+          "CS-P07"
+        ],
+        "storage": "Proposed review / protected audit"
+      },
+      {
+        "id": "CS-IN-025",
+        "pages": [
+          "CS-P07"
+        ],
+        "storage": "Proposed publication evidence / M02 published projection"
+      },
+      {
+        "id": "CS-IN-026",
+        "pages": [
+          "CS-P08"
+        ],
+        "storage": "Query via M20 exam read"
+      },
+      {
+        "id": "CS-IN-027",
+        "pages": [
+          "CS-P08"
+        ],
+        "storage": "exam_syllabuses.exam_subject_id"
+      },
+      {
+        "id": "CS-IN-028",
+        "pages": [
+          "CS-P08"
+        ],
+        "storage": "exam_syllabuses.syllabus_id"
+      },
+      {
+        "id": "CS-IN-029",
+        "pages": [
+          "CS-P08"
+        ],
+        "storage": "M20 protected audit/approval evidence"
+      },
+      {
+        "id": "CS-IN-030",
+        "pages": [
+          "CS-P01",
+          "CS-P05",
+          "CS-P07",
+          "CS-P09"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "CS-IN-031",
+        "pages": [
+          "CS-P02",
+          "CS-P03",
+          "CS-P04",
+          "CS-P05",
+          "CS-P09"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "CS-IN-032",
+        "pages": [
+          "CS-P02",
+          "CS-P03",
+          "CS-P04",
+          "CS-P05",
+          "CS-P09"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "CS-IN-033",
+        "pages": [
+          "CS-P01",
+          "CS-P05",
+          "CS-P09"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "CS-IN-034",
+        "pages": [
+          "CS-P05",
+          "CS-P09"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "CS-IN-035",
+        "pages": [
+          "CS-P01",
+          "CS-P02",
+          "CS-P03",
+          "CS-P04",
+          "CS-P05",
+          "CS-P09"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "CS-IN-036",
+        "pages": [
+          "CS-P01",
+          "CS-P02",
+          "CS-P03",
+          "CS-P04",
+          "CS-P05",
+          "CS-P07",
+          "CS-P09"
+        ],
+        "storage": "Query only"
+      },
+      {
+        "id": "CS-IN-037",
+        "pages": [
+          "CS-P09"
+        ],
+        "storage": "Shared report request"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "CS-OUT-001",
+        "page": "CS-P01",
+        "source": "curricula"
+      },
+      {
+        "id": "CS-OUT-002",
+        "page": "CS-P01",
+        "source": "M12 + hierarchy + dependency review"
+      },
+      {
+        "id": "CS-OUT-003",
+        "page": "CS-P02",
+        "source": "curriculum_subjects + M12 labels"
+      },
+      {
+        "id": "CS-OUT-004",
+        "page": "CS-P02",
+        "source": "M17/M20 references"
+      },
+      {
+        "id": "CS-OUT-005",
+        "page": "CS-P03",
+        "source": "chapters"
+      },
+      {
+        "id": "CS-OUT-006",
+        "page": "CS-P04",
+        "source": "topics"
+      },
+      {
+        "id": "CS-OUT-007",
+        "page": "CS-P05",
+        "source": "syllabuses"
+      },
+      {
+        "id": "CS-OUT-008",
+        "page": "CS-P06",
+        "source": "syllabus_chapters/syllabus_topics"
+      },
+      {
+        "id": "CS-OUT-009",
+        "page": "CS-P06",
+        "source": "syllabuses.file_id + private media"
+      },
+      {
+        "id": "CS-OUT-010",
+        "page": "CS-P06",
+        "source": "Syllabus and links committed"
+      },
+      {
+        "id": "CS-OUT-011",
+        "page": "CS-P07",
+        "source": "Canonical review records and source state"
+      },
+      {
+        "id": "CS-OUT-012",
+        "page": "CS-P07",
+        "source": "Proposed review evidence/shared audit"
+      },
+      {
+        "id": "CS-OUT-013",
+        "page": "CS-P07",
+        "source": "Exact published syllabus + authorized public projection"
+      },
+      {
+        "id": "CS-OUT-014",
+        "page": "CS-P07",
+        "source": "Source state and audit/outbox"
+      },
+      {
+        "id": "CS-OUT-015",
+        "page": "CS-P08",
+        "source": "M20 exam subject + M12 + syllabus"
+      },
+      {
+        "id": "CS-OUT-016",
+        "page": "CS-P08",
+        "source": "exam_syllabuses / M20 service"
+      },
+      {
+        "id": "CS-OUT-017",
+        "page": "CS-P08",
+        "source": "M20 exact historical refs"
+      },
+      {
+        "id": "CS-OUT-018",
+        "page": "CS-P09",
+        "source": "Curriculum version and children"
+      },
+      {
+        "id": "CS-OUT-019",
+        "page": "CS-P09",
+        "source": "Syllabus selections + template"
+      },
+      {
+        "id": "CS-OUT-020",
+        "page": "CS-P09",
+        "source": "Curriculum/syllabus versions + review evidence"
+      }
+    ],
+    "rules": [
+      {
+        "id": "CS-BR-001",
+        "source": "CS-D01"
+      },
+      {
+        "id": "CS-BR-002",
+        "source": "CS-D01"
+      },
+      {
+        "id": "CS-BR-003",
+        "source": "CS-D01"
+      },
+      {
+        "id": "CS-BR-004",
+        "source": "CS-D01"
+      },
+      {
+        "id": "CS-BR-005",
+        "source": "CS-D02"
+      },
+      {
+        "id": "CS-BR-006",
+        "source": "CS-D02"
+      },
+      {
+        "id": "CS-BR-007",
+        "source": "CS-D02"
+      },
+      {
+        "id": "CS-BR-008",
+        "source": "CS-D02"
+      },
+      {
+        "id": "CS-BR-009",
+        "source": "CS-D02"
+      },
+      {
+        "id": "CS-BR-010",
+        "source": "CS-D02"
+      },
+      {
+        "id": "CS-BR-011",
+        "source": "CS-D03"
+      },
+      {
+        "id": "CS-BR-012",
+        "source": "CS-D03"
+      },
+      {
+        "id": "CS-BR-013",
+        "source": "CS-D03"
+      },
+      {
+        "id": "CS-BR-014",
+        "source": "CS-D03"
+      },
+      {
+        "id": "CS-BR-015",
+        "source": "CS-D03"
+      },
+      {
+        "id": "CS-BR-016",
+        "source": "CS-D03"
+      },
+      {
+        "id": "CS-BR-017",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-018",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-019",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-020",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-021",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-022",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-023",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-024",
+        "source": "CS-D04"
+      },
+      {
+        "id": "CS-BR-025",
+        "source": "CS-D05"
+      },
+      {
+        "id": "CS-BR-026",
+        "source": "CS-D05"
+      },
+      {
+        "id": "CS-BR-027",
+        "source": "CS-D05"
+      },
+      {
+        "id": "CS-BR-028",
+        "source": "CS-D05"
+      },
+      {
+        "id": "CS-BR-029",
+        "source": "CS-D06"
+      },
+      {
+        "id": "CS-BR-030",
+        "source": "B-16"
+      },
+      {
+        "id": "CS-BR-031",
+        "source": "B-16"
+      },
+      {
+        "id": "CS-BR-032",
+        "source": "B-16"
+      },
+      {
+        "id": "CS-BR-033",
+        "source": "B-16"
+      },
+      {
+        "id": "CS-BR-034",
+        "source": "B-16"
+      }
+    ],
+    "dialog_aliases": [
+      {
+        "r1_alias": "CS-D01",
+        "r2_id": "CS-DLG-01",
+        "page": "CS-P01",
+        "purpose": "Curriculum editor"
+      },
+      {
+        "r1_alias": "CS-D02",
+        "r2_id": "CS-DLG-02",
+        "page": "CS-P02",
+        "purpose": "Subject mapping"
+      },
+      {
+        "r1_alias": "CS-D03",
+        "r2_id": "CS-DLG-03",
+        "page": "CS-P03",
+        "purpose": "Chapter editor"
+      },
+      {
+        "r1_alias": "CS-D04",
+        "r2_id": "CS-DLG-04",
+        "page": "CS-P04",
+        "purpose": "Topic editor"
+      },
+      {
+        "r1_alias": "CS-D05",
+        "r2_id": "CS-DLG-05",
+        "page": "CS-P05",
+        "purpose": "New syllabus version"
+      },
+      {
+        "r1_alias": "CS-D06",
+        "r2_id": "CS-DLG-06",
+        "page": "CS-P06",
+        "purpose": "Remove selection"
+      },
+      {
+        "r1_alias": "CS-D07",
+        "r2_id": "CS-DLG-07",
+        "page": "CS-P06",
+        "purpose": "Upload/replace PDF"
+      },
+      {
+        "r1_alias": "CS-D08",
+        "r2_id": "CS-DLG-08",
+        "page": "CS-P07",
+        "purpose": "Review decision"
+      },
+      {
+        "r1_alias": "CS-D09",
+        "r2_id": "CS-DLG-09",
+        "page": "CS-P07",
+        "purpose": "Publish"
+      },
+      {
+        "r1_alias": "CS-D10",
+        "r2_id": "CS-DLG-10",
+        "page": "CS-P07",
+        "purpose": "Supersede"
+      },
+      {
+        "r1_alias": "CS-D11",
+        "r2_id": "CS-DLG-11",
+        "page": "CS-P08",
+        "purpose": "Link confirmation"
+      },
+      {
+        "r1_alias": "CS-D12",
+        "r2_id": "CS-DLG-12",
+        "page": "CS-P09",
+        "purpose": "Export"
+      }
+    ]
+  }
+]

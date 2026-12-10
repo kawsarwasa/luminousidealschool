@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-10 — M11–M13 R2 final acceptance / STEP 00.03 closure
+
+- Owner accepted 30 R2 requirements/design files and all 19 decision IDs OA-D01–06, AC-D01–07 and CS-D01–06. R2 historical evidence preserved; outstanding technical verification deferred.
+- 13/27 requirements modules accepted (48.15%); STEP 00.03 closed. M14–M19 batch authorized under STEP 00.04.
+- Documentation only; no source, asset, migration, runtime or deployment changes. [Acceptance record](batches/M11-M13_R2/ACCEPTANCE.md).
+
 ## 2026-12-10 — M07–M10 R3 final acceptance
 
 - Owner accepted all 40 R3 requirements/design files and B-01–B-16. R3 corrections and historical review evidence preserved. Technical verification deferred.
