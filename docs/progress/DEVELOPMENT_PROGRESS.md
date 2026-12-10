@@ -1,9 +1,9 @@
 # Development Progress Tracker
 
-Updated 2026-12-10. Phase 00 / STEP 00.02 — requirements finalization. This tracks accepted specifications, not completed software.
+Updated 2026-12-10. Phase 00 / STEP 00.03 — M06–M13 requirements finalization (per original Master roadmap; earlier M06 checkpoint labels retained as historical). This tracks accepted specifications, not completed software.
 
-- Accepted modules: 5/27 (18.52%).
-- Remaining: 22/27.
+- Accepted modules: 6/27 (22.22%).
+- Remaining: 21/27.
 - M04 — School Configuration. M04-01 Function List approved (30 functions and 10 dependency findings); saved under docs/modules/M04_School_Configuration/01_Function_List.md.
 - M04-02 Page Inventory approved (15 pages, 30 function mappings, 9 navigation groups, 10 dialogs, 12 acceptance criteria, architecture); checkpoint: docs/modules/M04_School_Configuration/02_Page_Inventory.md.
 - M04-03 Page Structure approved: 15 pages, 70 actual sections (corrected summary count), 13 controls, 18 filter rules, 47 baseline field placements, 10 dialogs, 20 tests, common states/responsive layout; checkpoint: docs/modules/M04_School_Configuration/03_Page_Structure.md.
@@ -33,7 +33,8 @@ Updated 2026-12-10. Phase 00 / STEP 00.02 — requirements finalization. This tr
 - M06-07 Module Integration approved: 26 module mappings, 18 contracts, 18 event families, 14 shared envelope fields, 12 request/12 response fields, 10 statuses, 56 output mappings, 32 rules, 36 tests, 12 findings; canonical conversion/capacity/eligibility/history/promotion, atomic shared events and compatibility/design. Checkpoint: docs/modules/M06_Student_Management/07_Module_Integration.md.
 - M06-08 Database Mapping approved: 20 table designs (7 existing, 6 new, 7 shared), 15 additional columns, 4 constraint changes, 88 input/56 output mappings, 32 constraints, 20 index candidates, 36 rules, 40 tests, 12 decisions; historical integrity, idempotency, ERD, transactions/revision/migration/security/design. Checkpoint: docs/modules/M06_Student_Management/08_Database_Mapping.md.
 - M06-09 UI/UX Wireframe approved: 11 wireframes, 57 sections, 4 nav groups, 7 profile views, 12 dialogs, 88 input/56 output placements, 26 component mappings, 28 rules, 36 tests, 8 findings, 11 common states, responsive/accessibility/compatibility/original design. Checkpoint: docs/modules/M06_Student_Management/09_UI_UX_Wireframe.md.
-- Current module: M06 — Student Management; M06-10 Final Documentation proposal authorized, not accepted.
+- M06-10 Final Specification V1.0 accepted: 40 functions, 11 pages, 57 sections, 88 inputs, 56 outputs, 302 rules, 256 planned tests, 84 findings, 16 reconciliations, original design and all nine approved specifications retained. Checkpoint: docs/modules/M06_Student_Management/10_Final_Specification_V1.0.md. All ten requirements steps accepted.
+- Current module: M07 — Teacher Management; M07-01 Function List proposal authorized, not approved.
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -43,8 +44,8 @@ Updated 2026-12-10. Phase 00 / STEP 00.02 — requirements finalization. This tr
 | M03 | Admin Dashboard | Final specification accepted | Not verified / pending |
 | M04 | School Configuration | Final specification accepted (10/10) | Not verified / pending |
 | M05 | User & Permission Management | Final specification accepted (10/10) | Not verified / pending |
-| M06 | Student Management | M06-09 approved; M06-10 proposal authorized (9/10 approved) | Not verified / pending |
-| M07 | Teacher Management | Pending | Not verified / pending |
+| M06 | Student Management | Final specification accepted (10/10) | Not verified / pending |
+| M07 | Teacher Management | M07-01 proposal authorized (0/10 approved) | Not verified / pending |
 | M08 | Employee Management | Pending | Not verified / pending |
 | M09 | HR Management | Pending | Not verified / pending |
 | M10 | Manual Admission | Pending | Not verified / pending |
@@ -85,7 +86,7 @@ M01 and M02 final specifications were accepted in prior reviews. Original files 
 | M04-09 UI/UX Wireframe | Approved; documentation checkpoint |
 | M04-10 Final Documentation | Accepted; documentation checkpoint |
 
-Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M06-10 Final Documentation for acceptance; do not persist it as accepted or begin M07 before explicit acceptance.
+Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-015 is revised; the master prompt and architecture specify the checkpoint. No implementation, migration or runtime test was performed. Next: present M07-01 Function List for review; do not persist as approved or begin M07-02 before explicit approval.
 
 ## M05 step tracker
 
@@ -115,4 +116,19 @@ Owner-approved per-step documentation push policy is effective 2026-12-09. ARCH-
 | M06-07 Module Integration | Approved; documentation checkpoint |
 | M06-08 Database Mapping | Approved; documentation checkpoint |
 | M06-09 UI/UX Wireframe | Approved; documentation checkpoint |
-| M06-10 Final Documentation | Proposal authorized; awaiting final acceptance |
+| M06-10 Final Documentation | Accepted; documentation checkpoint |
+
+## M07 step tracker
+
+| Step | Status |
+|---|---|
+| M07-01 Function List | Proposal authorized; awaiting content approval |
+| M07-02 Page Inventory | Pending |
+| M07-03 Page Structure & Filter Applicability | Pending |
+| M07-04 Input Specification | Pending |
+| M07-05 Output Specification | Pending |
+| M07-06 Business Rules | Pending |
+| M07-07 Module Integration | Pending |
+| M07-08 Database Mapping | Pending |
+| M07-09 UI/UX Wireframe | Pending |
+| M07-10 Final Documentation | Pending |

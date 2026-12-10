@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06 final specification acceptance
+
+- Owner accepted M06 V1.0, all nine checkpoints, 16 reconciliations, 302 rule IDs, 256 planned tests, 84 recorded findings, original design and carry-forward dependencies. Added `docs/modules/M06_Student_Management/10_Final_Specification_V1.0.md`.
+- M06 10/10 accepted; 6/27 modules (22.22%), 21 remaining. M07-01 proposal authorized only. Tracker milestone label aligned with original Master SRS STEP 00.03 (M06–M13); historical checkpoint labels unchanged. No new roadmap, code, asset, migration or runtime test.
+
 ## 2026-12-10 — M06-09 UI/UX wireframe checkpoint
 
 - Owner approved 11 wireframes, 57 sections, 4 nav groups, 7 profile views, 12 dialogs, 88 inputs/56 outputs, 26 components, 28 rules, 36 tests, 8 findings, 11 states, responsiveness/accessibility/compatibility/design. Added `docs/modules/M06_Student_Management/09_UI_UX_Wireframe.md`.
