@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06-09 UI/UX wireframe checkpoint
+
+- Owner approved 11 wireframes, 57 sections, 4 nav groups, 7 profile views, 12 dialogs, 88 inputs/56 outputs, 26 components, 28 rules, 36 tests, 8 findings, 11 states, responsiveness/accessibility/compatibility/design. Added `docs/modules/M06_Student_Management/09_UI_UX_Wireframe.md`.
+- M06 9/10 approved; M06-10 final proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-10 — M06-08 database mapping checkpoint
 
 - Owner approved 20 table designs (7 existing, 6 new, 7 shared), 15 additional columns, 4 constraint changes, 88 input/56 output mappings, 32 constraints, 20 index candidates, 36 rules, 40 tests, 12 decisions, ERD, history/identity/idempotency/transactions/revision/migration/security/design. Added `docs/modules/M06_Student_Management/08_Database_Mapping.md`.
