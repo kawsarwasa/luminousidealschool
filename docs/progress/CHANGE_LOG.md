@@ -1,5 +1,10 @@
 # Project Change Log
 
+## 2026-12-10 — M06-02 page inventory checkpoint
+
+- Owner approved 11 pages, 40 function mappings, four navigation groups, 12 dialogs, 14 acceptance criteria, profile-based navigation, routes/ownership, compatibility/security and original design. Added `docs/modules/M06_Student_Management/02_Page_Inventory.md`.
+- M06 2/10 approved; M06-03 proposal authorized only. Overall 5/27 accepted. No source/asset edits, implementation, migration or runtime tests.
+
 ## 2026-12-09 — M06-01 function list checkpoint
 
 - Owner approved 40 functions, 12 findings, permanent identity, guardian relationships, year-wise enrollment, rolls/subjects, Excel import, historical preservation, account/admission/promotion integration, security and original design. Added `docs/modules/M06_Student_Management/01_Function_List.md`.
