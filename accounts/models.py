@@ -51,6 +51,7 @@ class User(AbstractBaseUser, SchoolScopedModel):
         db_table = "users"
         constraints = [
             models.UniqueConstraint(Lower("username"), "school", name="users_school_username_ci_uniq"),
+            models.UniqueConstraint(fields=["school", "id"], name="users_school_id_target"),
             models.CheckConstraint(condition=Q(is_active=False) | Q(activated_at__isnull=False),
                                    name="users_active_requires_activation"),
             models.CheckConstraint(condition=Q(user_type__in=["student", "staff", "unlinked_admin"]),
@@ -64,3 +65,53 @@ class User(AbstractBaseUser, SchoolScopedModel):
     @property
     def is_superuser(self):
         return False
+
+
+class SchoolSecurityPolicy(SchoolScopedModel):
+    mfa_policy = models.JSONField()
+    self_approval_policy = models.JSONField(default=dict)
+    authorization_revision = models.PositiveBigIntegerField(default=1)
+
+    class Meta:
+        db_table = "school_security_policies"
+        constraints = [
+            models.UniqueConstraint(fields=["school"], name="security_policy_one_per_school"),
+            models.CheckConstraint(condition=Q(authorization_revision__gte=1), name="security_revision_positive"),
+        ]
+
+
+class LoginEvent(SchoolScopedModel):
+    user = models.ForeignKey(User, null=True, blank=True, on_delete=models.PROTECT)
+    event_type = models.CharField(max_length=40)
+    occurred_at = models.DateTimeField()
+    outcome = models.CharField(max_length=20)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    reason_code = models.CharField(max_length=60, null=True, blank=True)
+
+    class Meta:
+        db_table = "login_events"
+        indexes = [
+            models.Index(fields=["school", "event_type", "ip_address", "-occurred_at"], name="login_source_recent"),
+            models.Index(fields=["school", "event_type", "user", "-occurred_at"], name="login_user_recent"),
+        ]
+
+
+class AuthenticationChallenge(SchoolScopedModel):
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
+    context_hash = models.CharField(max_length=128, unique=True)
+    purpose = models.CharField(max_length=32)
+    stage = models.CharField(max_length=32)
+    authorization_revision = models.PositiveBigIntegerField()
+    primary_verified_at = models.DateTimeField(null=True, blank=True)
+    expires_at = models.DateTimeField()
+    mfa_expires_at = models.DateTimeField(null=True, blank=True)
+    consumed_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "authentication_challenges"
+        constraints = [
+            models.CheckConstraint(condition=Q(authorization_revision__gte=1), name="challenge_revision_positive"),
+            models.CheckConstraint(condition=Q(mfa_expires_at__isnull=True) | Q(mfa_expires_at__lte=models.F("expires_at")),
+                                   name="challenge_mfa_deadline"),
+        ]

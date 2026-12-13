@@ -9,6 +9,7 @@ class SchoolIdentityMigrationTests(TransactionTestCase):
 
     def test_upgrade_preserves_school_rows_and_blocks_duplicate_eiin(self):
         executor = MigrationExecutor(connection)
+        leaves = executor.loader.graph.leaf_nodes()
         executor.migrate(self.before)
         School = executor.loader.project_state(self.before).apps.get_model("schools", "School")
         first = School.objects.create(name_bn="প্রথম", address="ঠিকানা", eiin="00001")
@@ -20,7 +21,7 @@ class SchoolIdentityMigrationTests(TransactionTestCase):
         finally:
             # This correction applies only to the isolated test fixture.
             School.objects.filter(pk=other.pk).update(eiin=None)
-            MigrationExecutor(connection).migrate(self.after)
+            MigrationExecutor(connection).migrate(leaves)
         School = MigrationExecutor(connection).loader.project_state(self.after).apps.get_model("schools", "School")
         self.assertEqual(School.objects.get(pk=first.pk).eiin, "00001")
         self.assertIsNone(School.objects.get(pk=other.pk).board_id)
