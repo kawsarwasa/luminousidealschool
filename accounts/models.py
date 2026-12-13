@@ -3,6 +3,7 @@ from django.db import models
 from django.db.models.functions import Lower
 from django.db.models import Q
 from core.models import SchoolScopedModel
+from .access_models import Permission, Role, RolePermission, UserRole  # register access models
 
 class UserManager(BaseUserManager):
     def create_user(self, username, school, user_type, password=None, **extra):

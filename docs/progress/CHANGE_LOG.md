@@ -235,3 +235,10 @@ Implemented the trusted deployment school resolver, hash-only primary challenges
 
 
 Added cryptography-backed, encrypted, identity-bound TOTP references and atomic enrolled-factor verification. Configured the MFA deadline on primary challenges. Added concurrency and replay tests for one code presented through two valid challenges.
+
+
+## Phase 02 — role schema and permission source reconciliation
+
+Added unseeded role/permission storage and the read-only registry review command, with source reconciliation and tenant-integrity tests. Documented the institution's designated independent review and the exact pending classifications. Production and UAT remain pending.
+
+PR #5 implementation verification: 34 tests passed on PostgreSQL 16.16, browser and document regressions passed; [evidence](https://github.com/kawsarwasa/luminousidealschool/actions/runs/49110287156).
