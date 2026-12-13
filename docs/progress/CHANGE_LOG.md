@@ -222,3 +222,8 @@ Use docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md as the latest physical layout a
 ## Foundation — bilingual base UI and rendering verification
 
 STEP 01.05–01.07: added public routes, template inheritance, namespaced layout styles, navigation behavior, isolated browser fixtures and editable math document proof. Extended `.github/workflows/foundation.yml` to test and retain rendering evidence. Source references, binary assets and initial migrations retain their existing Git blobs. See the development tracker for test boundaries.
+
+
+## Phase 02 — identity preflight and password policy
+
+Added school identity constraints and reversible schema migration; included a transactional migration rehearsal using legacy data. Added a read-only operator command for profile input, applicable board/EIIN checks, and the approved password-length validator. Test evidence and next step are recorded in DEVELOPMENT_PROGRESS.md.
