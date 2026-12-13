@@ -1,0 +1,28 @@
+﻿module,name,write_authority,read_delegate_dependencies,integrity_boundary
+M01,Public Website,Published projection only,M02/M04/M06/M07/M13/M14/M20/M21,No independent private source or public raw-file access
+M02,CMS,"Content identity, versions, publication, editorial projections","M04 media/branding, M07/M08 staff public allowlist",Single published pointer; no duplicated staff identity
+M03,Dashboard,"Derived scoped aggregates, no new domain table",All source modules,"Preserve approved KPIs, no manual stored count"
+M04,Configuration,"School, year, medium, calendar, grading/templates/signature; shared document number/receipt proposal","M05 auth, M12 master, M09 staff, M20 rules","Only effective version applies, year activation separate"
+M05,Permissions,"Accounts, roles, grant scopes, security, MFA/session, policy",M06/M07/M08/M09/M12,Default deny; current grant and scope
+M06,Students,"Student, guardian, enrollment, subject selection, durable rolls","M04/M05/M12; M10/11 conversion, M27 promotion",One canonical enrollment service and receipt
+M07,Teachers,"Teacher extension, eligibility, expertise, assignment, availability/workload","M09 shared staff/HR, M04, M12",Actual assigned tuple; no teacher duplicate identity
+M08,Employees,Employee extension and duties,"Shared staff core, M09 HR","Department projection, employee only"
+M09,HR,"Shared staff core service coordination, effective appointments, leave, service events and salary metadata only","M07/M08, M04 calendar, M05 security",No payroll/payment/attendance
+M10,Manual Admission,"Canonical admission application, placement, review, quota/hold, conversion","M06, M12, M11",No second enrollment owner
+M11,Online Admission,Public application intake/tracking/declaration evidence,"M10 same workflow, M05/M06",No copied admission masters or token leakage
+M12,Academic Structure,"Classes, sections, shifts, groups, subjects, rooms, annual combinations","M04, M06, M07, M10",No duplicate teacher assignment write
+M13,Curriculum,"Curricula, chapters/topics, syllabus versions","M12, M20 exam-syllabus link",Historical references immutable
+M14,Manual Routine,"Canonical routine version, periods, slots, exceptions and scope","M04/M07/M12, M15",Manual and automatic publish share service
+M15,Automatic Routine,Solver inputs/jobs/issues and candidate snapshot,"M14 canonical import, M07/M12/M04",No alternate routine store
+M16,Printable ID,"Card template/version, issued snapshot/artifact","M04 branding/number service, M06/M07/M08",No RFID or attendance
+M17,Question Bank,Question identity/version/content/options/subparts/answer/media/review,M12/M13/M05,"Approved versions only, no AI"
+M18,Paper Builder,Canonical paper/sections/questions/options/approvals/artifacts,M17/M20/M04,M19 delegates same owner
+M19,Auto Question Generator,Blueprint and generation jobs/rules/diagnostics,"M17 approved versions, M18/M20",No synthetic questions; preserve answer key
+M20,Exams,"Exam context, subjects, components, schedules, roster, duties, marks, approval snapshots, proposed room bookings",M04/M06/M07/M12/M13/M18/M19/M24,M20 owns exam context and mark revisions
+M21,Results,"Processing batch, exact mark approval set, result revisions/publication",M20/M04,No hardcoded policy; only approved immutable snapshots
+M22,Marksheet,"Marksheet issue, snapshot, artifact","M21 approved/published result, M04, M06",No duplicate calculation
+M23,Admit Card,"Admit issue, schedule snapshot, artifact","M20 eligibility/current published session, M04/M06",Reissue on change; old snapshot remains
+M24,Seat Plan,"Room layout/seat versions, seat plan, assignments/jobs/artifacts","M12 rooms, M20 session/room booking/roster",No competing room reservation authority
+M25,Student Portal,Own scoped read/download and M05 preferences; no domain table,M05/M06/M13/M14/M16/M20–24/M27,Published/owned data only
+M26,Teacher Portal,Scoped delegated actions only; no domain table,M05/M07/M09/M14/M17–21,Actual scope plus owner authority
+M27,Promotion,"Promotion plans, mappings, record/link and roll policy","M21 published result, M06 enrollment, M12/M10 capacity",All selected batch atomic; no active-year switch

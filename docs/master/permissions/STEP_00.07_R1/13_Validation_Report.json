@@ -1,0 +1,497 @@
+{
+  "source_commit": "c8f4aab8a6a6019d068d77af034160c45adbb32f",
+  "modules": 27,
+  "function_or_group_refs": 746,
+  "original_function_ids": 709,
+  "public_group_refs": 7,
+  "dashboard_documentary_refs": 30,
+  "registry_entries": 839,
+  "grantable_proposals": 733,
+  "restricted_public_paths": 34,
+  "internal_paths": 72,
+  "approval_workflows": 19,
+  "action_test_obligations": 1678,
+  "concrete_synthetic_cross_module_and_other_fixtures": 79,
+  "primary_rule_obligations": 1295,
+  "secondary_trace_obligations": 868,
+  "total_planned_records": 3920,
+  "actual_runtime_tests_executed": 0,
+  "live_roles_permissions_created": 0,
+  "static_assertions": [
+    {
+      "assertion": "all preflight manifest members",
+      "pass": true
+    },
+    {
+      "assertion": "M01 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M02 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M03 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M04 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M05 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M06 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M07 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M08 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M09 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M10 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M11 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M12 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M13 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M14 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M15 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M16 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M17 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M18 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M19 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M20 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M21 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M22 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M23 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M24 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M25 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M26 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M27 pinned source tree blob",
+      "pass": true
+    },
+    {
+      "assertion": "M02 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M03 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M04 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M05 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M06 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M07 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M08 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M09 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M10 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M11 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M12 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M13 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M14 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M15 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M16 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M17 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M18 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M19 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M20 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M21 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M22 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M23 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M24 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M27 explicit classification no duplicates",
+      "pass": true
+    },
+    {
+      "assertion": "M02 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M03 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M04 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M05 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M06 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M07 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M08 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M09 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M10 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M11 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M12 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M13 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M14 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M15 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M16 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M17 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M18 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M19 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M20 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M21 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M22 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M23 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M24 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "M27 classified source inventory",
+      "pass": true
+    },
+    {
+      "assertion": "746 source references preserved",
+      "pass": true
+    },
+    {
+      "assertion": "all action mapping targets exist",
+      "pass": true
+    },
+    {
+      "assertion": "reverse action/source mapping exact",
+      "pass": true
+    },
+    {
+      "assertion": "unique action code per module",
+      "pass": true
+    },
+    {
+      "assertion": "no independent M25/M26 permission",
+      "pass": true
+    },
+    {
+      "assertion": "scope enum exact for grantable",
+      "pass": true
+    },
+    {
+      "assertion": "non grantable excluded from grant seed",
+      "pass": true
+    },
+    {
+      "assertion": "action code maximum length",
+      "pass": true
+    },
+    {
+      "assertion": "marks facade maps exact M20 enter marks",
+      "pass": true
+    },
+    {
+      "assertion": "paper and answer key separate",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Configuration exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow CMS exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Admission exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Staff promotion exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Curriculum exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Syllabus exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Routine exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Substitution exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow ID Card exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Question exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Paper exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Blueprint exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Exam schedule exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Marks exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Result exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Marksheet exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Admit card exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Seat plan exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "workflow Student promotion exact registry actions",
+      "pass": true
+    },
+    {
+      "assertion": "primary rule 1295 preserved",
+      "pass": true
+    },
+    {
+      "assertion": "secondary occurrences 868 preserved",
+      "pass": true
+    },
+    {
+      "assertion": "unique test IDs",
+      "pass": true
+    },
+    {
+      "assertion": "each action positive/negative pair",
+      "pass": true
+    },
+    {
+      "assertion": "all rules reference test IDs",
+      "pass": true
+    },
+    {
+      "assertion": "all supplemental trace IDs referenced",
+      "pass": true
+    },
+    {
+      "assertion": "no executed status",
+      "pass": true
+    },
+    {
+      "assertion": "213 local module sources exact remote tree digest",
+      "pass": true
+    },
+    {
+      "assertion": "all 27 modules represented in original test register",
+      "pass": true
+    },
+    {
+      "assertion": "unique source occurrence keys",
+      "pass": true
+    },
+    {
+      "assertion": "M04–M06 pinned source ID/line ranges retained",
+      "pass": true
+    },
+    {
+      "assertion": "all explicitly linked original rule/action references exist",
+      "pass": true
+    }
+  ],
+  "original_source_test_occurrences": 2090,
+  "original_source_test_unique_qualified_ids": 1984,
+  "original_source_test_rows_copied": 1383,
+  "original_source_test_remote_pointers": 707,
+  "primary_rules_with_explicit_original_test_links": 382,
+  "secondary_occurrences_with_explicit_original_test_links": 99,
+  "original_test_sources_verified": 237
+}

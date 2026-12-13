@@ -1,0 +1,28 @@
+﻿module,name,source_refs,owner_grantable_proposals,source_rule_obligations,secondary_source_occurrences,facade_note
+M01,Public Website,7,0,66,10,Refer registry
+M02,CMS,25,35,70,35,Refer registry
+M03,Dashboard,30,31,100,87,Refer registry
+M04,Configuration,30,42,110,60,Refer registry
+M05,Permissions,38,35,100,60,Refer registry
+M06,Students,40,41,110,68,Refer registry
+M07,Teachers,40,41,47,97,Refer registry
+M08,Employees,26,25,34,56,Refer registry
+M09,HR,40,45,51,102,Refer registry
+M10,Manual Admission,36,35,57,111,Refer registry
+M11,Online Admission,28,10,34,31,Refer registry
+M12,Academic Structure,35,32,38,40,Refer registry
+M13,Curriculum,34,39,34,34,Refer registry
+M14,Manual Routine,29,33,39,7,Refer registry
+M15,Automatic Routine,26,20,38,7,Refer registry
+M16,Printable ID,23,25,33,6,Refer registry
+M17,Question Bank,29,30,39,7,Refer registry
+M18,Paper Builder,25,30,38,7,Refer registry
+M19,Auto Question Generator,30,25,44,7,Refer registry
+M20,Exams,34,48,42,8,Refer registry
+M21,Results,25,24,35,5,Refer registry
+M22,Marksheet,16,16,19,3,Refer registry
+M23,Admit Card,17,18,20,3,Refer registry
+M24,Seat Plan,23,27,26,2,Refer registry
+M25,Student Portal,16,0,20,6,Uses owner permissions; no independent grant
+M26,Teacher Portal,21,0,24,5,Uses owner permissions; no independent grant
+M27,Promotion,23,26,27,4,Refer registry

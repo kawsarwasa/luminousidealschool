@@ -1,5 +1,9 @@
 # Project Change Log
 
+## 2026-12-13 — STEP 00.07 / Phase 00 closure
+
+- Owner accepted R1 and seven decisions, continuing roadmap authorized. All 23 checkpoint files exact; 20 original manifest hashes verified locally. Requirements/design only; no source or assets changed. Phase 01 implementation gates remain pending.
+
 ## 2026-12-13 — STEP 00.06 R4 final acceptance / closure
 
 - Owner explicitly accepted R4 logical database design: 220 table proposals, 2 derived views, 2,275 columns, 681 simple FK relationships, 10 composite FK proposals, D006-01–18 and R4 predicate refinements. Original 62 manifest hashes verified; technical gates retained.

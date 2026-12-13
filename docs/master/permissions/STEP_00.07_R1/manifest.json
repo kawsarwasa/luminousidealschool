@@ -1,0 +1,22 @@
+{
+  "01_Source_Verification.csv": "4f18eeddedc74c82bdd749bf94a3f6b3492c8c174bc03867313b6e64b81e1d5c",
+  "02_Master_Action_Registry.csv": "b449e9922ed2cc5c2d07a7b2e01bd1bbf69f22f017761359b40ecad24598da83",
+  "03_Function_to_Action_Matrix.csv": "9867817bfafb932a1b68861bfce1044ffc092ce1a20734d764095842be00c67c",
+  "04_Grantable_Permission_Registry.csv": "1598c5bced9e4196a87c9d65cd02c0d4b2aa052202b0a70d3b0ed4d31f730b2a",
+  "05_Non_Grantable_Access_Paths.csv": "3c339c4c772aebcef113c11ba62a683020fcb89150adfc1a76be575f37ad91ab",
+  "06_Dynamic_Role_and_Scope_Matrix.csv": "860a42ce10533daa6ffe9f452fc232c6d8faeb7918218bdbcca79fe37dd4262f",
+  "07_Approval_Authority_Matrix.csv": "a330d5b176f5a72964d1b17b55070089ba04b81d2cf632fed5e3ef52a46a7c70",
+  "08_Primary_Rule_to_Test_Matrix.csv": "47838cf858c903b56f4dfa89eab10ad2e5cdfeff5e7feb6aa114454499cff215",
+  "09_Secondary_Rule_and_Contract_Trace.csv": "de6a6a7ffbe8fea345719f000f4836be4837bd39fae7e910c9acabca968d77d7",
+  "10_Acceptance_Test_Specification.csv": "b947bd8c9ee3423d53f83129b852460dfe9f5a7a9a7f791a5e5bdd05524ac141",
+  "11_Master_Authorization_and_Role_Policy.md": "a0a53351898e4c11d0267f9b23df9a53274f8693c6d2976a951428bc04de8856",
+  "12_Acceptance_Strategy_and_Gates.md": "4b77d611bbf5b5a03f3b99bdb4a84a729ca391db35435f5981f9ff49d727458e",
+  "13_Validation_Report.json": "b82ca510c9d1c5f427499efa6e128968cb094ee14bc8072c4fda119c1b1da406",
+  "14_Module_Summary.csv": "16681bb10a7ccebf89f651761b23f2fa3e737f942d44e2b7c8d40149c4b44b2b",
+  "15_Original_Function_Inventory.csv": "4253795c40f2472d7d835ec93c1c028ba91e347a2e9de4356aefa47d85b4392f",
+  "16_Module_Service_Ownership.csv": "e2d12a75601dcb448079b28646a18aca147a05f16b204a130161a97ce14ee5b9",
+  "17_Original_Acceptance_Test_Source_Register.csv": "20e7e41030b6907bc42650986a6433235429a2b366d3f8464fd42775e2a7c957",
+  "18_Original_Test_Source_Verification.csv": "a4333fe0dd042b33435a572fdb4972dcc9c8fb108001d2d54b6355d33a257d3d",
+  "19_Final_Acceptance_Decisions.md": "292f79d786527cb10d4ef6fbf3125a9c3ad8984a1f0bfc3542fd97f000fc5b6c",
+  "README.md": "1cf78ed4100adb6dfa7661df3775c49219d1f72b390a2cc0dc675d1e59aff2d6"
+}
