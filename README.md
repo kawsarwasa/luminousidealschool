@@ -30,3 +30,8 @@ Before configuring a new institution, validate a private JSON file with `python 
 ## Authentication configuration
 
 Protected authentication services resolve the deployment school from `LUMINOUS_SCHOOL_ID`. They do not select the first school in the database. To verify enrolled TOTP credentials, provision a dedicated Fernet key via your secret store in `LUMINOUS_MFA_KEYS`. Set the newest key first and separate retained decryption keys with commas. A key must be retained while it protects existing credentials. Do not store keys, enrollment seeds or one-time codes in Git or logs. A valid password or TOTP check alone does not grant access to any portal.
+
+
+## Permission registry review
+
+Run `python manage.py check_permission_registry` to reconcile master actions, grantable permissions, public/internal paths and approval workflow references. The command performs no database writes. The independently reviewed classification and institutional policy are prerequisites to seeding permissions and making role-based portal access available.
