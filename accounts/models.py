@@ -1,0 +1,66 @@
+from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+from django.db import models
+from django.db.models.functions import Lower
+from django.db.models import Q
+from core.models import SchoolScopedModel
+
+class UserManager(BaseUserManager):
+    def create_user(self, username, school, user_type, password=None, **extra):
+        if not username or not school or user_type not in User.Identity.values:
+            raise ValueError("Username, school and valid identity type are required")
+        if extra.get("is_active") or extra.get("activated_at"):
+            raise ValueError("Activation requires the approved activation service")
+        user = self.model(username=self.model.normalize_username(username).strip(),
+                          school=school, user_type=user_type, **extra)
+        if not user.username:
+            raise ValueError("Username is required")
+        # No usable credential until the approved secure activation workflow.
+        if password is not None:
+            raise ValueError("Use the approved activation service")
+        user.set_unusable_password()
+        user.full_clean()
+        user.save(using=self._db)
+        return user
+
+    def get_by_natural_key(self, username):
+        # No implicit school selection and no generic authentication path.
+        raise self.model.DoesNotExist
+
+class User(AbstractBaseUser, SchoolScopedModel):
+    class Identity(models.TextChoices):
+        STUDENT = "student", "Student"
+        STAFF = "staff", "Staff"
+        UNLINKED_ADMIN = "unlinked_admin", "Unlinked administrator"
+
+    username = models.CharField(max_length=150)
+    password = models.CharField(max_length=255, db_column="password_hash")
+    email = models.EmailField(max_length=254, null=True, blank=True)
+    mobile = models.CharField(max_length=32, null=True, blank=True)
+    is_active = models.BooleanField(default=False)
+    force_password_change = models.BooleanField(default=True)
+    password_changed_at = models.DateTimeField(null=True, blank=True)
+    user_type = models.CharField(max_length=20, choices=Identity.choices)
+    activated_at = models.DateTimeField(null=True, blank=True)
+    email_verified_at = models.DateTimeField(null=True, blank=True)
+    mfa_required = models.BooleanField(default=False)
+    USERNAME_FIELD = "username"
+    REQUIRED_FIELDS = ["school", "user_type"]
+    objects = UserManager()
+
+    class Meta:
+        db_table = "users"
+        constraints = [
+            models.UniqueConstraint(Lower("username"), "school", name="users_school_username_ci_uniq"),
+            models.CheckConstraint(condition=Q(is_active=False) | Q(activated_at__isnull=False),
+                                   name="users_active_requires_activation"),
+            models.CheckConstraint(condition=Q(user_type__in=["student", "staff", "unlinked_admin"]),
+                                   name="users_valid_identity"),
+        ]
+
+    @property
+    def is_staff(self):
+        return False
+
+    @property
+    def is_superuser(self):
+        return False
