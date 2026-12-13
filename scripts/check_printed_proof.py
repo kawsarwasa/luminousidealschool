@@ -18,7 +18,7 @@ def verify(pdf):
         raise ValueError(f"{pdf}: embedded Bengali font missing")
     text = output("pdftotext", "-enc", "UTF-8", str(pdf), "-")
     if len(set(re.findall(r"[\u0980-\u09ff]", text))) < 12 or not all(s in text for s in ("22", "7")):
-        raise ValueError(f"{pdf}: Bengali text or fraction missing")
+        raise ValueError(f"{pdf}: Bengali text or fraction missing in synthetic proof: {text!r}")
     print(f"{pdf.name}: one page, selectable Bengali, fraction and embedded font")
 
 

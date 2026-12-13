@@ -50,7 +50,7 @@ jobs:
       - name: Install browser and document test dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libreoffice-writer fonts-noto-core poppler-utils
+          sudo apt-get install -y --no-install-recommends libreoffice-writer libreoffice-math fonts-noto-core poppler-utils
           npm install --prefix "$RUNNER_TEMP/ui" --no-save playwright@1.59.1
           "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install --with-deps chromium
       - name: Compare original and Django layouts and verify document exports
