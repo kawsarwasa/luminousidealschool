@@ -169,3 +169,8 @@ M14–M19 R1 and all 13 decisions accepted; STEP 00.04 closes upon verified docu
 ## STEP 00.06 database consolidation (2026-12-13)
 
 M20–M27 R2 and all 18 decisions accepted; STEP 00.05 closes upon verified documentation checkpoint. STEP 00.06 database dictionary, ERD and business rule consolidation is authorized for review. Preserve approved decisions, record unresolved technical discrepancies, and obtain owner acceptance before pushing new STEP 00.06 specifications. No source, asset, migration, runtime, or deployment changes. Original roadmap and subsequent approval gates unchanged.
+
+
+## STEP 00.06 acceptance and STEP 00.07 review (2026-12-13)
+
+STEP 00.06 R4 owner-accepted, including 220 logical table proposals, 18 reconciliation decisions and R4 refinements. STEP 00.06 closes upon verified documentation checkpoint. STEP 00.07 permission registry, action/role/scope and approval authority matrix, acceptance fixture specifications and security/DB/UI criteria authorized for review. Preserve approved source scope and all deferred implementation gates. No STEP 00.07 draft push before owner acceptance; no source, asset, migration, runtime or deployment changes. Phase 00 final acceptance and separate Phase 01 authorization remain required. See database/STEP_00.06_R4/ACCEPTANCE.md.

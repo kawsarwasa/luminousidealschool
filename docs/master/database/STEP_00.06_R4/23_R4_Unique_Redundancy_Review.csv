@@ -1,0 +1,4 @@
+﻿wider_candidate,narrower_candidate,table,wider_columns,narrower_columns,disposition
+DB-C-1344,DB-C-1436,working_days,"school_id,academic_year_id,weekday","academic_year_id,weekday","Potential semantic redundancy only; retain if FK target, scope or query use requires; do not auto-drop."
+DB-C-1356,DB-C-1443,user_roles,"school_id,user_id,role_id","user_id,role_id","Potential semantic redundancy only; retain if FK target, scope or query use requires; do not auto-drop."
+DB-C-1357,DB-C-1444,role_permissions,"school_id,role_id,permission_id","role_id,permission_id","Potential semantic redundancy only; retain if FK target, scope or query use requires; do not auto-drop."

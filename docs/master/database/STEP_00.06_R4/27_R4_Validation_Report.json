@@ -1,0 +1,226 @@
+{
+  "source_commit": "7f2c88aadc273b4f4a24431fb5cf26a94ee3eb70",
+  "status": "FINAL_REVIEW_CANDIDATE_NOT_ACCEPTED",
+  "r3_manifest_files": 51,
+  "canonical_local_source_files_verified_by_pinned_tree_digest": 213,
+  "early_direct_rule_rows_verified": 188,
+  "source_occurrences": 868,
+  "qualified_secondary_or_contract_ids": 673,
+  "family_occurrences": {
+    "DBR": 110,
+    "INT": 232,
+    "IR": 128,
+    "EVT": 20,
+    "WFLOW": 136,
+    "BRX": 63,
+    "EV": 28,
+    "DDF": 22,
+    "SC": 62,
+    "DCX": 31,
+    "DR": 36
+  },
+  "tables": 220,
+  "columns": 2275,
+  "simple_fk": 681,
+  "composite_fk_proposals": 10,
+  "constraint_register_rows_preserved": 1652,
+  "unique_candidates_reviewed": 203,
+  "exclusion_candidates_reviewed": 10,
+  "index_candidates": 471,
+  "potential_redundant_unique_pairs_review_only": 3,
+  "primary_rule_rows": 1295,
+  "checks": [
+    {
+      "check": "R3 ZIP CRC",
+      "passed": true
+    },
+    {
+      "check": "R3 manifest covers every nonmanifest file",
+      "passed": true
+    },
+    {
+      "check": "R3 SHA256 manifest",
+      "passed": true
+    },
+    {
+      "check": "213 local source paths",
+      "passed": true
+    },
+    {
+      "check": "Pinned tree path+Git blob aggregate FNV-1a matches",
+      "passed": true
+    },
+    {
+      "check": "Pinned source rule text digest SC-IR",
+      "passed": true
+    },
+    {
+      "check": "Pinned source rule text digest SC-DBR",
+      "passed": true
+    },
+    {
+      "check": "Pinned source rule text digest UP-IR",
+      "passed": true
+    },
+    {
+      "check": "Pinned source rule text digest UP-DBR",
+      "passed": true
+    },
+    {
+      "check": "Pinned source rule text digest ST-IR",
+      "passed": true
+    },
+    {
+      "check": "Pinned source rule text digest ST-DR",
+      "passed": true
+    },
+    {
+      "check": "188 exact M04-M06 secondary rule rows",
+      "passed": true
+    },
+    {
+      "check": "Unique supplemental source occurrence keys",
+      "passed": true
+    },
+    {
+      "check": "Primary rule row count",
+      "passed": true
+    },
+    {
+      "check": "Primary qualified IDs unique",
+      "passed": true
+    },
+    {
+      "check": "220 table candidates",
+      "passed": true
+    },
+    {
+      "check": "2275 distinct columns",
+      "passed": true
+    },
+    {
+      "check": "681 relationships",
+      "passed": true
+    },
+    {
+      "check": "all registered FK endpoints exist",
+      "passed": true
+    },
+    {
+      "check": "all simple FK types match",
+      "passed": true
+    },
+    {
+      "check": "constraint ID unique",
+      "passed": true
+    },
+    {
+      "check": "every listed constraint column exists",
+      "passed": true
+    },
+    {
+      "check": "471 index rows",
+      "passed": true
+    },
+    {
+      "check": "all index columns exist",
+      "passed": true
+    },
+    {
+      "check": "203 unique candidates",
+      "passed": true
+    },
+    {
+      "check": "all ten proposed composite FK targets have unfiltered exact unique keys",
+      "passed": true
+    },
+    {
+      "check": "all ten composite FK column type tuples match",
+      "passed": true
+    },
+    {
+      "check": "Every unique candidate reviewed exactly once",
+      "passed": true
+    },
+    {
+      "check": "Every exclusion candidate mapped",
+      "passed": true
+    },
+    {
+      "check": "Every table has exactly one PK and one source-rule row",
+      "passed": true
+    },
+    {
+      "check": "Adjacent date ranges do not overlap",
+      "passed": true
+    },
+    {
+      "check": "Open-ended interval overlaps later interval",
+      "passed": true
+    },
+    {
+      "check": "Overlapping ranges rejected",
+      "passed": true
+    },
+    {
+      "check": "Inclusive leave end converted to exclusive",
+      "passed": true
+    },
+    {
+      "check": "Admission KPI, physical, quota and effective availability distinct",
+      "passed": true
+    },
+    {
+      "check": "Own hold consumed without double-counting",
+      "passed": true
+    },
+    {
+      "check": "Capacity exhaustion clamped",
+      "passed": true
+    },
+    {
+      "check": "Marks zero distinct from missing",
+      "passed": true
+    },
+    {
+      "check": "Exact decimal total",
+      "passed": true
+    },
+    {
+      "check": "Required missing component blocks simple readiness",
+      "passed": true
+    },
+    {
+      "check": "Separate scoped grant pairs deny Cartesian privilege",
+      "passed": true
+    },
+    {
+      "check": "MCQ answer follows permuted option identity",
+      "passed": true
+    },
+    {
+      "check": "Typed receipt exactly one reference",
+      "passed": true
+    },
+    {
+      "check": "Document number uniqueness is school-specific",
+      "passed": true
+    },
+    {
+      "check": "Same session seat candidate/position collision detected",
+      "passed": true
+    },
+    {
+      "check": "Exam adjacent time sessions accepted",
+      "passed": true
+    },
+    {
+      "check": "Exam different label cannot bypass time conflict",
+      "passed": true
+    }
+  ],
+  "local_checks_passed": 47,
+  "local_checks_total": 47,
+  "runtime_tests_executed": 0,
+  "migrations_executed": 0
+}

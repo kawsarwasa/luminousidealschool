@@ -1,5 +1,12 @@
 # Project Change Log
 
+## 2026-12-13 — STEP 00.06 R4 final acceptance / closure
+
+- Owner explicitly accepted R4 logical database design: 220 table proposals, 2 derived views, 2,275 columns, 681 simple FK relationships, 10 composite FK proposals, D006-01–18 and R4 predicate refinements. Original 62 manifest hashes verified; technical gates retained.
+- 63 documentation files added, including original non-archive evidence, acceptance record and checkpoint manifest. Historical archives retained separately and checksummed.
+- STEP 00.06 closed as documentation milestone; STEP 00.07 permission registry and acceptance test specification authorized for review. Phase 00 final acceptance and Phase 01 implementation pending.
+- Documentation only; no application source, asset, migration, runtime or deployment change. [Acceptance record](../master/database/STEP_00.06_R4/ACCEPTANCE.md).
+
 ## 2026-12-13 — M20–M27 R2 final acceptance / STEP 00.05 closure
 
 - Owner accepted 80 R2 requirements/design files and 18 decisions EX-D01–04, RP-D01–04, MS-D01–02, AD-D01, SP-D01–02, STP-D01, TEP-D01, PR-D01–03. Original 89 manifest hashes verified and review evidence retained. Outstanding technical verification deferred to designated gates.

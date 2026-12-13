@@ -1,0 +1,193 @@
+{
+  "repo_head": "7f2c88aadc273b4f4a24431fb5cf26a94ee3eb70",
+  "status": "R3_TARGETED_REVIEW_PROPOSAL_NOT_ACCEPTED",
+  "r2_manifest_verified": 99,
+  "tables": 220,
+  "columns": 2275,
+  "new_columns": 1,
+  "simple_fk_edges": 681,
+  "composite_tuple_proposals": 10,
+  "constraint_rows": 1652,
+  "r3_delta_rows": 87,
+  "redundant_keys_superseded": 3,
+  "unique_candidates": 203,
+  "index_candidates": 471,
+  "index_prefix_cover_candidates": 0,
+  "br_rows": 1295,
+  "supplemental_rule_source_occurrences": 76,
+  "supplemental_source_files": 66,
+  "transfer_blob_verified_source_files": 63,
+  "local_archived_unmatched_source_files": 3,
+  "targeted_tables": 67,
+  "proposal_tables": 20,
+  "checks": [
+    {
+      "name": "R2 archive manifest",
+      "passed": true,
+      "detail": "99 exact SHA-256 entries verified; CRC pass"
+    },
+    {
+      "name": "table inventory",
+      "passed": true,
+      "detail": "220 tables + 2 views + 5 excluded"
+    },
+    {
+      "name": "unique dictionary column keys",
+      "passed": true,
+      "detail": "2275"
+    },
+    {
+      "name": "all FK endpoints present",
+      "passed": true,
+      "detail": "681"
+    },
+    {
+      "name": "FK endpoint type equality",
+      "passed": true,
+      "detail": "681 simple FK endpoints"
+    },
+    {
+      "name": "FK nullability agrees",
+      "passed": true,
+      "detail": "CSV nullability consistency"
+    },
+    {
+      "name": "FK declaration coverage",
+      "passed": true,
+      "detail": "all declared FK fields represented"
+    },
+    {
+      "name": "constraint column endpoints",
+      "passed": true,
+      "detail": "1652"
+    },
+    {
+      "name": "unique constraint IDs",
+      "passed": true,
+      "detail": "R2 IDs preserved, delta new namespace"
+    },
+    {
+      "name": "exact unique keys",
+      "passed": true,
+      "detail": "203"
+    },
+    {
+      "name": "redundant keys superseded",
+      "passed": true,
+      "detail": "3 exact determinant redundancies"
+    },
+    {
+      "name": "index actual count",
+      "passed": true,
+      "detail": "R2 max ID was 478, not actual row count"
+    },
+    {
+      "name": "index column endpoints",
+      "passed": true,
+      "detail": "471 candidates"
+    },
+    {
+      "name": "composite tuple shape and types",
+      "passed": true,
+      "detail": "10 exact tuple proposals"
+    },
+    {
+      "name": "composite unique target exists",
+      "passed": true,
+      "detail": "exact parent key candidates"
+    },
+    {
+      "name": "BR original full inventory",
+      "passed": true,
+      "detail": "unchanged 1295 qualified keys"
+    },
+    {
+      "name": "20 collisions preserved",
+      "passed": true,
+      "detail": "bare collisions not deleted"
+    },
+    {
+      "name": "20 support proposals reviewed",
+      "passed": true,
+      "detail": "necessity/reuse matrix"
+    },
+    {
+      "name": "27 service ownership rows",
+      "passed": true,
+      "detail": "all module services"
+    },
+    {
+      "name": "no excluded RFID physical rows",
+      "passed": true,
+      "detail": "M16 printable"
+    },
+    {
+      "name": "half-open adjacency",
+      "passed": true,
+      "detail": "09–10 and 10–11"
+    },
+    {
+      "name": "actual overlapping interval",
+      "passed": true,
+      "detail": "different period IDs do not avoid overlap"
+    },
+    {
+      "name": "inclusive leave boundary",
+      "passed": true,
+      "detail": "inclusive day overlap"
+    },
+    {
+      "name": "primary guardians interval",
+      "passed": true,
+      "detail": "adjacent valid, concurrent primary not valid"
+    },
+    {
+      "name": "admission physical quota distinction",
+      "passed": true,
+      "detail": "B-14 example"
+    },
+    {
+      "name": "own reservation consumes once",
+      "passed": true,
+      "detail": "B-14"
+    },
+    {
+      "name": "capacity for seat plan",
+      "passed": true,
+      "detail": "physical seats cap"
+    },
+    {
+      "name": "document typed reference XOR",
+      "passed": true,
+      "detail": "one target only"
+    },
+    {
+      "name": "cross-type number collision",
+      "passed": true,
+      "detail": "shared receipt unique key illustration"
+    },
+    {
+      "name": "grant scope no Cartesian product",
+      "passed": true,
+      "detail": "grant tuples"
+    },
+    {
+      "name": "printed vs answerable marks",
+      "passed": true,
+      "detail": "P-02"
+    },
+    {
+      "name": "zero missing distinction",
+      "passed": true,
+      "detail": "canonical snapshot example"
+    },
+    {
+      "name": "Decimal calculation",
+      "passed": true,
+      "detail": "RP-D01; no grading policy assumed"
+    }
+  ],
+  "passed": 33,
+  "physical_runtime_tests": 0,
+  "open_gate": "Full semantic review/secondary source completeness, institution policy, exact predicates, concurrency, migration and permission gates remain."
+}

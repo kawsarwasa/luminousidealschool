@@ -1,0 +1,11 @@
+﻿child_table,child_columns,parent_table,parent_columns,guard,status
+cms_content_items,"school_id,id,draft_version_id",cms_content_versions,"school_id,content_item_id,id",Nullable pointer: skip when NULL; pointer same item,Logical tuple proposal; not executed
+cms_content_items,"school_id,id,published_version_id",cms_content_versions,"school_id,content_item_id,id",Nullable pointer: skip when NULL; pointer same item,Logical tuple proposal; not executed
+user_grant_scopes,"school_id,role_id,user_role_id",user_roles,"school_id,role_id,id",Same role + school,Logical tuple proposal; not executed
+user_grant_scopes,"school_id,role_id,role_permission_id",role_permissions,"school_id,role_id,id",Same role + school,Logical tuple proposal; not executed
+student_enrollments,"school_id,class_section_id,roll_no,student_id",student_roll_reservations,"school_id,class_section_id,roll_no,student_id","Committed roll owner, historical retention",Logical tuple proposal; not executed
+schools,"id,logo_id",media_files,"school_id,id",Nullable bootstrap; same school,Logical tuple proposal; not executed
+schools,"id,seal_id",media_files,"school_id,id",Nullable bootstrap; same school,Logical tuple proposal; not executed
+document_issue_receipts,"school_id,id_card_id,document_no",issued_id_cards,"school_id,id,document_no",Skip if typed ref NULL; exactly one typed ref present,Logical tuple proposal; not executed
+document_issue_receipts,"school_id,marksheet_id,document_no",marksheets,"school_id,id,document_no",Skip if typed ref NULL; exactly one typed ref present,Logical tuple proposal; not executed
+document_issue_receipts,"school_id,admit_card_id,document_no",admit_cards,"school_id,id,document_no",Skip if typed ref NULL; exactly one typed ref present,Logical tuple proposal; not executed

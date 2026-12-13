@@ -1,9 +1,9 @@
 # Development Progress Tracker
 
-Updated 2026-12-13. Phase 00 / STEP 00.05 complete (M20–M27 requirements acceptance); STEP 00.06 — Master Database Dictionary, ERD and Business Rules review authorized. This tracks accepted specifications, not completed software.
+Updated 2026-12-13. Phase 00 / STEP 00.06 complete (R4 logical database dictionary, ERD and business rules acceptance); STEP 00.07 — Master Permission Matrix and Acceptance Test Specification review authorized. This tracks accepted specifications, not completed software.
 
 - Accepted modules: 27/27 (100%).
-- Remaining module requirements: 0/27; STEP 00.06 and 00.07, Phase 00 final acceptance and all implementation remain pending.
+- Remaining module requirements: 0/27; STEP 00.07, Phase 00 final acceptance and all implementation remain pending.
 - M04 — School Configuration. M04-01 Function List approved (30 functions and 10 dependency findings); saved under docs/modules/M04_School_Configuration/01_Function_List.md.
 - M04-02 Page Inventory approved (15 pages, 30 function mappings, 9 navigation groups, 10 dialogs, 12 acceptance criteria, architecture); checkpoint: docs/modules/M04_School_Configuration/02_Page_Inventory.md.
 - M04-03 Page Structure approved: 15 pages, 70 actual sections (corrected summary count), 13 controls, 18 filter rules, 47 baseline field placements, 10 dialogs, 20 tests, common states/responsive layout; checkpoint: docs/modules/M04_School_Configuration/03_Page_Structure.md.
@@ -34,7 +34,7 @@ Updated 2026-12-13. Phase 00 / STEP 00.05 complete (M20–M27 requirements accep
 - M06-08 Database Mapping approved: 20 table designs (7 existing, 6 new, 7 shared), 15 additional columns, 4 constraint changes, 88 input/56 output mappings, 32 constraints, 20 index candidates, 36 rules, 40 tests, 12 decisions; historical integrity, idempotency, ERD, transactions/revision/migration/security/design. Checkpoint: docs/modules/M06_Student_Management/08_Database_Mapping.md.
 - M06-09 UI/UX Wireframe approved: 11 wireframes, 57 sections, 4 nav groups, 7 profile views, 12 dialogs, 88 input/56 output placements, 26 component mappings, 28 rules, 36 tests, 8 findings, 11 common states, responsive/accessibility/compatibility/original design. Checkpoint: docs/modules/M06_Student_Management/09_UI_UX_Wireframe.md.
 - M06-10 Final Specification V1.0 accepted: 40 functions, 11 pages, 57 sections, 88 inputs, 56 outputs, 302 rules, 256 planned tests, 84 findings, 16 reconciliations, original design and all nine approved specifications retained. Checkpoint: docs/modules/M06_Student_Management/10_Final_Specification_V1.0.md. All ten requirements steps accepted.
-- Current checkpoint: M20–M27 R2 owner-accepted; all 80 documentation steps and EX-D01–04, RP-D01–04, MS-D01–02, AD-D01, SP-D01–02, STP-D01, TEP-D01, PR-D01–03 (18 decisions) accepted. Technical verification carries forward. STEP 00.05 complete; STEP 00.06 database consolidation authorized, not accepted. See [acceptance record](batches/M20-M27_R2/ACCEPTANCE.md).
+- Current checkpoint: STEP 00.06 R4 owner-accepted; 220 logical table proposals, 2 derived views, 2,275 columns and D006-01–18 accepted. Technical verification carries forward. STEP 00.06 complete as requirements/design milestone; STEP 00.07 authorized, not accepted. See [acceptance record](../master/database/STEP_00.06_R4/ACCEPTANCE.md).
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -152,3 +152,8 @@ All 60 canonical step files accepted, including R-01–04, I-01–02, Q-01–02 
 ## M20–M27 R2 accepted batch checkpoint
 
 All 80 canonical step files and 18 decisions accepted. R2 records 386 static/logic assertions and 213 planned scenarios; no runtime verification implied. Retain technical gaps for STEP 00.06/00.07 and applicable implementation phases. STEP 00.05 closed as requirements milestone. All 27 module specifications accepted, not implemented. STEP 00.06 authorized for database dictionary, ERD and business rules consolidation; no unapproved schema amendment, source change, migration, or draft push. Original roadmap unchanged. STEP 00.07 and Phase 00 final acceptance remain pending.
+
+
+## STEP 00.06 R4 accepted checkpoint
+
+The owner explicitly accepted the R4 logical design, including all 220 table proposals and 18 reconciliation decisions. Preserve original review content and read acceptance record with R4 refinements and implementation gate register; historical proposal labels are superseded only for approval status. 62 original R4 manifest hashes checked, 63 text/diagram documentation members in checkpoint. Historical R2/R3 archives retained separately with hashes, not duplicated on main. All physical SQL, migration, concurrency, runtime and independent verification remain pending as specified. STEP 00.07 permission registry, authority matrix and acceptance fixtures authorized for review; no draft push before acceptance, no source changes, no Phase 01 coding authorization.
