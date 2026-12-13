@@ -1,0 +1,7 @@
+# M14–M19 R1 owner acceptance — 2026-12-13
+
+Owner instruction: M14–M19 R1 Final Acceptance এবং ১৩টি প্রস্তাবিত সিদ্ধান্ত অনুমোদন করছি। অবশিষ্ট Technical Verification নির্ধারিত পর্যায়ে সম্পন্ন করবে। GitHub Documentation-only Push করে STEP 00.04 সম্পন্ন করো। এরপর Master File ও Roadmap অনুযায়ী M20–M27 Batch Development শুরু করো। পৃথক Step Approval লাগবে না। Source Code পরিবর্তন করবে না।
+
+- Accepted: 60 R1 module specifications and decision IDs R-01–R-04, I-01–I-02, Q-01–Q-02, P-01–P-05. All decision wording in [the original decision register](01_Cross_Module_Decisions.md) is preserved; historical proposed/pending labels are superseded by this acceptance. The original 66 manifest hashes and ZIP CRC verified. Module content is byte-preserved except for an acceptance banner and canonical final-specification filename; see acceptance mapping.
+- Technical findings remain open per [quality gaps](03_Master_Quality_Gaps.md); STEP 00.06 master data dictionary and 00.07 permissions/fixtures before implementation; physical/runtime/visual/security verification in roadmap phases. Do not imply any runtime test executed.
+- Expected parent HEAD `96e4026b7139552f9f78a011ad9fa3681c398ec6`. STEP 00.04 remains checkpoint-pending until all files and tracker changes are committed and remote branch + docs-only diff verified. No source changes, database migrations or deployment. M20–M27 batch authorized after checkpoint. No draft push before Final Acceptance.

@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-13 — M14–M19 R1 final acceptance / STEP 00.04 closure
+
+- Owner accepted all 60 R1 requirements/design files and 13 decisions R-01–04, I-01–02, Q-01–02, P-01–05. Original 66 manifest hashes verified; original module contents retained with acceptance banner and canonical final-spec filenames. Review evidence and outstanding technical findings preserved.
+- 19/27 requirements modules accepted (70.37%); STEP 00.04 closed. M20–M27 authorized under STEP 00.05 as one requirements batch.
+- Documentation only; no source, asset, migration, runtime or deployment changes. [Acceptance record](batches/M14-M19_R1/ACCEPTANCE.md).
+
 ## 2026-12-10 — M11–M13 R2 final acceptance / STEP 00.03 closure
 
 - Owner accepted 30 R2 requirements/design files and all 19 decision IDs OA-D01–06, AC-D01–07 and CS-D01–06. R2 historical evidence preserved; outstanding technical verification deferred.

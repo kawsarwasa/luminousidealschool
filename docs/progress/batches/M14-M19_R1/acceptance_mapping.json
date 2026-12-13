@@ -1,0 +1,404 @@
+[
+  {
+    "original": "00_Batch_Source_and_Scope.md",
+    "original_sha256": "de2b2517952b089dae973c0dea014cd1d90dadb65f45463bc072e006d28f15c4",
+    "target": "docs/progress/batches/M14-M19_R1/00_Batch_Source_and_Scope.md",
+    "target_sha256": "de2b2517952b089dae973c0dea014cd1d90dadb65f45463bc072e006d28f15c4"
+  },
+  {
+    "original": "01_Cross_Module_Decisions.md",
+    "original_sha256": "354ee0510d39c2d084544f9a57e364063a1f3acebcffc4aa13ac5d23624f6dda",
+    "target": "docs/progress/batches/M14-M19_R1/01_Cross_Module_Decisions.md",
+    "target_sha256": "354ee0510d39c2d084544f9a57e364063a1f3acebcffc4aa13ac5d23624f6dda"
+  },
+  {
+    "original": "02_Review_and_Validation.md",
+    "original_sha256": "811ede135723fab6493e00f60948781bf58e6539516ecf8a2f90660e8f4aae1e",
+    "target": "docs/progress/batches/M14-M19_R1/02_Review_and_Validation.md",
+    "target_sha256": "811ede135723fab6493e00f60948781bf58e6539516ecf8a2f90660e8f4aae1e"
+  },
+  {
+    "original": "03_Master_Quality_Gaps.md",
+    "original_sha256": "aa2e67f80ff3b5e8fc55dc3df265d9587eb7dde3cb4da82816fe388758756c90",
+    "target": "docs/progress/batches/M14-M19_R1/03_Master_Quality_Gaps.md",
+    "target_sha256": "aa2e67f80ff3b5e8fc55dc3df265d9587eb7dde3cb4da82816fe388758756c90"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/01_Function_List.md",
+    "original_sha256": "d4f2f0fe7fea8c335136ab625bef9a9a1c63fd9c79161b1f330b0b424a307dda",
+    "target": "docs/modules/M14_Manual_Class_Routine/01_Function_List.md",
+    "target_sha256": "7070b26b521d52244f7e889a3620b4317cd024a9251f54f7862ab93b3e8d2ce0"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/02_Page_Inventory.md",
+    "original_sha256": "152d7673dddf1078f169c6e17ebd8e0f7ee0bdbfddb15d03b3b4906f9593840d",
+    "target": "docs/modules/M14_Manual_Class_Routine/02_Page_Inventory.md",
+    "target_sha256": "aa245027831d782b96ed42002bd8bb361d3e5a78e5b32370f0577a37a76d8436"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/03_Page_Structure.md",
+    "original_sha256": "578b21c0afb7e144becbadeb0cf016ab2109c4722ebc44c8d677959dee5f5f77",
+    "target": "docs/modules/M14_Manual_Class_Routine/03_Page_Structure.md",
+    "target_sha256": "1f9727689c124ef0d20ebe400ebccc91844bc08652f7d94b4615f2ccc26c62a2"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/04_Input_Specification.md",
+    "original_sha256": "8ff74f06d47aebe2c41b0e6891006c47d7fbcc3d310c548330c06910cbe0d9d7",
+    "target": "docs/modules/M14_Manual_Class_Routine/04_Input_Specification.md",
+    "target_sha256": "53ebb85889b9cd8365ed25d1f7e67014a221f2190a51628b15fcbd3b866c6b51"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/05_Output_Specification.md",
+    "original_sha256": "84ceea6447b7f1eed4c45648dfe5eb2aaf9459f03542be96a0062bb1c809bd8e",
+    "target": "docs/modules/M14_Manual_Class_Routine/05_Output_Specification.md",
+    "target_sha256": "8f33dce2ff46e8c4c96cf5288203d40321933d22a69e0d0b3627d5e52e7e4009"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/06_Business_Rules.md",
+    "original_sha256": "9063a1dc4b2e4f034cc4480536c04102e994c0c9add192b025e6bde658664215",
+    "target": "docs/modules/M14_Manual_Class_Routine/06_Business_Rules.md",
+    "target_sha256": "62a82bbc3c8f22d81c123a1165261a6aa03348e5b88e37734ab8cbc4e5e9e491"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/07_Module_Integration.md",
+    "original_sha256": "b6a4c79972d598a6669b539ebfac01b64a7187b1ad55cbcc512fab0fec7b5a59",
+    "target": "docs/modules/M14_Manual_Class_Routine/07_Module_Integration.md",
+    "target_sha256": "2cd87016ba32f1149dcd2b6de58808ee4b548df109ed614797c931c8d4638e9c"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/08_Database_Mapping.md",
+    "original_sha256": "e59a0a71fe8ca8536c15755ef8b74006cd00d5fb50fcfe300b3135874a778093",
+    "target": "docs/modules/M14_Manual_Class_Routine/08_Database_Mapping.md",
+    "target_sha256": "a2909de1ec181eb11392a413a584a69a0f2d6f471105d996c878901de0c1724f"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/09_UI_UX_Wireframe.md",
+    "original_sha256": "1816a80d205e2fa815815b983d04af2597e6f0ff523c08ac8245a14e1fbaf006",
+    "target": "docs/modules/M14_Manual_Class_Routine/09_UI_UX_Wireframe.md",
+    "target_sha256": "4a65f852069a9c52ac7b34e258580d0c3e408332452675c5a348fd5d1ec42dab"
+  },
+  {
+    "original": "M14_Manual_Class_Routine/10_Final_Specification_V1.0_DRAFT.md",
+    "original_sha256": "e742c4b0acd46aad1e34262b6be1485b0735684fccc4d7d57c5b46b3c78f9852",
+    "target": "docs/modules/M14_Manual_Class_Routine/10_Final_Specification_V1.0.md",
+    "target_sha256": "c1a146d454255787fdc9b65348c079f1952c390747423447131b262296ac6437"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/01_Function_List.md",
+    "original_sha256": "66713d865c9477419310a5d50b79d0a6bb282a6d1187031cecf63e88df492ee7",
+    "target": "docs/modules/M15_Automatic_Class_Routine/01_Function_List.md",
+    "target_sha256": "54355ccfa9a610a95879ed2ab3ec6c0617cc475834a450ae5b1e03076dc89754"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/02_Page_Inventory.md",
+    "original_sha256": "e74c1d87b7c81cd221330155f7a600dab41739cc2d90de8316a2e88e6121598c",
+    "target": "docs/modules/M15_Automatic_Class_Routine/02_Page_Inventory.md",
+    "target_sha256": "c7537380526a34c60bde076c901906f849ad2b521748ffe759d5fca11df55683"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/03_Page_Structure.md",
+    "original_sha256": "7425aab5c50540bf22ef05e83caebcc2947b4ad189c653d2157aafdd8725655d",
+    "target": "docs/modules/M15_Automatic_Class_Routine/03_Page_Structure.md",
+    "target_sha256": "8930f62f080dd092579cdf37c7cd53acc3f9457baa6d495cca94d8ffa957d9e1"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/04_Input_Specification.md",
+    "original_sha256": "e684e3d543541f8fbf56ba0b952c05bc2f184ecd5140dbec0865371a6b6b6e77",
+    "target": "docs/modules/M15_Automatic_Class_Routine/04_Input_Specification.md",
+    "target_sha256": "86cf6bd36de7d753b18b10b2194c75cf2cf482b734526d600997dbdc5cad684f"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/05_Output_Specification.md",
+    "original_sha256": "470763510f15c5fb0ffb54401929f1a6c641c61e8462ce79755f38036eb491e2",
+    "target": "docs/modules/M15_Automatic_Class_Routine/05_Output_Specification.md",
+    "target_sha256": "5b7849f055270bab8ee81ca84fd5bcfca50fe4edae715d297ae07f75d72ece4c"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/06_Business_Rules.md",
+    "original_sha256": "c65a22badebdba1a9c608df5a79091ed2595acd1fb06fa14431ec4f2d4dd2d9f",
+    "target": "docs/modules/M15_Automatic_Class_Routine/06_Business_Rules.md",
+    "target_sha256": "e3add4101c80cef7a6b2e4f0f3ede5f03cc1d13008d28315476ddd2b5bf2e92a"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/07_Module_Integration.md",
+    "original_sha256": "d1ea2293fd73d67afba8dfe7c58f7ce475e7cc4f32a1851763d43d1847de9894",
+    "target": "docs/modules/M15_Automatic_Class_Routine/07_Module_Integration.md",
+    "target_sha256": "a63c31ee43bf9eac1135d390fb5e11141a58eb5d1c21d5642563dc33eb8667dd"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/08_Database_Mapping.md",
+    "original_sha256": "23a5e8b410d59e76b407800bedd51362355962c302625a1d2305161519078152",
+    "target": "docs/modules/M15_Automatic_Class_Routine/08_Database_Mapping.md",
+    "target_sha256": "cc700098cc84c6bb5c18202fb7de1b13cf66c8f9fe23ced0285eee19a0ac840d"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/09_UI_UX_Wireframe.md",
+    "original_sha256": "354f81bb3d029bc9bf7cfa066dfc68233003f71635c8f756b3ba8414db90d927",
+    "target": "docs/modules/M15_Automatic_Class_Routine/09_UI_UX_Wireframe.md",
+    "target_sha256": "a47905e301bef1511269a0be4163247389d185dea88d3a3f0f553c111d26b063"
+  },
+  {
+    "original": "M15_Automatic_Class_Routine/10_Final_Specification_V1.0_DRAFT.md",
+    "original_sha256": "a35c9f36df4bbae18ad061138dd60890163a9510bc61695638fd22cebe6b3e3a",
+    "target": "docs/modules/M15_Automatic_Class_Routine/10_Final_Specification_V1.0.md",
+    "target_sha256": "61f458f6e743cf96de6faf93d07645d0a1e1a6a07f1d2a3ce0da87cfc08b70a0"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/01_Function_List.md",
+    "original_sha256": "f528f741854ce077562280659711a80fbb0c52d076e57664545d931776590c7c",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/01_Function_List.md",
+    "target_sha256": "67c5061a5fe33fc33b0b9edf85a242b8c5342a2bc7bdd7ab99dfc048232f0cbd"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/02_Page_Inventory.md",
+    "original_sha256": "71ad7312f03ac769688c6d9d716a270face0fe6ed6f2efe390ab04143da13956",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/02_Page_Inventory.md",
+    "target_sha256": "fdb219eba9ee27f15d3d412e6a3bd9b46bd310f9788b946fe61cf2459a489852"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/03_Page_Structure.md",
+    "original_sha256": "5eb67dc10f815222e576898a907e4cf6ac2cb631b2a310013b9f869edf880587",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/03_Page_Structure.md",
+    "target_sha256": "7f3f757ba8fdaa96cd182c25a5c052a51c2c1a1a8e84273d6a725f2f24532b7d"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/04_Input_Specification.md",
+    "original_sha256": "298650072ad0a904ff73fbf0c6f152d2e309db596508dd8e883970a723c76318",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/04_Input_Specification.md",
+    "target_sha256": "ba474491101280034be257d9d957c612ad92779e4be8e41e98fed1be5ce98f56"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/05_Output_Specification.md",
+    "original_sha256": "080cb16ec45a3282708f3a26ce25f35dd6f6f2a4039b0b63fddbb79f717ea698",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/05_Output_Specification.md",
+    "target_sha256": "857c13d4e589779de643453c7e5e5367f925006477dad001fd1beace4c53c446"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/06_Business_Rules.md",
+    "original_sha256": "2dccb83b1e8e98605f916f57b6999e8e0ed3950e20159506c0982bc66c35d619",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/06_Business_Rules.md",
+    "target_sha256": "a034cd80f5743bbdb468272764f35a630455e08e35337979de79d11d25b3923e"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/07_Module_Integration.md",
+    "original_sha256": "92e0bab5f015ed992494ec77575876809136d551e2f4ffaeef77849581c0f13d",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/07_Module_Integration.md",
+    "target_sha256": "9aae58f251c7a9c144bfa7a201bf31811f06259d25b8a63a16c596583f863f25"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/08_Database_Mapping.md",
+    "original_sha256": "83d64a64441464c764d8908d285fcfb5ec3c36a28562c9f272a026ae5abeaa95",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/08_Database_Mapping.md",
+    "target_sha256": "2e253224cc24d4e5d54e5761ed663555eab1b37c17865a475ee16ad9d7732baa"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/09_UI_UX_Wireframe.md",
+    "original_sha256": "a82252619c1b03fa03d3856e3dc2c137503d489cc53c49f7abeaf7c76f8a342b",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/09_UI_UX_Wireframe.md",
+    "target_sha256": "a0307a3730de99cc4a435bd1b98219d3a060cc35eb93973eaa57625bb6984eac"
+  },
+  {
+    "original": "M16_Printable_ID_Card_Generator/10_Final_Specification_V1.0_DRAFT.md",
+    "original_sha256": "2d7f7b04bcc95ddb6793b5d3eadbee1e1088beb60d500a334a9a5ab67851882b",
+    "target": "docs/modules/M16_Printable_ID_Card_Generator/10_Final_Specification_V1.0.md",
+    "target_sha256": "82a4fde74fa221f363b709c2fd6227b7f21a4af678b0eb29f4bd3a0b4e9c1d1c"
+  },
+  {
+    "original": "M17_Question_Bank/01_Function_List.md",
+    "original_sha256": "b0cf5aa5a8e9c4c84f722345010cbee8819a64332d0055c43174fa07a364aec6",
+    "target": "docs/modules/M17_Question_Bank/01_Function_List.md",
+    "target_sha256": "c22be1cc0368be4597f00fe6a14db405faec2238f71c86e1b00694aa4a2955b5"
+  },
+  {
+    "original": "M17_Question_Bank/02_Page_Inventory.md",
+    "original_sha256": "f7439eaad15f6dede33809d0967ec3f6ed6522e18c6aa20fa36bb2bd46faab8b",
+    "target": "docs/modules/M17_Question_Bank/02_Page_Inventory.md",
+    "target_sha256": "b7290512d5756a2ccfbf2a975a5d8d19b22dc0ee11b7a6da26e08da221dd6a59"
+  },
+  {
+    "original": "M17_Question_Bank/03_Page_Structure.md",
+    "original_sha256": "417cc095decb5ed26854211bd051277f1d384a5d152fbf27ccb8696c7f17333b",
+    "target": "docs/modules/M17_Question_Bank/03_Page_Structure.md",
+    "target_sha256": "e71ce8c7ae239f81b410511206167d593dbb91b17cc0c5c6daaa42e5a6247fc7"
+  },
+  {
+    "original": "M17_Question_Bank/04_Input_Specification.md",
+    "original_sha256": "35c5a840da317b8872b4a92a24ab10154da9015137b1e6427c1a46b5eaaffd98",
+    "target": "docs/modules/M17_Question_Bank/04_Input_Specification.md",
+    "target_sha256": "7c736d19defd8d26bab717bc268d5f63c5d22e389369aa7ead99461a52d46e13"
+  },
+  {
+    "original": "M17_Question_Bank/05_Output_Specification.md",
+    "original_sha256": "21b1710774e03902434e081d5e7c93ad94021ea37f22dc35bd28c72b278288b2",
+    "target": "docs/modules/M17_Question_Bank/05_Output_Specification.md",
+    "target_sha256": "c3a220a071a38efdfa18f3da73a1cd3a2ed10ef9aa488ce09b00af7b16ccacb2"
+  },
+  {
+    "original": "M17_Question_Bank/06_Business_Rules.md",
+    "original_sha256": "5f7057b21ca4e0aace13db735f74784f3a80a091bb98d353bfbe0cb1df169bb9",
+    "target": "docs/modules/M17_Question_Bank/06_Business_Rules.md",
+    "target_sha256": "5fe3123042219c7873ce4ecb925620544dbf611f921a06b98c1bb879328fe8a9"
+  },
+  {
+    "original": "M17_Question_Bank/07_Module_Integration.md",
+    "original_sha256": "33632b4ae1742001f3d0239c64fad1e584ccf8fc3e5dd810cbe0cf6a22b46c9c",
+    "target": "docs/modules/M17_Question_Bank/07_Module_Integration.md",
+    "target_sha256": "40bd7d60c8a8c1ad70c98b3f24ce8a3e053c219bcf25aa8d2d5a748f29ad3af6"
+  },
+  {
+    "original": "M17_Question_Bank/08_Database_Mapping.md",
+    "original_sha256": "231bd703484d27728fd1c7113d3224b67418ccfa9a27224d2c090b2e1ffc5eec",
+    "target": "docs/modules/M17_Question_Bank/08_Database_Mapping.md",
+    "target_sha256": "be7b577f8cf7b8b0ba6be089dd256feeb90598c1103ac4ecd79035f2ba9917dd"
+  },
+  {
+    "original": "M17_Question_Bank/09_UI_UX_Wireframe.md",
+    "original_sha256": "7168ee7606cb07f5d263d29b72ace64b2616b790e56d5d03bff90f122763652d",
+    "target": "docs/modules/M17_Question_Bank/09_UI_UX_Wireframe.md",
+    "target_sha256": "ecce21782ac2ad8a819727a68a60f9cc286f870b5e0c7b21c7694268985d9f93"
+  },
+  {
+    "original": "M17_Question_Bank/10_Final_Specification_V1.0_DRAFT.md",
+    "original_sha256": "cedd81c31710b498a404142fae4c5e7ba192d1751940b5937a641272ee5f8c16",
+    "target": "docs/modules/M17_Question_Bank/10_Final_Specification_V1.0.md",
+    "target_sha256": "fb40ab5ec24099862da7ad10abab006010b732a32120764ae5d216157e9c1879"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/01_Function_List.md",
+    "original_sha256": "57c525a61c119ab4d36c682a82573e451516719fe96c555e6dcf326f4758a834",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/01_Function_List.md",
+    "target_sha256": "06aa91bb121aeddf356072f10d259380985b2481923fa8fe88e28456ba553f07"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/02_Page_Inventory.md",
+    "original_sha256": "21aeafd22bb143ef35a7fdf35b5fab4ab35686b3af6a57ceed5b346c30449483",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/02_Page_Inventory.md",
+    "target_sha256": "85cd5c550175e18428b0877e7af982ef41fdd978ab48082d5f46964809ec221a"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/03_Page_Structure.md",
+    "original_sha256": "90c4c0ab8a66810d71dbff152c03b2d856dce42c66ab8dc9304bca0f466a3b39",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/03_Page_Structure.md",
+    "target_sha256": "e56045ad25cc0cac43219258f1dc9dc80db7012e37aced885b1699abf54516aa"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/04_Input_Specification.md",
+    "original_sha256": "bbb84cbf3fdf18412739595f21864b0a9531a1c696564eb8ba3c571d4d62330a",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/04_Input_Specification.md",
+    "target_sha256": "fe55acf2cccef0ab832dbc50dcdc61b07287d29dd9b7d51bf71eb18e46056386"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/05_Output_Specification.md",
+    "original_sha256": "6f10aad4474a9435e1284215720f5ede37913a586a64dcaf28c46f1132765db2",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/05_Output_Specification.md",
+    "target_sha256": "215008bc36d521d5388bc6d4405cf6546f6b2fee08360d929b9674429ccd9a4f"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/06_Business_Rules.md",
+    "original_sha256": "3043681e4a705150ef7aaedf1f49a07ee9b61c7c17c88fe72a30df12a8882266",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/06_Business_Rules.md",
+    "target_sha256": "59f2bd4ed617cd4347bab3b15cd815628781c3e285bda52cd10552d74b03fa76"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/07_Module_Integration.md",
+    "original_sha256": "2d0003da624fddb38276953f74be9b65ee64875d7ea18f6afcde72c02a6ba321",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/07_Module_Integration.md",
+    "target_sha256": "34f96b63921ca4981a889b889aee1e5d1f3ee4a7537dff1551147bc5e808aeef"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/08_Database_Mapping.md",
+    "original_sha256": "bdff17782fa6dc1040aae7dadeb3cc59396a2a7e67d3b1206326496af1d42351",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/08_Database_Mapping.md",
+    "target_sha256": "a81c6a265cadcb3b0bc217e8c5b0b36f7dae773f18625345d3b16273daae32b0"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/09_UI_UX_Wireframe.md",
+    "original_sha256": "eb2f591eae5233d47c01da967ff111a9e889b73d72d9e9440c3de36770236e5d",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/09_UI_UX_Wireframe.md",
+    "target_sha256": "446ae316191b9ac1c9e5e5ba40c3ebabafe39759b9a1b70c4dfe135603203a58"
+  },
+  {
+    "original": "M18_Manual_Question_Paper_Builder/10_Final_Specification_V1.0_DRAFT.md",
+    "original_sha256": "5a286ece33f68ca867275508f50ac2840a87d83db0bdfc812067ab7aae35eaae",
+    "target": "docs/modules/M18_Manual_Question_Paper_Builder/10_Final_Specification_V1.0.md",
+    "target_sha256": "a685e37bb67541fe10ddbe3ad9b6a31e3f09e5c7e64bc30129932aebd61ed40a"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/01_Function_List.md",
+    "original_sha256": "e56abd7dd1a99e13207c1dc4aeca6b8e66b12a37e79b1f2547290fe28b5936b5",
+    "target": "docs/modules/M19_Automatic_Question_Generator/01_Function_List.md",
+    "target_sha256": "f9becf68a022d78440c2854aa59c77e8fd8f7d10282fa0a11daf2e59213a4b03"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/02_Page_Inventory.md",
+    "original_sha256": "008b1a81a517eb189f26c52affab8286b4cbfe2cb2b1cd68ae815e4e4e699cab",
+    "target": "docs/modules/M19_Automatic_Question_Generator/02_Page_Inventory.md",
+    "target_sha256": "e82d510872a1b2e18b699d0c381ff807799b7182d4f4efb4347cf9e44b728dc2"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/03_Page_Structure.md",
+    "original_sha256": "e66a5198d4dc3e4ba47f87f9729dba58fe425cc9cf5f3c3a9293ff77d136353b",
+    "target": "docs/modules/M19_Automatic_Question_Generator/03_Page_Structure.md",
+    "target_sha256": "08e8600e4b5c9f34f1366064ab9e20325e4e6567e0fe8c25def25a7695777148"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/04_Input_Specification.md",
+    "original_sha256": "f76cba27b6aaa553988d84e9e83943699c173937de5683d6e9ae5e83068a684d",
+    "target": "docs/modules/M19_Automatic_Question_Generator/04_Input_Specification.md",
+    "target_sha256": "3db842d0de20cdf027c6eb72dbb927109b0333cd947ecc39fa72932a6b6f3c4c"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/05_Output_Specification.md",
+    "original_sha256": "b4184804fbfca970e8404c315de0e265f9270686a02d26081aaa1e63a510574a",
+    "target": "docs/modules/M19_Automatic_Question_Generator/05_Output_Specification.md",
+    "target_sha256": "63530e81f8e8373e461c37fa8dda82fca175a35cda560fb4de021e1fa536fe81"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/06_Business_Rules.md",
+    "original_sha256": "0034062e6a871c3cf60410c95fe6fbbfe03c92fd5fefbbf706c0846621e93289",
+    "target": "docs/modules/M19_Automatic_Question_Generator/06_Business_Rules.md",
+    "target_sha256": "a6b2196f1e47858146e9b373f46fe328ed82c053e79278daa659040f7b260017"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/07_Module_Integration.md",
+    "original_sha256": "f2044d45b34caff3f430d0004bd0ffeb5c591ad755420c0a412b8cb006101e19",
+    "target": "docs/modules/M19_Automatic_Question_Generator/07_Module_Integration.md",
+    "target_sha256": "1fad986863f37ab19073155e39de58deba62d3192905e8ae3a1e962df566e15f"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/08_Database_Mapping.md",
+    "original_sha256": "af9703a4782eafd4a9b6287d376d603a7386225d09f3ac12718a1244fca582cd",
+    "target": "docs/modules/M19_Automatic_Question_Generator/08_Database_Mapping.md",
+    "target_sha256": "5c401d6b193e14f06eabb32c53d1e0f9a2c41e2a22fb0b33d4563f7acb3a2477"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/09_UI_UX_Wireframe.md",
+    "original_sha256": "155d60607aaeeae68a82a8737cfc2c57c8dc4cebf69ee00ade3068d8ada25b78",
+    "target": "docs/modules/M19_Automatic_Question_Generator/09_UI_UX_Wireframe.md",
+    "target_sha256": "c62f9ee3b1cbe80e026ac0c3ff00e061ea96f5b28d28a7855776c0abab0ecd13"
+  },
+  {
+    "original": "M19_Automatic_Question_Generator/10_Final_Specification_V1.0_DRAFT.md",
+    "original_sha256": "aae3931f1b43513248e6c31cde8def452cdaf3c125b517711a65e461bc116d8d",
+    "target": "docs/modules/M19_Automatic_Question_Generator/10_Final_Specification_V1.0.md",
+    "target_sha256": "0984f72ccb8621b62f21b2fc5a3cfb221719fb1cfb8aa87d4917628334ebbcb0"
+  },
+  {
+    "original": "README.md",
+    "original_sha256": "81b0a583c2bd8cbb588c88c3fd2dc468607cf813db9d57053fc440a3d8b29344",
+    "target": "docs/progress/batches/M14-M19_R1/README.md",
+    "target_sha256": "81b0a583c2bd8cbb588c88c3fd2dc468607cf813db9d57053fc440a3d8b29344"
+  },
+  {
+    "original": "manifest.json",
+    "original_sha256": "cae94d59d457ae603fad2a808f009c9c5cbed53cf9a195a9bcced567a9cba23c",
+    "target": "docs/progress/batches/M14-M19_R1/manifest.json",
+    "target_sha256": "cae94d59d457ae603fad2a808f009c9c5cbed53cf9a195a9bcced567a9cba23c"
+  },
+  {
+    "original": "traceability.json",
+    "original_sha256": "b40f44d4c3fac00ddf9d0cfe9fdfe6ef1fad7753c98fc53dee9a104797159a55",
+    "target": "docs/progress/batches/M14-M19_R1/traceability.json",
+    "target_sha256": "b40f44d4c3fac00ddf9d0cfe9fdfe6ef1fad7753c98fc53dee9a104797159a55"
+  }
+]

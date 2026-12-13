@@ -1,9 +1,9 @@
 # Development Progress Tracker
 
-Updated 2026-12-10. Phase 00 / STEP 00.03 complete (M06–M13 requirements acceptance); STEP 00.04 — M14–M19 requirements review authorized. This tracks accepted specifications, not completed software.
+Updated 2026-12-13. Phase 00 / STEP 00.04 complete (M14–M19 requirements acceptance); STEP 00.05 — M20–M27 requirements review authorized. This tracks accepted specifications, not completed software.
 
-- Accepted modules: 13/27 (48.15%).
-- Remaining: 14/27.
+- Accepted modules: 19/27 (70.37%).
+- Remaining: 8/27.
 - M04 — School Configuration. M04-01 Function List approved (30 functions and 10 dependency findings); saved under docs/modules/M04_School_Configuration/01_Function_List.md.
 - M04-02 Page Inventory approved (15 pages, 30 function mappings, 9 navigation groups, 10 dialogs, 12 acceptance criteria, architecture); checkpoint: docs/modules/M04_School_Configuration/02_Page_Inventory.md.
 - M04-03 Page Structure approved: 15 pages, 70 actual sections (corrected summary count), 13 controls, 18 filter rules, 47 baseline field placements, 10 dialogs, 20 tests, common states/responsive layout; checkpoint: docs/modules/M04_School_Configuration/03_Page_Structure.md.
@@ -34,7 +34,7 @@ Updated 2026-12-10. Phase 00 / STEP 00.03 complete (M06–M13 requirements accep
 - M06-08 Database Mapping approved: 20 table designs (7 existing, 6 new, 7 shared), 15 additional columns, 4 constraint changes, 88 input/56 output mappings, 32 constraints, 20 index candidates, 36 rules, 40 tests, 12 decisions; historical integrity, idempotency, ERD, transactions/revision/migration/security/design. Checkpoint: docs/modules/M06_Student_Management/08_Database_Mapping.md.
 - M06-09 UI/UX Wireframe approved: 11 wireframes, 57 sections, 4 nav groups, 7 profile views, 12 dialogs, 88 input/56 output placements, 26 component mappings, 28 rules, 36 tests, 8 findings, 11 common states, responsive/accessibility/compatibility/original design. Checkpoint: docs/modules/M06_Student_Management/09_UI_UX_Wireframe.md.
 - M06-10 Final Specification V1.0 accepted: 40 functions, 11 pages, 57 sections, 88 inputs, 56 outputs, 302 rules, 256 planned tests, 84 findings, 16 reconciliations, original design and all nine approved specifications retained. Checkpoint: docs/modules/M06_Student_Management/10_Final_Specification_V1.0.md. All ten requirements steps accepted.
-- Current checkpoint: M11–M13 R2 owner-accepted; all 30 documentation steps and OA-D01–06, AC-D01–07, CS-D01–06 (19 decisions) accepted. Technical verification carries forward. STEP 00.03 complete; M14–M19 batch authorized, not accepted. See [acceptance record](batches/M11-M13_R2/ACCEPTANCE.md).
+- Current checkpoint: M14–M19 R1 owner-accepted; all 60 documentation steps and R-01–04, I-01–02, Q-01–02, P-01–05 (13 decisions) accepted. Technical verification carries forward. STEP 00.04 complete; M20–M27 batch authorized, not accepted. See [acceptance record](batches/M14-M19_R1/ACCEPTANCE.md).
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -52,12 +52,12 @@ Updated 2026-12-10. Phase 00 / STEP 00.03 complete (M06–M13 requirements accep
 | M11 | Online Admission | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
 | M12 | Class & Subject Management | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
 | M13 | Curriculum & Syllabus | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
-| M14 | Manual Class Routine | Pending | Not verified / pending |
-| M15 | Automatic Class Routine | Pending | Not verified / pending |
-| M16 | Printable ID Card Generator | Pending | Not verified / pending |
-| M17 | Question Bank | Pending | Not verified / pending |
-| M18 | Manual Question Paper Builder | Pending | Not verified / pending |
-| M19 | Automatic Question Generator | Pending | Not verified / pending |
+| M14 | Manual Class Routine | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M15 | Automatic Class Routine | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M16 | Printable ID Card Generator | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M17 | Question Bank | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M18 | Manual Question Paper Builder | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M19 | Automatic Question Generator | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
 | M20 | Examination Management | Pending | Not verified / pending |
 | M21 | Automatic Result Processing | Pending | Not verified / pending |
 | M22 | Marksheet Generator | Pending | Not verified / pending |
@@ -142,3 +142,8 @@ All 40 canonical step files accepted, including B-01–B-16. Requirements accept
 ## M11–M13 R2 accepted batch checkpoint
 
 All 30 canonical step files accepted, including 19 decisions. 329 static assertions and 203 planned fixtures are documentation evidence only; technical/institution-policy verification and implementation remain pending. STEP 00.03 closed as requirements milestone. M14–M19 next authorized batch, no intermediate approvals, no draft push. [Policy](../master/BATCH_DOCUMENTATION_POLICY_M14-M19.md).
+
+
+## M14–M19 R1 accepted batch checkpoint
+
+All 60 canonical step files accepted, including R-01–04, I-01–02, Q-01–02 and P-01–05. R1 documents record 66 structural checks and 231 planned fixtures; neither constitutes runtime verification. Remaining technical findings in 03_Master_Quality_Gaps.md are retained for 00.06/00.07 and the relevant implementation phases. STEP 00.04 closed as requirements milestone. M20–M27 next authorized batch, no intermediate approvals, no draft push. [Policy](../master/BATCH_DOCUMENTATION_POLICY_M20-M27.md).
