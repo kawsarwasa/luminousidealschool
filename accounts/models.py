@@ -115,3 +115,20 @@ class AuthenticationChallenge(SchoolScopedModel):
             models.CheckConstraint(condition=Q(mfa_expires_at__isnull=True) | Q(mfa_expires_at__lte=models.F("expires_at")),
                                    name="challenge_mfa_deadline"),
         ]
+
+
+class MfaCredential(SchoolScopedModel):
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
+    credential_reference = models.CharField(max_length=255)
+    status = models.CharField(max_length=20, default="pending")
+    last_accepted_step = models.BigIntegerField(null=True, blank=True)
+    verified_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "mfa_credentials"
+        constraints = [
+            models.CheckConstraint(condition=Q(status="pending", verified_at__isnull=True, revoked_at__isnull=True)
+                                   | Q(status="active", verified_at__isnull=False, revoked_at__isnull=True)
+                                   | Q(status="revoked", revoked_at__isnull=False), name="mfa_valid_lifecycle"),
+        ]

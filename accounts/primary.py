@@ -32,8 +32,8 @@ def _failure_count(events, scope, now):
     return count
 
 
-def _counts(school, user, peer, now):
-    events = LoginEvent.objects.filter(school=school, event_type="password")
+def _counts(school, user, peer, now, event_type="password"):
+    events = LoginEvent.objects.filter(school=school, event_type=event_type)
     source_count = _failure_count(events.filter(ip_address=peer), "source", now)
     account_count = _failure_count(events.filter(user=user), "account", now) if user else 0
     return source_count, account_count
@@ -96,6 +96,7 @@ def begin_password_verification(*, username, password, peer_address):
                 school=school, user=user, context_hash=challenge_hash(token), purpose="login",
                 stage="primary_verified", authorization_revision=policy.authorization_revision,
                 primary_verified_at=now, expires_at=now + timedelta(minutes=10),
+                mfa_expires_at=now + timedelta(minutes=5),
             )
     if token is None:
         # Leave the transaction first so denied attempts survive.

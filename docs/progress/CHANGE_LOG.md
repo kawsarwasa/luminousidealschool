@@ -232,3 +232,6 @@ Added school identity constraints and reversible schema migration; included a tr
 ## Phase 02 — restricted primary credential verification
 
 Implemented the trusted deployment school resolver, hash-only primary challenges, database-backed account/source throttling, PostgreSQL tenant foreign keys and append-only login evidence. No authenticated HTTP route or permission seed is published. The school-identity migration rehearsal now restores all applied app leaves. See the tracker for tests and the designated independent review.
+
+
+Added cryptography-backed, encrypted, identity-bound TOTP references and atomic enrolled-factor verification. Configured the MFA deadline on primary challenges. Added concurrency and replay tests for one code presented through two valid challenges.

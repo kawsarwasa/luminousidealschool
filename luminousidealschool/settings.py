@@ -5,6 +5,7 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LUMINOUS_SCHOOL_ID = os.environ.get("LUMINOUS_SCHOOL_ID")
+MFA_ENCRYPTION_KEYS = [key.strip() for key in os.environ.get("LUMINOUS_MFA_KEYS", "").split(",") if key.strip()]
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 if not SECRET_KEY or len(SECRET_KEY) < 50:
     raise ImproperlyConfigured("Set DJANGO_SECRET_KEY to a random value of at least 50 characters.")

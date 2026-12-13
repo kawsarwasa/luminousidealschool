@@ -25,3 +25,8 @@ The pull request workflow checks PostgreSQL migrations and tests, compares deskt
 ## School identity preflight
 
 Before configuring a new institution, validate a private JSON file with `python manage.py check_school_identity profile.json`. Supply `name_bn` and `address`; optional fields are `name_en`, `eiin` (string), `board` (verified board UUID), `established_year`, `phone` and `email`. Add `--require-english`, `--require-eiin` or `--require-board` when applicable. This checks the candidate without saving or publishing it. Keep institutional input files outside the repository. The migration stops on conflicting legacy records and requires an authorized data correction before retry.
+
+
+## Authentication configuration
+
+Protected authentication services resolve the deployment school from `LUMINOUS_SCHOOL_ID`. They do not select the first school in the database. To verify enrolled TOTP credentials, provision a dedicated Fernet key via your secret store in `LUMINOUS_MFA_KEYS`. Set the newest key first and separate retained decryption keys with commas. A key must be retained while it protects existing credentials. Do not store keys, enrollment seeds or one-time codes in Git or logs. A valid password or TOTP check alone does not grant access to any portal.
