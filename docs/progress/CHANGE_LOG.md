@@ -212,3 +212,8 @@
 - M04 not started. Future changes require step-specific authorization and acceptance.
 
 The baseline Master Plan includes older RFID-related proposals; subsequent approved M16 scope is Printable ID Card Generator. Do not implement obsolete draft scope. The original combined Markdown is the AI-oriented master reference; no separate split copies or binary PDF are required for this documentation milestone.
+
+
+## 2026-12-13 — Owner-approved root layout amendment
+
+Use docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md as the latest physical layout authority. Root-level Django apps, central templates/ and static/, no frontend/backend/apps wrapper. This supersedes ARCH-001 and old physical paths only. Retain approved module ownership, original design, exclusions and verification gates. Additive directory markers only; STEP 01.01 version verification and subsequent executable foundation remain pending.

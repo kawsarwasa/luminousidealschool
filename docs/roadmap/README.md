@@ -34,3 +34,8 @@ STEP 00.06 R4 owner-accepted, including 220 logical table proposals, 18 reconcil
 
 
 Owner's explicit 2026-12-13 authorization: “purata sesh koro, sudhu github permission jodi lage tobe ask korbe, na hole road map onujai sesh koro. complete project. all permitted.” This accepts STEP 00.07 R1 and P007-01–07, and the Phase 00 logical requirements baseline; it authorizes continued implementation in the original roadmap order without repeated per-step approval requests for approved scope. All security, migration, testing, data integrity, design protection, release and Git verification gates remain mandatory. No new modules, invented policy, unverified production readiness or secret material. Phase 01 authorized. See docs/master/PHASE_00_FINAL_ACCEPTANCE.md.
+
+
+## 2026-12-13 — Owner-approved root layout amendment
+
+Use docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md as the latest physical layout authority. Root-level Django apps, central templates/ and static/, no frontend/backend/apps wrapper. This supersedes ARCH-001 and old physical paths only. Retain approved module ownership, original design, exclusions and verification gates. Additive directory markers only; STEP 01.01 version verification and subsequent executable foundation remain pending.
