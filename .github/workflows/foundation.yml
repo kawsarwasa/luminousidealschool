@@ -1,14 +1,14 @@
 name: Foundation checks
 on:
   push:
-    branches: [foundation-validation]
+    branches: [main, foundation-validation]
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       DJANGO_DEBUG: "1"
       DJANGO_SECRET_KEY: "ci-only-not-for-production-0000000000000000000000000000"
@@ -35,8 +35,44 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install -r requirements.txt
-      - run: python -m compileall -q manage.py luminousidealschool tests
+      - run: python -m compileall -q manage.py luminousidealschool accounts schools website scripts tests
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py migrate --noinput
       - run: python manage.py test tests
+      - run: python manage.py collectstatic --noinput
+      - name: Record runtime versions
+        run: |
+          python --version
+          python -m django --version
+          python -c "import psycopg; print('psycopg', psycopg.__version__)"
+          python manage.py shell -c "from django.db import connection; c=connection.cursor(); c.execute('SHOW server_version'); print('PostgreSQL', c.fetchone()[0])"
+      - name: Install browser and document test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer libreoffice-math fonts-noto-core poppler-utils
+          npm install --prefix "$RUNNER_TEMP/ui" --no-save playwright@1.59.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Compare original and Django layouts and verify document exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          export LC_ALL=C.UTF-8
+          mkdir -p evidence/word
+          python manage.py runserver 127.0.0.1:8765 --settings=tests.browser_settings --noreload > "$RUNNER_TEMP/layout-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --retry-connrefused --retry 10 http://127.0.0.1:8765/health/
+          node tests/browser/layout.cjs evidence
+          python scripts/rendering_proof.py evidence
+          node tests/browser/print.cjs evidence
+          libreoffice -env:UserInstallation=file://"$RUNNER_TEMP/office" --headless --convert-to pdf --outdir evidence/word evidence/proof.docx
+          python scripts/check_printed_proof.py evidence/browser-proof.pdf evidence/word/proof.pdf
+          pdftoppm -f 1 -l 1 -scale-to 1050 -png -singlefile evidence/word/proof.pdf evidence/word/page
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundation-rendering
+          path: evidence/
+          retention-days: 14

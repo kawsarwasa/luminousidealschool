@@ -165,3 +165,12 @@ Owner's explicit 2026-12-13 authorization: “purata sesh koro, sudhu github per
 ## 2026-12-13 — Owner-approved root layout amendment
 
 Use docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md as the latest physical layout authority. Root-level Django apps, central templates/ and static/, no frontend/backend/apps wrapper. This supersedes ARCH-001 and old physical paths only. Retain approved module ownership, original design, exclusions and verification gates. Additive directory markers only; STEP 01.01 version verification and subsequent executable foundation remain pending.
+
+
+## Foundation UI, CI and rendering candidate (01.05–01.07)
+
+Base `f3124c4b277a1da536b1bb5fffd7600ba3362a1c` contains the school and identity migrations from PR #1. The earlier PostgreSQL 16 foundation check on its change head passed ([run 49106476419](https://github.com/kawsarwasa/luminousidealschool/actions/runs/49106476419)). This supersedes the earlier layout-only status.
+
+This batch implements the public Bengali/English base and homepage, reusable backoffice shell, original styles and static asset discovery. Mock figures and unpublished school information are absent. The protected reference pages have no application routes. No database changes. Runtime requirements pinned. CI now exercises browser interaction and DOCX/PDF rendering as well as the PostgreSQL suite.
+
+Local evidence: 11 Django/Python tests passed with Django 6.0.3 and temporary SQLite settings. Chromium compared branding and exercised both menus and the language switch at 1440×900 and 390×844 using responses from Django's test client. Chromium rendered the Bengali PDF with a stacked fraction and superscript; editable DOCX XML passed structural assertions. The PostgreSQL/5.2 suite and office-rendered DOCX require the current branch CI result. Next after these gates: STEP 02.01 school identity. Full M01, M03, authorization and school UAT remain open.
