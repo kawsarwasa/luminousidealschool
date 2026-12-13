@@ -1,0 +1,64 @@
+> **Owner acceptance (2026-12-13): R2 accepted for requirements/design, including the 18 decision IDs.** Historical draft labels below are superseded by the [acceptance record](../../progress/batches/M20-M27_R2/ACCEPTANCE.md). Technical verification remains pending; no runtime/physical design validation is implied.
+
+# M23-06 — Admit Card Generator: Business Rules
+
+**Status:** R2 FINAL REVIEW DRAFT — STEP 00.05; owner acceptance pending. Requirements/design only; no source change, migration or runtime test. Exact physical design and independent semantic verification remain open.
+
+Server derives school and actor from M05 session; default deny, action/object scope, recheck on submit/download. Context filters cannot widen grants. All mutations use canonical owner service, expected revision and operation key; transactions, audit and outbox only with committed change. Never claim successful mutation before commit. Original dashboard CSS/logo, responsive breakpoints and navigation retained. No excluded feature.
+
+## Lifecycle (proposed)
+preview → issued/render pending → ready or failed → stale impact → superseded/revoked; reissue new record.
+
+## Rule register
+| Rule ID | Function/Decision | Purpose | Rule | Owner/security | Failure |
+| --- | --- | --- | --- | --- | --- |
+| AD-BR-001 | AD-F-001 | List eligible candidates | M20 eligibility and published schedule only | M05 scoped read_eligible; M23 issue service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-002 | AD-F-002 | Select candidate | Exact candidate and exam roll | M05 scoped select_candidate; M23 issue service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-003 | AD-F-003 | Select bulk candidates | Authorized roster and explicit selection | M05 scoped select_bulk; M23 issue service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-004 | AD-F-004 | Choose approved template | Pin version and document type | M05 scoped select_template; M23 preview with M04 | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-005 | AD-F-005 | Resolve authorized signatory | Effective date and permission | M05 scoped select_signatory; M23 preview with M04 | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-006 | AD-F-006 | Set instructions and schedule inclusion | Authorized instructions and pinned schedule, no fabricated timing | M05 scoped configure; M23 preview with M04 | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-007 | AD-F-007 | Preview admit card | Name/photo/exam roll and schedule match source | M05 scoped preview; M23 preview with M04 | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-008 | AD-F-008 | Validate issue readiness | Ineligible or stale schedule blocks issue | M05 scoped validate; M23 preview with M04 | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-009 | AD-F-009 | Issue individual card | Unique document number and immutable candidate/schedule snapshot | M05 scoped issue; M23 issue service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-010 | AD-F-010 | Issue bulk cards | Validate entire selected set, idempotent issuance | M05 scoped bulk_issue; M23 issue service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-011 | AD-F-011 | Render and retry PDF | Retry same pinned issue, no duplicate | M05 scoped render; M23 issue service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-012 | AD-F-012 | Download or print | Private file authorization | M05 scoped download; M23 issue service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-013 | AD-F-013 | View issue history | Authorized candidate list only | M05 scoped read_history; M23 revision service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-014 | AD-F-014 | Detect schedule correction | Old artifact remains unchanged and affected cards flagged | M05 scoped inspect_impact; M23 revision service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-015 | AD-F-015 | Request authorized reissue | Original issue and reason required | M05 scoped request_revision; M23 revision service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-016 | AD-F-016 | Supersede or revoke previous card | Explicit new issue and old status history | M05 scoped revise; M23 revision service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-017 | AD-F-017 | Serve student portal | Own eligible card and published schedule policy | M05 scoped portal_download; M23 revision service | Reject invalid/denied/stale input without partial write; stable error code, audit where applicable |
+| AD-BR-018 | EX-D01 | Exam context and schedule version | M20 owns exact exam_subject/year/class/medium/group, approved syllabus combination, duration, marks and rule references. Publish only complete schedule. Corrections create immutable revision with explicit effective status; date/time [start,end), local school calendar; same candidate, room, teacher cannot overlap. Missing exact context blocks paper generation. | Batch decision proposed | No silent fallback; dependency gap blocks applicable operation |
+| AD-BR-019 | MS-D02 | Artifact and replacement | Render private artifact after issue commit; checksum; retry same snapshot and issue no; do not claim ready while render failed. Reissue new record, reason, old status/lineage; same-byte reprint preferred. Recheck authorization at every download; no public URL. | Batch decision proposed | No silent fallback; dependency gap blocks applicable operation |
+| AD-BR-020 | AD-D01 | Eligible candidate and schedule | Issue only eligible candidate with exact published current schedule, approved template and signatory. Pin photo/roll/instructions/date; no dummy photo. Schedule correction detects affected cards, explicitly supersede/revoke/reissue; no overwrite. | Batch decision proposed | No silent fallback; dependency gap blocks applicable operation |
+
+## Planned acceptance fixtures
+| Test ID | Rule | Function/Decision | Setup | Expected positive | Expected negative | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| AD-T-001 | AD-BR-001 | AD-F-001 | Authorized fixture with correct scope and source revision | M20 eligibility and published schedule only | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-002 | AD-BR-002 | AD-F-002 | Authorized fixture with correct scope and source revision | Exact candidate and exam roll | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-003 | AD-BR-003 | AD-F-003 | Authorized fixture with correct scope and source revision | Authorized roster and explicit selection | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-004 | AD-BR-004 | AD-F-004 | Authorized fixture with correct scope and source revision | Pin version and document type | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-005 | AD-BR-005 | AD-F-005 | Authorized fixture with correct scope and source revision | Effective date and permission | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-006 | AD-BR-006 | AD-F-006 | Authorized fixture with correct scope and source revision | Authorized instructions and pinned schedule, no fabricated timing | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-007 | AD-BR-007 | AD-F-007 | Authorized fixture with correct scope and source revision | Name/photo/exam roll and schedule match source | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-008 | AD-BR-008 | AD-F-008 | Authorized fixture with correct scope and source revision | Ineligible or stale schedule blocks issue | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-009 | AD-BR-009 | AD-F-009 | Authorized fixture with correct scope and source revision | Unique document number and immutable candidate/schedule snapshot | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-010 | AD-BR-010 | AD-F-010 | Authorized fixture with correct scope and source revision | Validate entire selected set, idempotent issuance | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-011 | AD-BR-011 | AD-F-011 | Authorized fixture with correct scope and source revision | Retry same pinned issue, no duplicate | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-012 | AD-BR-012 | AD-F-012 | Authorized fixture with correct scope and source revision | Private file authorization | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-013 | AD-BR-013 | AD-F-013 | Authorized fixture with correct scope and source revision | Authorized candidate list only | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-014 | AD-BR-014 | AD-F-014 | Authorized fixture with correct scope and source revision | Old artifact remains unchanged and affected cards flagged | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-015 | AD-BR-015 | AD-F-015 | Authorized fixture with correct scope and source revision | Original issue and reason required | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-016 | AD-BR-016 | AD-F-016 | Authorized fixture with correct scope and source revision | Explicit new issue and old status history | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-017 | AD-BR-017 | AD-F-017 | Authorized fixture with correct scope and source revision | Own eligible card and published schedule policy | Negative fixture: wrong scope, violated constraint or stale revision; deny/no unauthorized mutation | PLANNED |
+| AD-T-018 | AD-BR-018 | EX-D01 | 09:00–10:00 and 10:00–11:00 pass; overlapping 09:45 rejected. Changed syllabus blocks stale paper approval. | 09:00–10:00 and 10:00–11:00 pass; overlapping 09:45 rejected. Changed syllabus blocks stale paper approval. | Verify stale/invalid source denied; no partial writes | PLANNED |
+| AD-T-019 | AD-BR-019 | MS-D02 | Failed PDF then retry -> same issue number; revoked actor denied old file. | Failed PDF then retry -> same issue number; revoked actor denied old file. | Verify stale/invalid source denied; no partial writes | PLANNED |
+| AD-T-020 | AD-BR-020 | AD-D01 | Ineligible candidate denied; corrected schedule marks prior card stale until controlled replacement. | Ineligible candidate denied; corrected schedule marks prior card stale until controlled replacement. | Verify stale/invalid source denied; no partial writes | PLANNED |
+
+## R2 decision enforcement — AD-D01, MS-D02
+
+**Admit card eligibility and schedule revision.** Candidate must be eligible in M20 and exact applicable published schedule known. Schedule display toggle hides print detail only; schedule snapshot still required. Validate photo per approved template; no dummy. Correction flags affected issue stale; do not silently serve a stale card as current, authorized office may inspect history; new issue pins corrected schedule and old record superseded/revoked without overwrite. Canonical document numbering and private artifact retry follow M22 shared pattern.
+
+These are proposed refinements of the existing decision IDs, not additional owner approvals. Exact error codes, durable receipt and approval schema must reconcile 00.06/00.07.

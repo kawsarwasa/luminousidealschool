@@ -18,3 +18,8 @@ M11–M13 R2 and all 19 decisions accepted. STEP 00.03 closed upon verified chec
 ## STEP 00.05 — M20–M27 batch exception
 
 M14–M19 R1 and all 13 decisions accepted; STEP 00.04 closes upon verified documentation checkpoint. M20–M27 requirements/design may proceed as one batch without interim approvals; no draft push before final acceptance. Master scope, M06 quality baseline, original roadmap and all implementation approval gates unchanged. No source or assets modification. See ../master/BATCH_DOCUMENTATION_POLICY_M20-M27.md.
+
+
+## STEP 00.06 — Master database consolidation
+
+M20–M27 R2 and all 18 decisions accepted; STEP 00.05 closes upon verified documentation checkpoint. STEP 00.06 database dictionary, ERD and business rule consolidation is authorized for review. Preserve approved decisions, record unresolved technical discrepancies, and obtain owner acceptance before pushing new STEP 00.06 specifications. No source, asset, migration, runtime, or deployment changes. Original roadmap and subsequent approval gates unchanged.

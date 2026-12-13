@@ -1,5 +1,11 @@
 # Project Change Log
 
+## 2026-12-13 — M20–M27 R2 final acceptance / STEP 00.05 closure
+
+- Owner accepted 80 R2 requirements/design files and 18 decisions EX-D01–04, RP-D01–04, MS-D01–02, AD-D01, SP-D01–02, STP-D01, TEP-D01, PR-D01–03. Original 89 manifest hashes verified and review evidence retained. Outstanding technical verification deferred to designated gates.
+- 27/27 requirements modules accepted (100%); STEP 00.05 closed. STEP 00.06 database dictionary, ERD and business rules consolidation authorized. STEP 00.07 and Phase 00 final acceptance still pending.
+- Documentation only; no source, asset, migration, runtime or deployment changes. [Acceptance record](batches/M20-M27_R2/ACCEPTANCE.md).
+
 ## 2026-12-13 — M14–M19 R1 final acceptance / STEP 00.04 closure
 
 - Owner accepted all 60 R1 requirements/design files and 13 decisions R-01–04, I-01–02, Q-01–02, P-01–05. Original 66 manifest hashes verified; original module contents retained with acceptance banner and canonical final-spec filenames. Review evidence and outstanding technical findings preserved.

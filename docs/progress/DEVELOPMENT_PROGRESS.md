@@ -1,9 +1,9 @@
 # Development Progress Tracker
 
-Updated 2026-12-13. Phase 00 / STEP 00.04 complete (M14–M19 requirements acceptance); STEP 00.05 — M20–M27 requirements review authorized. This tracks accepted specifications, not completed software.
+Updated 2026-12-13. Phase 00 / STEP 00.05 complete (M20–M27 requirements acceptance); STEP 00.06 — Master Database Dictionary, ERD and Business Rules review authorized. This tracks accepted specifications, not completed software.
 
-- Accepted modules: 19/27 (70.37%).
-- Remaining: 8/27.
+- Accepted modules: 27/27 (100%).
+- Remaining module requirements: 0/27; STEP 00.06 and 00.07, Phase 00 final acceptance and all implementation remain pending.
 - M04 — School Configuration. M04-01 Function List approved (30 functions and 10 dependency findings); saved under docs/modules/M04_School_Configuration/01_Function_List.md.
 - M04-02 Page Inventory approved (15 pages, 30 function mappings, 9 navigation groups, 10 dialogs, 12 acceptance criteria, architecture); checkpoint: docs/modules/M04_School_Configuration/02_Page_Inventory.md.
 - M04-03 Page Structure approved: 15 pages, 70 actual sections (corrected summary count), 13 controls, 18 filter rules, 47 baseline field placements, 10 dialogs, 20 tests, common states/responsive layout; checkpoint: docs/modules/M04_School_Configuration/03_Page_Structure.md.
@@ -34,7 +34,7 @@ Updated 2026-12-13. Phase 00 / STEP 00.04 complete (M14–M19 requirements accep
 - M06-08 Database Mapping approved: 20 table designs (7 existing, 6 new, 7 shared), 15 additional columns, 4 constraint changes, 88 input/56 output mappings, 32 constraints, 20 index candidates, 36 rules, 40 tests, 12 decisions; historical integrity, idempotency, ERD, transactions/revision/migration/security/design. Checkpoint: docs/modules/M06_Student_Management/08_Database_Mapping.md.
 - M06-09 UI/UX Wireframe approved: 11 wireframes, 57 sections, 4 nav groups, 7 profile views, 12 dialogs, 88 input/56 output placements, 26 component mappings, 28 rules, 36 tests, 8 findings, 11 common states, responsive/accessibility/compatibility/original design. Checkpoint: docs/modules/M06_Student_Management/09_UI_UX_Wireframe.md.
 - M06-10 Final Specification V1.0 accepted: 40 functions, 11 pages, 57 sections, 88 inputs, 56 outputs, 302 rules, 256 planned tests, 84 findings, 16 reconciliations, original design and all nine approved specifications retained. Checkpoint: docs/modules/M06_Student_Management/10_Final_Specification_V1.0.md. All ten requirements steps accepted.
-- Current checkpoint: M14–M19 R1 owner-accepted; all 60 documentation steps and R-01–04, I-01–02, Q-01–02, P-01–05 (13 decisions) accepted. Technical verification carries forward. STEP 00.04 complete; M20–M27 batch authorized, not accepted. See [acceptance record](batches/M14-M19_R1/ACCEPTANCE.md).
+- Current checkpoint: M20–M27 R2 owner-accepted; all 80 documentation steps and EX-D01–04, RP-D01–04, MS-D01–02, AD-D01, SP-D01–02, STP-D01, TEP-D01, PR-D01–03 (18 decisions) accepted. Technical verification carries forward. STEP 00.05 complete; STEP 00.06 database consolidation authorized, not accepted. See [acceptance record](batches/M20-M27_R2/ACCEPTANCE.md).
 - All application implementation and runtime tests remain pending; the repository's existing HTML is a prototype.
 
 | Module | Name | Requirements status | Implementation |
@@ -58,14 +58,14 @@ Updated 2026-12-13. Phase 00 / STEP 00.04 complete (M14–M19 requirements accep
 | M17 | Question Bank | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
 | M18 | Manual Question Paper Builder | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
 | M19 | Automatic Question Generator | R1 final specification accepted (10/10); verification carry-forward | Not verified / pending |
-| M20 | Examination Management | Pending | Not verified / pending |
-| M21 | Automatic Result Processing | Pending | Not verified / pending |
-| M22 | Marksheet Generator | Pending | Not verified / pending |
-| M23 | Admit Card Generator | Pending | Not verified / pending |
-| M24 | Automatic Seat Plan | Pending | Not verified / pending |
-| M25 | Student Portal | Pending | Not verified / pending |
-| M26 | Teacher Portal | Pending | Not verified / pending |
-| M27 | Student Promotion | Pending | Not verified / pending |
+| M20 | Examination Management | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M21 | Automatic Result Processing | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M22 | Marksheet Generator | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M23 | Admit Card Generator | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M24 | Automatic Seat Plan | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M25 | Student Portal | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M26 | Teacher Portal | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
+| M27 | Student Promotion | R2 final specification accepted (10/10); verification carry-forward | Not verified / pending |
 
 M03: all ten requirements review stages accepted, with explicit carry-forward verification findings (original 30 function IDs, earlier filter/page mapping reconciliation, 10 source schema gaps, and browser-rendered verification). 42 input IDs, 85 outputs, 100 BRs, 19 source contracts, 20 events, 24 integration rules, zero new M03 tables, 20 index candidates, 12 unique constraints, 24 DB rules, 11 wireframes, 20 components, 20 UX rules; 81 planned tests, none executed as runtime tests.
 
@@ -147,3 +147,8 @@ All 30 canonical step files accepted, including 19 decisions. 329 static asserti
 ## M14–M19 R1 accepted batch checkpoint
 
 All 60 canonical step files accepted, including R-01–04, I-01–02, Q-01–02 and P-01–05. R1 documents record 66 structural checks and 231 planned fixtures; neither constitutes runtime verification. Remaining technical findings in 03_Master_Quality_Gaps.md are retained for 00.06/00.07 and the relevant implementation phases. STEP 00.04 closed as requirements milestone. M20–M27 next authorized batch, no intermediate approvals, no draft push. [Policy](../master/BATCH_DOCUMENTATION_POLICY_M20-M27.md).
+
+
+## M20–M27 R2 accepted batch checkpoint
+
+All 80 canonical step files and 18 decisions accepted. R2 records 386 static/logic assertions and 213 planned scenarios; no runtime verification implied. Retain technical gaps for STEP 00.06/00.07 and applicable implementation phases. STEP 00.05 closed as requirements milestone. All 27 module specifications accepted, not implemented. STEP 00.06 authorized for database dictionary, ERD and business rules consolidation; no unapproved schema amendment, source change, migration, or draft push. Original roadmap unchanged. STEP 00.07 and Phase 00 final acceptance remain pending.
