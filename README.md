@@ -20,3 +20,8 @@ The Bengali homepage is at `/` and the English version at `/en/`. Both show publ
 ## Foundation verification
 
 The pull request workflow checks PostgreSQL migrations and tests, compares desktop/mobile branding and navigation against the protected sources, and renders a Bengali exercise containing a superscript and a fraction. The `foundation-rendering` CI artifact includes browser screenshots, a PDF and an editable DOCX with its office-rendered PDF. The document proof uses synthetic text and has no public route. See `docs/progress/DEVELOPMENT_PROGRESS.md` for verified checkpoints.
+
+
+## School identity preflight
+
+Before configuring a new institution, validate a private JSON file with `python manage.py check_school_identity profile.json`. Supply `name_bn` and `address`; optional fields are `name_en`, `eiin` (string), `board` (verified board UUID), `established_year`, `phone` and `email`. Add `--require-english`, `--require-eiin` or `--require-board` when applicable. This checks the candidate without saving or publishing it. Keep institutional input files outside the repository. The migration stops on conflicting legacy records and requires an authorized data correction before retry.

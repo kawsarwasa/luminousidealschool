@@ -174,3 +174,12 @@ Base `f3124c4b277a1da536b1bb5fffd7600ba3362a1c` contains the school and identity
 This batch implements the public Bengali/English base and homepage, reusable backoffice shell, original styles and static asset discovery. Mock figures and unpublished school information are absent. The protected reference pages have no application routes. No database changes. Runtime requirements pinned. CI now exercises browser interaction and DOCX/PDF rendering as well as the PostgreSQL suite.
 
 Local evidence: 11 Django/Python tests passed with Django 6.0.3 and temporary SQLite settings. Chromium compared branding and exercised both menus and the language switch at 1440×900 and 390×844 using responses from Django's test client. Chromium rendered the Bengali PDF with a stacked fraction and superscript; editable DOCX XML passed structural assertions. The PostgreSQL/5.2 suite and office-rendered DOCX require the current branch CI result. Next after these gates: STEP 02.01 school identity. Full M01, M03, authorization and school UAT remain open.
+
+
+## Verified foundation and school identity candidate
+
+PR #2 merged at `5a940557bd8da31a539fcf2a4e2b78e5543c0df9`. [CI 49108602695](https://github.com/kawsarwasa/luminousidealschool/actions/runs/49108602695) passed on `0a1382dd283449af294e520538a7ce69db85cf21`: 11 tests, PostgreSQL migrations/drift, desktop/mobile brand and navigation comparisons, browser PDF and LibreOffice DOCX-to-PDF checks. CI artifact: foundation-rendering. This verifies foundation deliverables, not school UAT or completed business modules.
+
+STEP 02.01 (partial): verified board reference model, conditional EIIN uniqueness, identity field validation and read-only preflight. Migration schools.0002 preserves existing IDs; conflicts stop the migration before writes. No unverified board list or official EIIN format seeded. Profile approval/apply, logo and seal references remain with M04/M05 and private media. STEP 02.02 (partial): new password validation respects the approved 15–128 character range and Unicode. No interactive login or permissions are enabled by this batch.
+
+Files: schools models, forms, validators, management command and migration; accounts password validator and project settings; school identity/migration/password tests and README. Local: 19 tests passed under temporary SQLite/Django 6, migration consistency clean. Next: trusted school resolution, authentication challenges, throttling, MFA and session lifecycle, then action registry review and scope enforcement.
