@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ language|default:'bn' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Luminous Ideal School{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'admin/dashboard.css' %}">
+  <script defer src="{% static 'admin/sidebar.js' %}"></script>
+</head>
+<body>
+  <div class="overlay" aria-hidden="true"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="identity"><img class="school-logo" src="{% static 'school-logo.svg' %}" alt="Luminous Ideal School logo"><strong>LUMINOUS<br>IDEAL SCHOOL</strong></div>
+      <nav class="nav" aria-label="Admin navigation">
+        {% block navigation %}{% endblock %}
+        <a href="{% url 'website:home' %}"><span class="sym"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13"/></svg></span>Public Website</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="hamb" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle sidebar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+        {% block toolbar %}{% endblock %}
+        <div class="user"><div class="usertext"><b>{{ request.user.get_username }}</b></div></div>
+      </header>
+      <main class="content">{% block content %}{% endblock %}</main>
+    </div>
+  </div>
+</body>
+</html>

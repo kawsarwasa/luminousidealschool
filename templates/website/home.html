@@ -1,0 +1,37 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}{{ labels.school }} | {{ labels.home }}{% endblock %}
+{% block content %}
+<section class="hero">
+  {% include "website/components/hero_top.html" %}
+  <img class="hero-photo" src="{% static 'home-hero.webp' %}" alt="">
+  <div class="wrap">
+    <h1>{{ labels.hero_first }}<br>{{ labels.hero_second }} <em>{{ labels.hero_emphasis }}</em></h1>
+    <div class="gold-rule"></div>
+    <div class="actions">
+      <a class="btn red" href="#academics">{{ labels.explore }}</a>
+      <a class="btn light" href="#admissions">{{ labels.admissions }} ›</a>
+    </div>
+  </div>
+  {% include "website/components/hero_bottom.html" %}
+</section>
+<section class="band" id="about"><div class="wrap split">
+  <article class="about">
+    {% include "website/components/campus.html" %}
+    <div><div class="eyebrow">{{ labels.about }}</div><h2>{{ labels.school }}</h2><p>{{ labels.empty_about }}</p></div>
+  </article>
+  <article id="academics"><div class="section-title"><h2>{{ labels.programs }}</h2></div><p class="section-sub">{{ labels.empty_programs }}</p></article>
+</div></section>
+<section class="band soft"><div class="wrap split">
+  <article class="principal"><div><h2>{{ labels.principal }}</h2><p>{{ labels.empty_message }}</p></div></article>
+  <article class="process" id="admissions"><div class="section-title"><h2>{{ labels.admission_info }}</h2></div><p>{{ labels.empty_admission }}</p></article>
+</div></section>
+<section class="facilities" id="facilities"><div class="wrap facility-layout">
+  <div class="facility-intro"><h2>{{ labels.facilities }}</h2><p>{{ labels.empty_facilities }}</p></div>
+</div></section>
+<section class="band" id="events"><div class="wrap news">
+  <article class="panel" id="notices"><div class="panel-head"><h2>{{ labels.notices }}</h2></div><p>{{ labels.empty_notices }}</p></article>
+  <article class="panel event-panel"><div class="panel-head"><h2>{{ labels.events }}</h2></div><p>{{ labels.empty_events }}</p></article>
+</div></section>
+<section class="band soft" id="gallery"><div class="wrap"><div class="section-title"><h2>{{ labels.gallery }}</h2></div><p>{{ labels.empty_gallery }}</p></div></section>
+{% endblock %}

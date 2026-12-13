@@ -217,3 +217,8 @@ The baseline Master Plan includes older RFID-related proposals; subsequent appro
 ## 2026-12-13 — Owner-approved root layout amendment
 
 Use docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md as the latest physical layout authority. Root-level Django apps, central templates/ and static/, no frontend/backend/apps wrapper. This supersedes ARCH-001 and old physical paths only. Retain approved module ownership, original design, exclusions and verification gates. Additive directory markers only; STEP 01.01 version verification and subsequent executable foundation remain pending.
+
+
+## Foundation — bilingual base UI and rendering verification
+
+STEP 01.05–01.07: added public routes, template inheritance, namespaced layout styles, navigation behavior, isolated browser fixtures and editable math document proof. Extended `.github/workflows/foundation.yml` to test and retain rendering evidence. Source references, binary assets and initial migrations retain their existing Git blobs. See the development tracker for test boundaries.

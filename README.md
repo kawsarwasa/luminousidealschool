@@ -1,7 +1,22 @@
 # Luminous Ideal School
 
-Root-level Django modular monolith. See docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md and the approved roadmap.
+A Django modular monolith for one institution. The approved development sequence is in `docs/master/School_Management_Master_Plan.md`; the current layout is in `docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md`.
 
-Foundation validation branch: Python 3.13, Django 5.2 LTS, PostgreSQL 16 proposed baseline, psycopg 3. Install requirements in a virtual environment and export values from .env.example manually (do not commit real secrets). Generate a random key with Python secrets.token_urlsafe(64).
+## Development
 
-Run python manage.py check and python manage.py test tests. For local development only, set DJANGO_DEBUG=1 and run python manage.py runserver. /health/ is process liveness only. Initial identity and school migrations are candidate-only; run only against isolated development/CI PostgreSQL. Authentication remains disabled until approved security services are implemented. No public or dashboard UI routes are exposed yet. Original static design references are unchanged. Not production ready.
+Use Python 3.13 and PostgreSQL 16. Create an isolated database and a database user with access to it. Create a virtual environment, install `pip install -r requirements.txt`, and export the variables listed in `.env.example`. Generate the local secret with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. Keep real credentials out of Git.
+
+Set `DJANGO_DEBUG=1` for local development. Run:
+
+```sh
+python manage.py check
+python manage.py migrate
+python manage.py test tests
+python manage.py runserver
+```
+
+The Bengali homepage is at `/` and the English version at `/en/`. Both show publication empty states. `/health/` reports process liveness. Protected reference files stay at the repository root. Backoffice pages inherit `templates/backoffice/base.html` and require their owning module's authorization before routing. Authentication is currently disabled.
+
+## Foundation verification
+
+The pull request workflow checks PostgreSQL migrations and tests, compares desktop/mobile branding and navigation against the protected sources, and renders a Bengali exercise containing a superscript and a fraction. The `foundation-rendering` CI artifact includes browser screenshots, a PDF and an editable DOCX with its office-rendered PDF. The document proof uses synthetic text and has no public route. See `docs/progress/DEVELOPMENT_PROGRESS.md` for verified checkpoints.
