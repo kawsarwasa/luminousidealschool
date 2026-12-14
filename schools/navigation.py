@@ -26,5 +26,9 @@ PAGES = {
 
 
 def menu(request):
-    return [{"title": title, "detail": detail, "url": reverse("settings_page", args=[key])}
+    sections = []
+    if "M12:academic_structure_report" in request.grants:
+        sections.append(dict(title="একাডেমিক কাঠামো", detail="শ্রেণি, শাখা, শিফট, কক্ষ ও বিষয়",
+                             url=reverse("academic", args=["classes"])))
+    return sections + [{"title": title, "detail": detail, "url": reverse("settings_page", args=[key])}
             for key, (title, detail, grant) in PAGES.items() if "M04:" + grant in request.grants] + access_navigation(request)

@@ -1,3 +1,4 @@
+from academics import mapping, views as academic_views
 from django.http import JsonResponse
 from django.urls import include, path
 from accounts import office as account_office, views as auth_views
@@ -10,6 +11,8 @@ def health(request):
     return JsonResponse({"status": "alive"})
 
 urlpatterns = [
+    path("office/academics/mapping/", mapping.mapping, name="annual_mapping"),
+    path("office/academics/<slug:page>/", academic_views.catalog, name="academic"),
     path("login/", auth_views.login, name="login"),
     path("account/claim/", auth_views.claim, name="claim"),
     path("account/forgot/", auth_views.forgot, name="forgot"),

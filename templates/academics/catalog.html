@@ -1,0 +1,32 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<nav class="tabs" aria-label="একাডেমিক কাঠামো">
+  {% for key, label in tabs %}<a href="{% url 'academic' key %}" {% if key == page %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  {% if can_map %}<a href="{% url 'annual_mapping' %}">নতুন বর্ষে কপি</a>{% endif %}
+</nav>
+{% if form %}
+<section class="sheet">
+  <h2>{% if editing %}সম্পাদনা{% else %}নতুন তথ্য{% endif %}</h2>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="base" value="{{ base }}">
+    {% if editing %}<input type="hidden" name="revision" value="{{ editing.updated_at.isoformat }}">{% endif %}
+    {{ form.non_field_errors }}
+    <div class="fields">{% for field in form %}<div>{{ field.label_tag }} {{ field }} {{ field.errors }}</div>{% endfor %}</div>
+    <div class="actions"><button>সংরক্ষণ করুন</button>{% if editing %}<a href="?">বাতিল</a>{% endif %}</div>
+  </form>
+</section>
+{% endif %}
+<section class="sheet data">
+  <h2>তালিকা · {{ items.paginator.count }}</h2>
+  <form method="get"><div class="fields"><input type="search" name="q" value="{{ query }}" placeholder="নাম বা কোড" aria-label="অনুসন্ধান"><div><button>খুঁজুন</button></div></div></form>
+  <table><thead><tr>{% for header in headers %}<th>{{ header }}</th>{% endfor %}{% if can_edit %}<th>কাজ</th>{% endif %}</tr></thead>
+  <tbody>{% for row in items %}<tr>
+    {% for cell in row.cells %}<td>{{ cell|default_if_none:"—" }}</td>{% endfor %}
+    {% if can_edit %}<td><a href="?edit={{ row.pk }}">সম্পাদনা</a></td>{% endif %}
+  </tr>
+  {% if page == "periods" %}<tr><td colspan="7">{% for i, start, end in row.periods %}<span class="slot">{{ i }} · {{ start|date:"H:i" }}–{{ end|date:"H:i" }}</span> {% endfor %}</td></tr>{% endif %}
+  {% empty %}<tr><td colspan="9">কোনো তথ্য পাওয়া যায়নি।</td></tr>{% endfor %}</tbody></table>
+  {% if items.has_previous %}<a href="?p={{ items.previous_page_number }}&amp;q={{ query|urlencode }}">আগের পৃষ্ঠা</a>{% endif %}
+  {% if items.has_next %}<a href="?p={{ items.next_page_number }}&amp;q={{ query|urlencode }}">পরের পৃষ্ঠা</a>{% endif %}
+</section>
+{% endblock %}

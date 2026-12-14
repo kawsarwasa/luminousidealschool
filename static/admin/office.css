@@ -29,3 +29,14 @@
 .office fieldset{border:0;margin:0;padding:0}
 .office .helptext{font-size:.88rem;color:#52657d}
 .entry :focus-visible,.office :focus-visible{outline:3px solid #e5aa2d;outline-offset:2px}
+.office .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.office .tabs a,.office .slot{display:inline-block;padding:6px 13px;background:#fff;border:1px solid #ccdbea;text-decoration:none;border-radius:9px}
+.office .tabs [aria-current],.office .tabs a:hover{color:white;background:var(--ink);border-color:var(--ink)}
+.office .slot{font-size:14px;margin:3px 0}
+.office .fields>div,.office select,.office fieldset{min-width:0;max-width:100%}
+.office .actions{align-items:center}
+.office .sheet.data table{overflow-wrap:normal}
+.office .sheet.data td,.office .sheet.data th{min-width:88px}
+.office .sheet.data td{overflow-wrap:anywhere}
+.office .sheet details{padding:12px 0;border-bottom:1px solid #e4ecf4}
+.office .sheet summary{font-weight:600;cursor:pointer}
