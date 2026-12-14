@@ -1,0 +1,24 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<section class="sheet">
+  <a href="{% url 'admissions' %}">← ভর্তি অফিস</a>
+  <h2>{{ session }}</h2>
+  <p>তারিখ দিলে শুধু ওই সময়ে জমা পড়া আবেদন দেখাবে। ভর্তি সম্পন্নের হিসাবে বাতিল হওয়া ভর্তি বাদ যাবে।</p>
+  <form method="post">
+    {% include "backoffice/fields.html" with form=form %}
+    <div><button name="action" value="preview">প্রতিবেদন দেখুন</button>
+    {% if proof %}<input type="hidden" name="proof" value="{{ proof }}">
+      <button name="action" value="download">সিএসভি ডাউনলোড</button>{% endif %}</div>
+  </form>
+</section>
+{% if rows != None %}
+<section class="sheet data">
+  <h2>আবেদন {{ total }} · ভর্তি সম্পন্ন {{ enrolled }}</h2>
+  <table><thead><tr>{% for label in headings %}<th>{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+    {% empty %}<tr><td colspan="4">এই ফিল্টারে কোনো আবেদন নেই।</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if proof %}<p>ফিল্টার বদলালে আবার প্রতিবেদন দেখুন। ডাউনলোডের জন্য গত পাঁচ মিনিটের মধ্যে লগইন করা প্রয়োজন।</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

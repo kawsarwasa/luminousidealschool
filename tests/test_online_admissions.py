@@ -8,6 +8,7 @@ from django.utils import timezone
 
 from accounts.models import RolePermission
 from admissions.models import Application, Hold, SubmissionEvidence, TrackingToken
+from admissions.reports import DOWNLOAD, ONLINE
 from admissions.services import ONLINE_READ, ONLINE_REVIEW
 from cms.models import Item, Version
 from students.models import Student
@@ -15,7 +16,7 @@ from .test_admissions import AdmissionFixture
 
 
 class OnlineAdmissionTests(AdmissionFixture,TestCase):
-    actions = AdmissionFixture.actions + [ONLINE_READ,ONLINE_REVIEW]
+    actions = AdmissionFixture.actions + [ONLINE_READ,ONLINE_REVIEW,ONLINE,*DOWNLOAD["ONLINE"]]
 
     def setUp(self):
         super().setUp()
@@ -52,6 +53,23 @@ class OnlineAdmissionTests(AdmissionFixture,TestCase):
         self.proof = dict(reference=self.app.application_no,secret=self.secret)
         self.assertNotEqual(self.secret, TrackingToken.objects.get().token_hash)
         self.assertEqual(SubmissionEvidence.objects.get().declaration_version_ref,str(self.terms.pk))
+
+    def test_online_summary_is_independent_of_manual_permissions(self):
+        self.submit()
+        url = f"{self.url}{self.session.pk}/report/"
+        data = dict(source="ONLINE",action="preview",status="submitted")
+        self.assertTrue(self.client.post(url,data | dict(source="MANUAL")).context["form"].errors)
+        preview = self.client.post(url,data)
+        self.assertEqual(preview.context["total"],1)
+        self.assertNotContains(preview,self.secret)
+        payload = data | dict(action="download",proof=preview.context["proof"])
+        response = self.client.post(url,payload)
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b"ONLINE",response.content)
+        for value in (self.secret,self.app.application_no,self.data["name_en"],self.data["guardian_phone"]):
+            self.assertNotIn(value.encode(),response.content)
+        RolePermission.objects.filter(permission__action_code="export_online_report").delete()
+        self.assertEqual(self.client.post(url,payload).status_code,403)
 
     def test_submission_to_office_conversion(self):
         self.assertContains(self.guest.get("/"),"/admission/")
