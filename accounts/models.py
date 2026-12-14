@@ -133,3 +133,6 @@ class MfaCredential(SchoolScopedModel):
                                    | Q(status="active", verified_at__isnull=False, revoked_at__isnull=True)
                                    | Q(status="revoked", revoked_at__isnull=False), name="mfa_valid_lifecycle"),
         ]
+
+
+from .security_models import CriticalEvent, PasswordResetToken, UserSession

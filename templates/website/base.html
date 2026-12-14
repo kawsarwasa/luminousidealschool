@@ -31,6 +31,7 @@
       <div>{% include "website/components/brand.html" %}</div>
       <div><h3>{{ labels.contact }}</h3><p>{{ labels.empty_contact }}</p></div>
       <div class="quick"><h3>{{ labels.links }}</h3>
+        <a href="{% url 'login' %}">{% if language == "bn" %}অফিস লগইন{% else %}Office login{% endif %}</a>
         {% for anchor, label in navigation %}<a href="{{ home_url }}#{{ anchor }}">{{ label }}</a>{% endfor %}
       </div>
     </div>

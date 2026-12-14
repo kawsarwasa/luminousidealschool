@@ -39,3 +39,6 @@ class School(TimestampedModel):
 
     def __str__(self):
         return self.name_bn
+
+
+from .changes import ChangeAction, ChangeRequest, ConfigurationVersion, OutboxEvent

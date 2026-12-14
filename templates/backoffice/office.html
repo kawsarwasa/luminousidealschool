@@ -1,0 +1,23 @@
+{% extends "backoffice/base.html" %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'admin/office.css' %}">{% endblock %}
+{% block navigation %}
+  <a href="{% url 'office' %}">স্কুল অফিস</a>
+  {% for item in menu %}<a href="{{ item.url }}">{{ item.title }}</a>{% endfor %}
+{% endblock %}
+{% block toolbar %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="exit">লগআউট</button></form>
+{% endblock %}
+{% block content %}
+<div class="office">
+<h1>{{ title|default:"স্কুল অফিস" }}</h1>
+{% for message in messages %}<p class="success" role="status">{{ message }}</p>{% endfor %}
+{% block panel %}
+  <div class="cards">
+    {% for item in menu %}
+      <section class="sheet"><h2><a href="{{ item.url }}">{{ item.title }}</a></h2><p class="muted">{{ item.detail }}</p></section>
+    {% empty %}<p>এই অ্যাকাউন্টের জন্য কোনো অফিস পেজ চালু নেই।</p>{% endfor %}
+  </div>
+{% endblock %}
+</div>
+{% endblock %}
