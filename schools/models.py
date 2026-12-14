@@ -42,3 +42,4 @@ class School(TimestampedModel):
 
 
 from .changes import ChangeAction, ChangeRequest, ConfigurationVersion, OutboxEvent
+from .config_models import AcademicYear, DocumentTemplate, Holiday, Medium, SchoolSettings, TemplateFamily, WorkingDay

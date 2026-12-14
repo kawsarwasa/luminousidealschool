@@ -14,6 +14,8 @@ urlpatterns = [
     path("account/claim/", auth_views.claim, name="claim"),
     path("logout/", auth_views.logout, name="logout"),
     path("office/", school_views.office, name="office"),
+    path("office/settings/<slug:page>/", school_views.settings_page, name="settings_page"),
+    path("office/changes/<uuid:pk>/", school_views.change_detail, name="change_detail"),
     path("health/", health, name="health"),
     path("", include("website.urls")),
 ]

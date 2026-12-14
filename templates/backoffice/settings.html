@@ -1,0 +1,68 @@
+{% extends "backoffice/office.html" %}
+{% load static %}
+{% block panel %}
+<p class="muted">{{ detail }} · কার্যকর সংস্করণ {{ base }}</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if notice %}<p class="muted">{{ notice }}</p>{% endif %}
+{% if page == "calendar" %}
+<section class="sheet">
+  <div class="actions">{% for entry in years %}<a href="?year={{ entry.pk }}">{{ entry }} · {{ entry.get_status_display }}</a>{% empty %}এখনও কোনো শিক্ষাবর্ষ নেই।{% endfor %}</div>
+  {% if year %}<h2>{{ year }} · {{ year.start_date|date:"d-m-Y" }} – {{ year.end_date|date:"d-m-Y" }}</h2>
+    {% if summary %}<p>মোট {{ summary.total }} দিন · কর্মদিবস {{ summary.working }} · ছুটিতে কমেছে {{ summary.lost }} দিন</p>{% else %}<p>কর্মদিবস নির্ধারিত হয়নি।</p>{% endif %}
+    {% if year.status != "draft" %}<p>চলতি ও পুরোনো বর্ষের ক্যালেন্ডার এখানে শুধু দেখা যায়।</p>{% endif %}
+  {% endif %}
+</section>
+{% endif %}
+{% if form %}
+<section class="sheet">
+  {% if page == "profile" or page == "medium" %}<p class="muted">খসড়া জমা, অনুমোদন ও কার্যকর করার পর তথ্য বদলাবে।</p>{% endif %}
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="base" value="{{ base }}">
+    {% if page == "calendar" %}<input type="hidden" name="action" value="week">{% endif %}
+    <div class="fields">{{ form.as_div }}</div>
+    {% if button %}<div><button>{{ button }}</button></div>{% endif %}
+  </form>
+</section>
+{% endif %}
+{% if holiday_form %}
+<section class="sheet">
+<h2>নতুন ছুটি</h2>
+<form method="post">{% csrf_token %}<input type="hidden" name="base" value="{{ base }}">
+  <input type="hidden" name="action" value="holiday">
+  <div class="fields">{{ holiday_form.as_div }}</div><div><button>ছুটি যোগ করুন</button></div>
+</form>
+</section>
+{% endif %}
+{% if year %}
+<section class="sheet"><h2>ছুটির তালিকা</h2>
+{% for row in holidays %}
+  <p>{{ row.title }} · {{ row.start_date|date:"d-m-Y" }} – {{ row.end_date|date:"d-m-Y" }}{% if row.status == "cancelled" %} · বাতিল{% endif %}</p>
+  {% if row.status == "active" and year.status == "draft" and "M04:remove_cancel_holiday" in grants %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="base" value="{{ base }}"><input type="hidden" name="holiday_id" value="{{ row.pk }}"><div><button name="action" value="cancel">ছুটি বাতিল করুন</button></div></form>
+  {% endif %}
+{% empty %}<p>এখনও কোনো ছুটি যোগ করা হয়নি।</p>{% endfor %}
+</section>
+{% endif %}
+{% if page == "years" %}
+<section class="sheet data">
+<table><thead><tr><th>শিক্ষাবর্ষ</th><th>সময়সীমা</th><th>অবস্থা</th><th>করণীয়</th></tr></thead><tbody>
+{% for entry in years %}
+<tr><td>{{ entry }}</td><td>{{ entry.start_date|date:"d-m-Y" }} – {{ entry.end_date|date:"d-m-Y" }}</td><td>{{ entry.get_status_display }}</td>
+<td>{% if entry.status == "draft" and "M04:activate_academic_year" in grants and "M04:save_configuration_draft" in grants %}
+<form method="post">{% csrf_token %}<input type="hidden" name="base" value="{{ base }}"><input type="hidden" name="year_id" value="{{ entry.pk }}"><button name="action" value="activate">চালুর প্রস্তাব তৈরি করুন</button></form>
+{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">কোনো শিক্ষাবর্ষ নেই।</td></tr>{% endfor %}
+</tbody></table></section>
+{% endif %}
+{% if page == "changes" %}
+<section class="sheet data"><table><thead><tr><th>প্রস্তাব</th><th>সময়</th><th>অবস্থা</th></tr></thead><tbody>
+{% for row in changes %}<tr><td><a href="{% url 'change_detail' row.pk %}">{% if row.category == "profile" %}পরিচিতি{% elif row.category == "medium" %}মাধ্যম{% else %}শিক্ষাবর্ষ{% endif %} · {{ row.pk|stringformat:"s"|slice:":8" }}</a></td><td>{{ row.created_at|date:"d-m-Y H:i" }}</td><td>{{ row.status }}</td></tr>
+{% empty %}<tr><td colspan="3">কোনো প্রস্তাব নেই।</td></tr>{% endfor %}
+</tbody></table></section>
+{% endif %}
+{% for draft in drafts %}
+<section class="sheet"><h2>নমুনা · {{ draft.name }} · {{ draft.paper_size }}</h2>
+{% if draft.show_logo %}<img src="{% static 'school-logo.svg' %}" width="54" alt="লোগো">{% endif %}
+<p>{{ draft.header|linebreaksbr }}</p><hr><p>শুধু খসড়া · অফিসিয়াল নথি নয়</p><hr><p>{{ draft.footer|linebreaksbr }}</p></section>
+{% endfor %}
+{% endblock %}
