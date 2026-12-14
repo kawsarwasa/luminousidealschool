@@ -23,7 +23,7 @@
       <header class="topbar">
         <button class="hamb" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle sidebar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
         {% block toolbar %}{% endblock %}
-        <div class="user"><div class="usertext"><b>{{ request.user.get_username }}</b></div></div>
+        {% block user_info %}<div class="user"><div class="usertext"><b>{{ request.user.get_username }}</b></div></div>{% endblock %}
       </header>
       <main class="content">{% block content %}{% endblock %}</main>
     </div>

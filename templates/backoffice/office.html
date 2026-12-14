@@ -2,6 +2,7 @@
 {% load static %}
 {% block styles %}<link rel="stylesheet" href="{% static 'admin/office.css' %}">{% endblock %}
 {% block navigation %}
+  {% if "M03:dashboard_overview" in request.grants %}<a href="{% url 'dashboard' %}">ড্যাশবোর্ড</a>{% endif %}
   <a href="{% url 'office' %}">স্কুল অফিস</a>
   {% for item in menu %}<a href="{{ item.url }}">{{ item.title }}</a>{% endfor %}
 {% endblock %}

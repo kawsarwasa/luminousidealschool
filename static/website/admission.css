@@ -1,0 +1,7 @@
+body { margin:0; background:#f1f6fd; }
+main { max-width:920px; margin:0 auto; padding:1rem; }
+header, header a { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; font-weight:700; }
+header { margin-bottom:1.5rem; }
+nav a { display:inline-block; }
+.sheet { border-top:5px solid #efbc48; overflow-wrap:anywhere; }
+code { font-size:1.1rem; padding:10px; background:#e4efff; display:block; }

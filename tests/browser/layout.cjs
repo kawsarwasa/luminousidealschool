@@ -54,6 +54,18 @@ async function verify(browser, width, height) {
   await load(reference, "/_reference/index.html");
   await load(live, "/en/");
   await compare(reference, live, "header .crest", "home-" + width);
+  for (const selector of [".hero-photo", ".hero p", ".stats", ".program", ".portrait", ".steps > div",
+      ".facility", ".notice", ".event-photo", ".review", ".faq details", ".footer-grid > div"]) {
+    const count = await reference.locator(selector).count();
+    assert.ok(count > 0, selector);
+    assert.equal(await live.locator(selector).count(), count, selector);
+  }
+  for (const selector of [".hero-photo", ".campus", ".portrait", ".event-photo"]) {
+    const original = await reference.locator(selector).first().boundingBox();
+    const current = await live.locator(selector).first().boundingBox();
+    assert.ok(current && original && Math.abs(current.width - original.width) < 2, selector + " width");
+  }
+  assert.ok(await live.locator(".login-link").isVisible());
   await live.screenshot({path: path.join(out, "homepage-" + width + ".png"), fullPage: true});
   if (width < 700) {
     const menu = live.locator(".menu-toggle");
@@ -81,6 +93,8 @@ async function verify(browser, width, height) {
     await live.locator(".hamb").click();
   }
   assert.equal(await live.locator(".hamb").getAttribute("aria-expanded"), "false");
+  await load(live, "/dashboard.html");
+  assert.equal(new URL(live.url()).pathname, "/login/");
   for (const route of ["/login/", "/account/claim/", "/account/forgot/"]) {
     await load(live, route);
     const overflow = await live.evaluate(() => document.documentElement.scrollWidth > innerWidth);
@@ -105,6 +119,7 @@ async function verify(browser, width, height) {
   try {
     await verify(browser, 1440, 900);
     await verify(browser, 390, 844);
+    if (process.env.GITHUB_ACTIONS === "true" || process.env.TEST_LOCAL_DEMO === "1") await require("./online.cjs").checkAdmission(browser);
     console.log("Desktop and mobile layout, branding, navigation and language checks passed.");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

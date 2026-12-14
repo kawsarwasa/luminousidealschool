@@ -8,9 +8,10 @@
   <div class="wrap">
     <h1>{{ labels.hero_first }}<br>{{ labels.hero_second }} <em>{{ labels.hero_emphasis }}</em></h1>
     <div class="gold-rule"></div>
+    <p>{{ labels.intro }}</p>
     <div class="actions">
-      <a class="btn red" href="#academics">{{ labels.explore }}</a>
-      <a class="btn light" href="#admissions">{{ labels.admissions }} ›</a>
+      <a class="btn red" href="#academics">{% include "website/icon.html" with icon=3 %} {{ labels.explore }}</a>
+      <a class="btn light" href="#admissions">{{ labels.admission_info }} ›</a>
     </div>
   </div>
   {% include "website/components/hero_bottom.html" %}
@@ -18,20 +19,83 @@
 <section class="band" id="about"><div class="wrap split">
   <article class="about">
     {% include "website/components/campus.html" %}
-    <div><div class="eyebrow">{{ labels.about }}</div><h2>{{ labels.school }}</h2><p>{{ labels.empty_about }}</p></div>
+    <div><div class="eyebrow">{{ labels.about_title }}</div>
+      <h2>{{ about.title|default:labels.welcome }}</h2>
+      <p>{{ about.text|default:labels.mission|truncatechars:320 }}</p>
+      <div class="stats">
+        {% for icon, number, text in highlights %}<div><span class="icon">{% include "website/icon.html" %}</span><b>{{ number }}</b><small>{{ text }}</small></div>{% endfor %}
+      </div>
+      <a class="btn outline" href="{{ about.url|default:'#principal' }}">{{ labels.more }} ›</a>
+    </div>
   </article>
-  <article id="academics"><div class="section-title"><h2>{{ labels.programs }}</h2></div><p class="section-sub">{{ labels.empty_programs }}</p></article>
+  <article id="academics"><div class="section-title"><span class="icon">{% include "website/icon.html" with icon=9 %}</span><h2>{{ labels.programs }}</h2></div>
+    <p class="section-sub">{{ labels.programs_intro }}</p>
+    <div class="programs">{% for icon, name, levels, summary in labels.program_cards %}
+      <article class="program"><span class="bubble">{% include "website/icon.html" %}</span>
+        <h3>{{ name }}<br>({{ levels }})</h3><p>{{ summary }}</p>
+        <a class="arrow" href="#admissions" aria-label="{{ name }} · {{ labels.admissions }}">›</a>
+      </article>
+    {% endfor %}</div>
+  </article>
 </div></section>
 <section class="band soft"><div class="wrap split">
-  <article class="principal"><div><h2>{{ labels.principal }}</h2><p>{{ labels.empty_message }}</p></div></article>
-  <article class="process" id="admissions"><div class="section-title"><h2>{{ labels.admission_info }}</h2></div><p>{{ labels.empty_admission }}</p></article>
+  <article class="principal" id="principal">
+    {% include "website/icon.html" with icon=13 %}
+    <div><h2>{{ labels.principal }}</h2>
+      <p class="quote">{% if principal %}{{ principal.text|truncatechars:300 }}{% elif preview %}{{ labels.principal_quote }}{% else %}{{ labels.empty_message }}{% endif %}</p>
+      <strong>{% if principal %}<a href="{{ principal.url }}">{{ principal.title }} ›</a>{% else %}{{ labels.principal_role }}{% endif %}</strong>
+      <small>{{ labels.school }}</small>
+    </div>
+  </article>
+  <article class="process" id="admissions">
+    <div class="section-title"><span class="icon">{% include "website/icon.html" with icon=14 %}</span><h2>{{ labels.process }}</h2>
+      {% if admission %}<a class="tag" href="{{ admission.url }}">{{ admission.title|truncatechars:40 }}</a>{% elif preview %}<span class="tag">{{ labels.sample }}</span>{% endif %}
+    </div>
+    <div class="steps">{% for icon, title, text in labels.steps %}
+      <div><span>{% include "website/icon.html" %}</span><b>{{ title }}</b><small>{{ text }}</small></div>
+    {% endfor %}</div>
+    {% if online %}<a class="btn red" href="{% url 'online_sessions' %}">{{ labels.apply }} ›</a>
+    {% else %}<a class="btn red" href="{{ admission.url|default:'#contact' }}">{% if admission %}{{ labels.admission_info }}{% else %}{{ labels.start }}{% endif %} ›</a>{% endif %}
+    {% if tracking %}<a class="track-link" href="{% url 'tracking' %}">{% if language == "en" %}Track application{% else %}আবেদনের অবস্থা{% endif %} ›</a>{% endif %}
+  </article>
 </div></section>
 <section class="facilities" id="facilities"><div class="wrap facility-layout">
-  <div class="facility-intro"><h2>{{ labels.facilities }}</h2><p>{{ labels.empty_facilities }}</p></div>
+  <div class="facility-intro"><div class="section-title"><span class="icon">{% include "website/icon.html" with icon=19 %}</span><h2>{{ labels.our_facilities }}</h2></div>
+    <p>{% if facilities %}{{ labels.facilities_intro }}{% else %}{{ labels.empty_facilities }}{% endif %}</p>
+  </div>
+  <div class="facility-grid">{% for item in facilities %}
+    <div class="facility"><span>{% include "website/icon.html" with icon=forloop.counter0|add:20 %}</span>
+    <b>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</b></div>
+  {% endfor %}</div>
 </div></section>
 <section class="band" id="events"><div class="wrap news">
-  <article class="panel" id="notices"><div class="panel-head"><h2>{{ labels.notices }}</h2></div><p>{{ labels.empty_notices }}</p></article>
-  <article class="panel event-panel"><div class="panel-head"><h2>{{ labels.events }}</h2></div><p>{{ labels.empty_events }}</p></article>
+  <article class="panel" id="notices"><div class="panel-head"><h2>{% include "website/icon.html" with icon=28 %} {{ labels.notices }}</h2>
+    <a href="{{ notices_url }}">{{ labels.all_notices }}</a></div>
+    {% for item in notices %}
+      <div class="notice"><time>{{ item.day }}<small>{{ item.month }}</small></time><b>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</b></div>
+    {% empty %}<p>{{ labels.empty_notices }}</p>{% endfor %}
+  </article>
+  <article class="panel event-panel" id="gallery">
+    <div class="panel-head"><h2>{% include "website/icon.html" with icon=29 %} {{ labels.highlights }}</h2><a href="{{ events_url }}">{{ labels.all_events }}</a></div>
+    <div class="events">{% for item in events %}
+      <article class="event">{% include "website/icon.html" with icon=forloop.counter0|add:30 %}
+        <div><b>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</b>
+          <small>▦ {{ item.day }} {{ item.month }}{% if not item.url %} · {{ labels.sample }}{% endif %}</small>
+        </div>
+      </article>
+    {% empty %}<p>{{ labels.empty_events }}</p>{% endfor %}</div>
+  </article>
 </div></section>
-<section class="band soft" id="gallery"><div class="wrap"><div class="section-title"><h2>{{ labels.gallery }}</h2></div><p>{{ labels.empty_gallery }}</p></div></section>
+<section class="band soft"><div class="wrap bottom-grid">
+  <article><div class="section-title"><span class="icon">{% include "website/icon.html" with icon=33 %}</span><h2>{{ labels.testimonials }}</h2></div>
+    <div class="reviews">{% for item in quotes %}
+      <div class="review"><p>“{{ item.text|truncatechars:180 }}”</p>
+      {% if not item.url %}<div class="stars" aria-hidden="true">★★★★★</div>{% endif %}
+      <b>{{ item.title }}</b><small>{% if item.url %}{{ labels.school }}{% else %}{{ labels.illustration }}{% endif %}</small></div>
+    {% empty %}<p>{{ labels.none }}</p>{% endfor %}</div>
+  </article>
+  <article class="faq"><div class="section-title"><span class="icon">{% include "website/icon.html" with icon=34 %}</span><h2>{{ labels.faq }}</h2></div>
+    {% for item in questions %}<details><summary>{{ item.title }}</summary><p>{{ item.text }}</p></details>{% endfor %}
+  </article>
+</div></section>
 {% endblock %}

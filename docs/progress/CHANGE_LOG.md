@@ -253,3 +253,10 @@ Added protected operator screens, reviewed initial provisioning, MFA enrollment,
 - Added staff records, qualifications, appointments, teaching schedules and limits, subject assignment and leave decisions. Added student and guardian registration, exact subject matching and permanent roll reservations.
 - Added manual admission sessions, capacity, application snapshots, separate approval and confirmation, re-review, seat expiry and transactional conversion. Added a disposable local MFA demo and [walkthrough](ACADEMICS_AND_ENROLLMENT.md).
 - No institutional authorization, personal school records or deployment included. Protected reference designs remain unchanged.
+
+## 2026-12-14 — Public homepage, sign-in, CMS, online admission and admin overview
+
+- Restored the reference layout in the Django homepage including the full hero, sections, artwork, programs, FAQ and footer. Added visible login links, legacy entry points and local authenticator QR generation. The protected HTML and design assets remain unchanged.
+- Added a Windows launcher and temporary PostgreSQL option for a synthetic school with sample classes, students, teachers and notices. Added authenticated dashboard navigation, admission and enrollment summaries, vacancy, public notices and personal activity. Every data source remains permission checked.
+- Added CMS drafts and immutable revisions, multilingual publication, independent release, scheduled reauthorization, expiry, withdrawal and testimonial consent. Added opt-in document-free online applications, declaration binding, request limits, one-time tracking credentials and shared office approval and confirmation.
+- Expanded tests for homepage structure, mobile form submission, dashboard access and scope, revoked grants, publication isolation, repeat requests, confirmation and status lookup. Remaining work is listed in the [walkthrough](ACADEMICS_AND_ENROLLMENT.md).

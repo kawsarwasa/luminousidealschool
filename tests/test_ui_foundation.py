@@ -35,11 +35,11 @@ class BaseLayoutTests(SimpleTestCase):
         for name in ("school-logo.svg", "home-hero.webp", "home-photos.webp"):
             self.assertEqual(Path(finders.find(name)), settings.BASE_DIR / "assets" / name)
 
-    def test_backoffice_layout_contains_no_records_or_public_route(self):
+    def test_backoffice_layout_contains_no_records_and_requires_login(self):
         html = render_to_string("backoffice/base.html")
         self.assertIn('class="sidebar"', html)
         self.assertIn('class="topbar"', html)
         for marker in ("data-demo", "Student A", "1,248", "Jan 2027", "Admin preview"):
             self.assertNotIn(marker, html)
         for path in ("/dashboard/", "/dashboard.html"):
-            self.assertEqual(self.client.get(path).status_code, 404)
+            self.assertRedirects(self.client.get(path), "/login/")

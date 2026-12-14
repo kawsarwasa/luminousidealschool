@@ -3,7 +3,8 @@
 Usage: python demo.py [--check] [--port 8000]. No application database is opened.
 """
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
+from scripts.local_postgres import temporary_cluster
 from datetime import date
 import hashlib
 import json
@@ -11,7 +12,7 @@ import os
 from pathlib import Path
 import secrets
 import tempfile
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from cryptography.fernet import Fernet
 import psycopg
@@ -79,14 +80,14 @@ def populate(path):
     for row in _read(folder, "04_Grantable_Permission_Registry.csv"):
         key = row["action_key"]
         decisions[key] = None
-        if row["module_code"] in {"M04", "M05", "M06", "M07", "M08", "M09", "M10", "M12", "M13"} and row["scope_kind"] == "school":
+        if row["module_code"] in {"M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13"} and row["scope_kind"] == "school":
             decisions[key] = {"scope": "school", "privileged_mfa": True}
     path.write_text(json.dumps(dict(school_id=settings.LUMINOUS_SCHOOL_ID, decisions=decisions,
         reviewer="synthetic test fixture", review_revision="DEMO ONLY", authority_decision="Disposable database only",
         approved=True, source_digest=source_digest(folder))), encoding="utf-8")
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     settings.PERMISSION_REVIEW_SHA256 = digest
-    school = School.objects.create(id=settings.LUMINOUS_SCHOOL_ID, name_bn="নমুনা বিদ্যালয়", address="নমুনা ঠিকানা")
+    school = School.objects.create(id=UUID(settings.LUMINOUS_SCHOOL_ID), name_bn="লুমিনাস আইডিয়াল স্কুল", address="নমুনা ঠিকানা")
     SchoolSecurityPolicy.objects.create(school=school, mfa_policy={"review_sha256": digest})
     role = Role.objects.create(school=school, name="Demo operator")
     grants = []
@@ -115,11 +116,86 @@ def populate(path):
     section = Section.objects.create(school=school, name="ক")
     shift = Shift.objects.create(school=school, name="সকাল", start_time="08:00", end_time="13:00")
     ctx = dict(school=school, academic_year=years[0], grade=grade, medium=medium)
-    ClassSection.objects.create(**ctx, section=section, shift=shift, capacity=40)
+    place = ClassSection.objects.create(**ctx, section=section, shift=shift, capacity=40)
     for code, title in [("BN", "বাংলা"), ("MATH", "গণিত")]:
         subject = Subject.objects.create(school=school, name_bn=title, subject_code=code)
         ClassSubject.objects.create(**ctx, subject=subject, subject_type="compulsory", weekly_periods=5)
+    populate_admission(school,years[0],place,User.objects.get(username="demo"),user)
     return passwords
+
+
+def populate_admission(school,year,place,author,reviewer):
+    from types import SimpleNamespace
+    from django.conf import settings
+    from django.db import transaction
+    from admissions.models import Session, Quota
+    from cms.services import release, save_draft
+
+    if not settings.DEMO_MODE or not settings.DATABASES["default"]["NAME"].startswith("luminous_demo_"):
+        raise RuntimeError("Disposable demo only")
+    with transaction.atomic():
+        session = Session.objects.create(school=school,academic_year=year,title="নমুনা ভর্তি",
+            start_date=year.start_date,end_date=year.end_date,status="open")
+        Quota.objects.create(school=school,session=session,class_section=place,seat_limit=15)
+        editor = SimpleNamespace(school=school,user=author,grants={"M02:save_content_draft","M02:create_page",
+            "M02:multilingual_content","M02:notice_management"})
+        publisher = SimpleNamespace(school=school,user=reviewer,grants={"M02:publish_content","M02:preview_content"})
+        item = save_draft(editor,None,dict(kind="admission",slug="demo-admission",summary="Demo",
+            title_bn="নমুনা ভর্তি",text_bn="এটি ডেমো। বাস্তব ব্যক্তিগত তথ্য দেবেন না। আবেদনটি শুধু পরীক্ষার জন্য।",
+            title_en="Demo admissions",text_en="Use only fictional details for this demonstration."))
+        release(publisher,item,None)
+        for i,(bn,en) in enumerate([
+            ("অভিভাবক ও শিক্ষক সভা","Parent–teacher meeting"),
+            ("বার্ষিক পরীক্ষার সময়সূচি","Annual examination schedule"),
+            ("নতুন শিক্ষাবর্ষে ভর্তির তথ্য","Admission information for the new academic session"),
+        ]):
+            notice = save_draft(editor,None,dict(kind="notice",slug=f"demo-{i}",summary="Demo",
+                title_bn=bn,text_bn="এটি ডেমোর নমুনা নোটিশ।",title_en=en,text_en="Sample notice for the demo."))
+            release(publisher,notice,None)
+        populate_classroom(school,year,place,author)
+    settings.ONLINE_ADMISSION = dict(sessions={str(session.pk):True}, requires_files=False,
+        declaration="demo-admission", submit_per_minute=10,track_per_minute=20,tracking_hours=24)
+
+
+def populate_classroom(school,year,place,author):
+    from types import SimpleNamespace
+    from django.utils import timezone
+    from academics.models import ClassSection, ClassSubject, SchoolClass, Subject
+    from accounts.access import school_grants
+    from accounts.models import SchoolSecurityPolicy
+    from hr.models import Department, Designation, EmploymentType
+    from staff.models import Staff
+    from staff.views import save_person
+    from students.services import register
+
+    grants = school_grants(author,SchoolSecurityPolicy.objects.get(school=school))
+    request = SimpleNamespace(school=school,user=author,grants=grants)
+    department = Department.objects.create(school=school,name="শিক্ষা বিভাগ")
+    designation = Designation.objects.create(school=school,name="সহকারী শিক্ষক",staff_type="teacher",department=department)
+    employment = EmploymentType.objects.create(school=school,name="পূর্ণকালীন")
+    for i in range(1,4):
+        teacher = Staff(school=school,staff_type="teacher",name_bn=f"নমুনা শিক্ষক {i}",name_en=f"Demo Teacher {i}",
+            joining_date=year.start_date,phone=f"00000000{i}",designation=designation,employment_type=employment)
+        save_person(request,SimpleNamespace(cleaned_data={"mediums":[place.medium]},changed_data=["name_bn"]),
+                    teacher,"M07:register_teacher")
+    number = 0
+    today = timezone.localdate()
+    for level,(name,count) in enumerate(zip(["প্রথম","দ্বিতীয়","তৃতীয়","চতুর্থ","পঞ্চম","ষষ্ঠ"],[4,6,3,5,4,6]),1):
+        target = place
+        if level != 6:
+            grade = SchoolClass.objects.create(school=school,name_bn=name,level_order=level)
+            ctx = dict(school=school,academic_year=year,medium=place.medium,grade=grade)
+            target = ClassSection.objects.create(**ctx,section=place.section,shift=place.shift,capacity=40)
+            for subject in Subject.objects.filter(school=school):
+                ClassSubject.objects.create(**ctx,subject=subject,subject_type="compulsory",weekly_periods=5)
+        for _ in range(count):
+            number += 1
+            register(request,dict(operation=uuid4(),name_bn=f"নমুনা শিক্ষার্থী {number}",
+                name_en=f"Demo Student {number}",date_of_birth=date(today.year-5-level,1,1),
+                birth_registration_no=None,gender="female" if number%2 else "male",blood_group=None,
+                religion=None,present_address="নমুনা ঠিকানা",permanent_address=None,previous_school=None,
+                guardian_name=f"নমুনা অভিভাবক {number}",guardian_phone=f"000000{number:03}",
+                emergency_phone=None,relationship="guardian",place=target))
 
 
 def smoke(passwords):
@@ -137,9 +213,10 @@ def smoke(passwords):
             return client.post("/login/", {**data, "csrfmiddlewaretoken": client.cookies["luminous_demo_csrf"].value})
         raw = post(username=name, password=password).context["setup_key"]
         otp = TOTP(b32decode(raw), 6, hashes.SHA1(), 30).generate(timezone.now().timestamp()).decode()
-        if post(stage="verify", code=otp).status_code != 302:
+        result = post(stage="verify", code=otp)
+        if result.status_code != 302 or result.url != "/dashboard/":
             raise RuntimeError("MFA test failed")
-        for route in ("/office/", "/office/academics/classes/", "/office/curriculum/curriculum/",
+        for route in ("/", "/en/", "/admission/", "/admission/track/", "/office/cms/", "/dashboard.html", "/dashboard/", "/office/", "/office/academics/classes/", "/office/curriculum/curriculum/",
                       "/office/students/", "/office/people/teachers/", "/office/admissions/"):
             if client.get(route).status_code != 200:
                 raise RuntimeError(f"Demo check failed for {route}")
@@ -150,11 +227,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--temporary", action="store_true", help="Start a private local PostgreSQL cluster")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("Use a port between 1024 and 65535.")
     try:
-        with tempfile.TemporaryDirectory() as folder, sandbox_database() as name:
+        cluster = temporary_cluster() if args.temporary else nullcontext()
+        with cluster, tempfile.TemporaryDirectory() as folder, sandbox_database() as name:
             path = Path(folder)/"synthetic.json"
             configure(name, path)
             from django.core.management import call_command

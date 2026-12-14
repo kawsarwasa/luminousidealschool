@@ -11,4 +11,4 @@ class FoundationTests(SimpleTestCase):
         self.assertEqual(self.client.post("/health/").status_code, 405)
 
     def test_dashboard_not_exposed(self):
-        self.assertEqual(self.client.get("/dashboard.html").status_code, 404)
+        self.assertRedirects(self.client.get("/dashboard.html"), "/login/")

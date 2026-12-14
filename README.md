@@ -4,7 +4,11 @@ A Django modular monolith for one institution. The approved development sequence
 
 ## Try the school office locally
 
-With a local PostgreSQL development role that can create a temporary database, run `python demo.py --check` and then `python demo.py`. The demo creates two temporary operators and sample academic data. See [PowerShell setup, walkthrough and roadmap status](docs/progress/ACADEMICS_AND_ENROLLMENT.md) for the prerequisites, independent review flow and remaining work.
+On Windows, install Python 3.13 and the PostgreSQL 16 command-line tools. Run **start-demo.cmd** from the repository root. The launcher prepares a Python virtual environment, installs pinned requirements, starts a temporary loopback PostgreSQL cluster and prints the two sign-in passwords. Keep the terminal open and visit [the demo homepage](http://127.0.0.1:8010/).
+
+Use **ড্যাশবোর্ড লগইন** with username `demo` and its current terminal password. Scan the first-login QR in an authenticator app and enter the six-digit code. Use `reviewer` in a separate private window for independent approval. New launches create fresh credentials. Use only fictional data. Ctrl+C ends the session and clears the demo database.
+
+For other systems with PostgreSQL tools on PATH, install the requirements and run `python demo.py --temporary --port 8010`. A separate [walkthrough](docs/progress/ACADEMICS_AND_ENROLLMENT.md) covers an existing development server and the current roadmap.
 
 ## Development
 
@@ -19,7 +23,7 @@ python manage.py test tests
 python manage.py runserver
 ```
 
-The Bengali homepage is at `/` and the English version at `/en/`. Both show publication empty states. `/health/` reports process liveness. Protected reference files stay at the repository root. Backoffice pages inherit `templates/backoffice/base.html` and require their owning module's authorization before routing. The operator sign-in at `/login/` uses its own reviewed, school-scoped MFA and session checks. Generic Django authentication remains disabled. The office at `/office/` requires explicit provisioned access. See the [Phase 02 deployment guide](docs/progress/PHASE_02_OPERATORS.md).
+The Bengali homepage is at `/` and the English version at `/en/`. The English layout is also available at `/index.html`. The top bar and footer link to the protected dashboard. Both `/dashboard/` and `/dashboard.html` redirect visitors to sign-in. Authenticated operators see the dashboard with the appropriate grants or their authorized office menu. `/health/` reports process liveness. Protected reference files stay at the repository root. Backoffice pages inherit `templates/backoffice/base.html` and require their owning module's authorization before routing. The operator sign-in at `/login/` uses its own reviewed, school-scoped MFA and session checks. Generic Django authentication remains disabled. The office at `/office/` requires explicit provisioned access. See the [Phase 02 deployment guide](docs/progress/PHASE_02_OPERATORS.md).
 
 ## Foundation verification
 
@@ -40,7 +44,7 @@ Protected authentication services resolve the deployment school from `LUMINOUS_S
 
 Run `python manage.py check_permission_registry` to reconcile master actions, grantable permissions, public/internal paths and approval workflow references. The command performs no database writes. The independently reviewed classification and institutional policy are prerequisites to seeding permissions and making role-based portal access available.
 
-## Local school demo
+## Alternative demo using an existing PostgreSQL development server
 
 Use a local PostgreSQL 16 development account with CREATEDB and access to the local postgres maintenance database. Configure POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_PORT in the terminal. Activate the Python environment and install requirements as above. The demo refuses remote databases and creates a **new temporary database** with a random name. It generates its own temporary secret, local MFA keys, test-only registry decisions and two disposable users. No existing school database or real review is needed. SMTP delivery is disabled.
 
@@ -51,6 +55,6 @@ python demo.py
 
 Open [the local sign-in](http://127.0.0.1:8000/login/) and use the temporary password printed in the terminal for demo. Enroll the temporary key in an authenticator and enter the current six-digit code. Open a private window for reviewer to approve a submitted draft. Each account needs its own authenticator entry. Do not share console output, authenticator seeds or personal information. Each launch issues fresh credentials.
 
-The sample school includes an active year, a draft year, one class and two subjects. In the school office, try academic structure, annual preview, draft curriculum, chapters, review, and syllabus publication. For a curriculum, first create the version, then map a subject and add a chapter before submitting. The separate reviewer can approve it. A syllabus uses approved content. Sample settings have no authority outside this disposable database.
+The sample school includes an active year, a draft year, six classes, two subjects, synthetic students and staff, sample notices and an online admission session. In the school office, try academic structure, annual preview, draft curriculum, chapters, review, and syllabus publication. For a curriculum, first create the version, then map a subject and add a chapter before submitting. The separate reviewer can approve it. A syllabus uses approved content. Sample settings have no authority outside this disposable database.
 
 Stop using Ctrl+C. The launcher removes only the database it created in this run on normal exit. An abrupt process kill may leave a database with the luminous_demo_ prefix. Inspect it before manual cleanup. Never use the demo as a deployed service. For institutional setup, use the separate operator guide.

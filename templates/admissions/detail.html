@@ -9,6 +9,12 @@
 <p>জন্মনিবন্ধন · {{ app.profile.birth_registration_no|default:"—" }}</p>
 <p>বর্তমান ঠিকানা · {{ app.profile.present_address }}</p>
 <p>অভিভাবক · {{ contact.name }} · {{ contact.relationship }} · {{ contact.phone }}</p>
+{% if not plan %}
+<p>{{ app.applied_class }} · {{ app.medium }} · {{ app.preferred_section|default:"" }} {{ app.shift|default:"" }} {{ app.preferred_group|default:"" }}</p>
+{% if can_prepare %}<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ app.revision }}">
+<label>প্রস্তাবিত রোল (খালি রাখলে স্বয়ংক্রিয়)<input type="number" name="roll" min="1" max="2147483647"></label>
+<div><button name="action" value="prepare">শাখা ও রোলের প্রস্তাব তৈরি করুন</button></div></form>{% endif %}
+{% else %}
 <p>{{ plan.class_section }} · {{ plan.optional_class_subject|default:"ঐচ্ছিক বিষয় নেই" }}</p>
 <p>ভর্তির তারিখ · {{ plan.admission_date|date:"d-m-Y" }} · প্রস্তাবিত রোল · {{ plan.proposed_roll|default:"স্বয়ংক্রিয়" }}</p>
 {% if app.status == "confirmed" and "M10:view_confirmed_admission" in grants %}<p>শিক্ষার্থী · {{ app.confirmation.confirmation_snapshot.code }} · রোল {{ app.confirmation.confirmation_snapshot.roll }}</p>{% endif %}
@@ -18,6 +24,7 @@
 {% if app.status == "approved" %}<label>ফেরত দেওয়ার কারণ (শুধু ফেরতের জন্য)<textarea maxlength="1000" name="reason"></textarea></label>{% endif %}
 {% if app.status == "under_review" or app.status == "verified" %}<label>যাচাইয়ের প্রমাণের রেফারেন্স অথবা সিদ্ধান্তের কারণ<textarea name="reason" maxlength="1000" required></textarea></label>{% endif %}
 <div>{% for key, label in actions %}<button name="action" value="{{ key }}">{{ label }}</button> {% endfor %}</div></form>{% endif %}
+{% endif %}
 {% if "M10:view_decision_history" in grants %}{% for decision in app.decisions.all %}<p>{{ decision.decided_at }} · {{ decision.remarks }}</p>{% endfor %}{% endif %}
 {% endif %}</section>
 {% endblock %}

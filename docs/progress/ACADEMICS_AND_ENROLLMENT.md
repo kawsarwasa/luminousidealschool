@@ -1,8 +1,14 @@
 # School office development checkpoint · 14 December 2026
 
-These are development features for a single school. The demo requires no institutional permission report. A live operator still requires the reviewed G06-02 decisions and the separate provisioning procedure in [operator setup](PHASE_02_OPERATORS.md). The school has not supplied those artifacts. No public intake, actual school users or production permissions are activated here.
+These are development features for a single school. The demo requires no institutional permission report. A live operator still requires the reviewed G06-02 decisions and the separate provisioning procedure in [operator setup](PHASE_02_OPERATORS.md). The school has not supplied those artifacts. The demo is isolated. Public intake in school deployments requires explicit setup.
 
-## Local demonstration
+## Windows quick start
+
+From PowerShell in the repository root use `.\start-demo.cmd`. Python 3.13 and PostgreSQL 16 with command-line tools are required. The script looks for the PostgreSQL bin folder on PATH or in the usual Program Files installation. It uses port 8010, a new temporary cluster and a generated database password. It requires no school database password, administrator account or changes to the existing PostgreSQL service. After the terminal prints the generated passwords, open [the demo](http://127.0.0.1:8010/), use the top login link and scan the first-login authenticator QR. On another launch, enroll the new demo entry. The launcher never creates accounts on a school database.
+
+To verify the temporary cluster without starting the web server, run `python demo.py --temporary --check` after installing dependencies. Running `python manage.py runserver` uses your ordinary configured database and creates no users. The demo sign-in belongs to the temporary server.
+
+## Alternative using a local development server
 
 Use a Python 3.13 virtual environment with the repository requirements and a dedicated local PostgreSQL 16 development server. Its role needs access to the postgres maintenance database and permission to create a temporary database. Keep the ordinary application role separate. The launcher reads POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_PORT. The host must be loopback. The default port is 5432.
 
@@ -31,12 +37,20 @@ Open [the local login page](http://127.0.0.1:8000/login/) with the server runnin
 
 ## Exercises
 
-1. Open **একাডেমিক কাঠামো**. Check the seeded class, section, shift, medium, two compulsory subjects and capacity. Add a subject and associate it with the active class. Preview annual mapping into the draft year. It copies the applicable academic combinations only.
+1. Open **একাডেমিক কাঠামো**. Check the six seeded classes, section, shift, medium, two compulsory subjects and capacity. Add a subject and associate it with the active class. Preview annual mapping into the draft year. It copies the applicable academic combinations only.
 2. Use **শিক্ষাক্রম ও সিলেবাস** for curriculum versions, subject structure, chapters, topics, syllabus selection and review. Switch to the second operator for independent decisions. Published records retain their version.
 3. In **শিক্ষক ও কর্মচারী**, create a department, employment type and role-specific designation before registering staff. For a teacher choose a medium and record subject expertise before assigning a compatible class and subject. Add qualifications, set positive daily and weekly period limits, and record non-overlapping availability on a configured working day. Missing availability carries no assumption of eligibility. Check an entitlement and submit a leave request for another operator to decide.
 4. In **শিক্ষার্থী**, enter a synthetic student, date of birth, approved gender and relationship, primary contact and active class. Leave roll empty for automatic allocation. Open the student code to see authorized details. The demo enables direct registration separately. Deployment defaults keep it disabled.
 5. In **ভর্তি**, create a session covering today in the active year. Assign a quota to a section and open the session. Create and submit a manual application with a distinct synthetic identity. In the reviewer's window, open the application, begin review and record a sample evidence reference after checking the data. Approve or reject separately. Approval holds a seat. Confirm enrollment as an authorized operator. A new student is created only upon confirmation. Check the student list and remaining seats.
 6. To correct the planned roll or move processing to another day, return the reviewed application with a reason, then have the preparer create a new revision. This releases the original hold. Review and approval must be repeated. Closing a session stops new submissions. Finalization waits for all unresolved applications and live holds.
+
+## Dashboard, publishing and online intake
+
+- Sign in at the top of the public homepage or visit `/dashboard.html`. The dashboard uses live source counts, permissions and current school context. The student search accepts a name or code. Its year selection applies to academic and admission data. Staff, upcoming holidays, notices and activity show current information. A student registered directly is distinct from a newly confirmed admission.
+- Open **ওয়েবসাইট প্রকাশনা** and save a draft. A different authorized publisher can preview it and publish immediately or schedule a release. Older published content remains visible until replacement. Set expiry in Dhaka time. Run `python manage.py publish_due` regularly in the same deployment for scheduled publications. The command rechecks authority and processes up to 100 due items per run. Expired items disappear at read time.
+- Open **ভর্তির আবেদন** in the demo. Choose the sample session and enter fictional data. Save the one-time secret separately from the ADM number. Tracking at `/admission/track/` requires both on each lookup. The server retains a keyed digest. A retry of an identical submission returns the reference without reissuing the secret. The mobile form has no file fields.
+- Under **ভর্তি**, open the online application and propose a placement and roll. A second operator begins review, records verification and approves. Confirm enrollment and check the changed dashboard totals and tracking status.
+- Live intake is disabled without the deployment's own ONLINE_ADMISSION configuration. It must identify approved session UUIDs mapped to true, the published admission declaration slug, explicit submit and lookup rates per minute and a credential lifetime in hours. Only document-free applications are supported. The disposable demo demonstrates the exact keys. Never reuse demo policy or sample terms for a school.
 
 ## Coverage and remaining work
 
@@ -45,8 +59,9 @@ Open [the local login page](http://127.0.0.1:8000/login/) with the server runnin
 | 02 | Existing restricted operators, academic references, settings and MFA | Institutional review, live provisioning, scoped staff and student account flows, recovery, delegation, approved media, templates and signatories |
 | 03 | School-scoped academic masters, annual mapping, period and break defaults, curriculum and syllabus versions with review | Complete grade mappings and dependency checks, lifecycle changes, downstream publication and exports |
 | 04 | Staff, initial appointments, qualifications, availability, workload limits, subject expertise, assignments, leave, student and guardian registration, roll ownership and subject assignment | Private document workflows, broader HR and placement history, duplicate resolution, linked accounts, bulk import, authorized reports and exports |
-| 05 | Manual sessions, quota and capacity, snapshot, independent review, corrections, reservation, conversion, retry and finalization | Online intake and tracking, controlled uploads and verification, existing-student resolution, full correction and reversal, account provisioning and reports |
-| 06–16 | Existing foundation layouts and document rendering proof | Public website and CMS integration, routine, question bank, question papers, examinations, results, printable ID cards, portals, live dashboard, promotion and release verification |
+| 05 | Manual sessions, quota and capacity, snapshot, independent review, corrections, reservation, conversion, retry and finalization | Credential recovery, public correction, selection import, controlled uploads and verification, existing-student resolution, full correction and reversal, account provisioning and reports |
+| 06 | Restored bilingual home design, pages, notices, FAQs, testimonials, event highlights, contact information, facilities, versioned preview, scheduling and withdrawal | Media, downloads, menus, section configuration, public directories and full editorial workflows |
+| 07–16 | Live admin overview, calendar, admissions and student statistics, foundation rendering proof | Routine, question bank, question papers, examinations, results, printable ID cards, portals, remaining dashboard reports, promotion and release verification |
 
 The demo uses sample school choices for gender, relationship, working days, manual review and a 24-hour hold. These are demonstration inputs. School policy must supply the real choices. The manual exercise records a reviewer's evidence reference. It does not upload or certify a document. New operator screens are school-wide and require the corresponding current grants. Narrow grants must never be widened to gain access.
 

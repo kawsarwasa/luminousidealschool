@@ -1,0 +1,16 @@
+{% extends "website/base.html" %}
+{% block title %}{% if item %}{{ item.title }}{% else %}{{ title }}{% endif %} | {{ labels.school }}{% endblock %}
+{% block content %}
+<article class="public-article">
+  <a class="eyebrow" href="{{ home_url }}">‹ {{ labels.back }}</a>
+  {% if item %}<h1>{{ item.title }}</h1><time>{{ item.date|date:"d F Y" }}</time>
+    {{ item.text|linebreaks }}
+  {% else %}
+    <h1>{{ title }}</h1>
+    {% for row in rows %}<a class="notice" href="{{ row.url }}"><time>{{ row.day }}<small>{{ row.month }}</small></time><b>{{ row.title }}</b></a>
+    {% empty %}<p>{{ labels.none }}</p>{% endfor %}
+    {% if page.has_previous %}<a class="btn outline" href="?page={{ page.previous_page_number }}">‹ {{ page.previous_page_number }}</a>{% endif %}
+    {% if page.has_next %}<a class="btn outline" href="?page={{ page.next_page_number }}">{{ page.next_page_number }} ›</a>{% endif %}
+  {% endif %}
+</article>
+{% endblock %}

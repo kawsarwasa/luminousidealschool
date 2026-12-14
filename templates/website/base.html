@@ -6,37 +6,39 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% block title %}{{ labels.school }}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'website/home.css' %}">
+  <link rel="stylesheet" href="{% static 'website/public.css' %}">
   <script defer src="{% static 'website/navigation.js' %}"></script>
 </head>
 <body>
   <a class="skip" href="#main">{{ labels.skip }}</a>
   <div class="top"><div class="wrap">
-    <div class="contact"><a href="{{ alternate_url }}" hreflang="{{ alternate_language }}" lang="{{ alternate_language }}">{{ alternate_label }}</a></div>
-    <div class="right">{{ labels.school }}</div>
+    <div class="contact"><span>📍 {{ contact.title|default:labels.school }}</span><span>✉ {{ contact.text|default:labels.contact|truncatechars:48 }}</span></div>
+    <div class="right">{% if preview %}{{ labels.sample }} &nbsp; | &nbsp; {% endif %}<a href="{{ alternate_url }}" hreflang="{{ alternate_language }}" lang="{{ alternate_language }}">{{ alternate_label }}</a> &nbsp; | &nbsp; <a class="login-link" href="{% url 'dashboard' %}">{{ labels.login }} →</a></div>
   </div></div>
   <header><div class="wrap nav">
     {% include "website/components/brand.html" %}
     <button class="menu-toggle" type="button" aria-label="{{ labels.menu }}" aria-expanded="false" aria-controls="nav-links">☰</button>
     <nav class="links" id="nav-links" aria-label="{{ labels.menu }}">
-      {% for anchor, label in navigation %}
-        <a href="{{ home_url }}#{{ anchor }}"{% if forloop.first %} class="active"{% endif %}>{{ label }}</a>
-      {% endfor %}
+      {% for anchor, label in navigation %}<a href="{{ home_url }}#{{ anchor }}"{% if forloop.first %} class="active"{% endif %}>{{ label }}</a>{% endfor %}
     </nav>
-    <a class="btn red" href="{{ home_url }}#admissions">{{ labels.admission_info }}</a>
+    <a class="btn red" href="{% if online %}{% url 'online_sessions' %}{% else %}{{ home_url }}#admissions{% endif %}">{% include "website/icon.html" with icon=1 %} {{ labels.apply }}</a>
   </div></header>
   <main id="main">{% block content %}{% endblock %}</main>
   <footer id="contact">
     {% include "website/components/footer_top.html" %}
     <div class="wrap footer-grid">
       <div>{% include "website/components/brand.html" %}</div>
-      <div><h3>{{ labels.contact }}</h3><p>{{ labels.empty_contact }}</p></div>
+      <div><h3>{{ labels.touch }}</h3>{% if contact %}<p>{{ contact.title }}</p><p>{{ contact.text|linebreaksbr }}</p>{% else %}<p>{{ labels.school }}</p><p>{{ labels.empty_contact }}</p>{% endif %}</div>
       <div class="quick"><h3>{{ labels.links }}</h3>
-        <a href="{% url 'login' %}">{% if language == "bn" %}অফিস লগইন{% else %}Office login{% endif %}</a>
-        {% for anchor, label in navigation %}<a href="{{ home_url }}#{{ anchor }}">{{ label }}</a>{% endfor %}
+        {% for anchor, label in navigation %}{% if anchor != 'main' and anchor != 'facilities' %}<a href="{{ home_url }}#{{ anchor }}">{{ label }}</a>{% endif %}{% endfor %}
+      </div>
+      <div><h3>{{ labels.connected }}</h3><p>{{ labels.follow }}</p>
+        <a class="btn light" href="{% url 'dashboard' %}" style="margin-top:12px">{{ labels.login }} ›</a>
+        {% if preview %}<p class="demo-note">{{ labels.illustration }}</p>{% endif %}
       </div>
     </div>
     {% include "website/components/footer_bottom.html" %}
-    <div class="copyright">© {{ labels.school }}</div>
+    <div class="copyright">© {{ labels.school }}{% if preview %} · {{ labels.illustration }}{% endif %}</div>
   </footer>
 </body>
 </html>

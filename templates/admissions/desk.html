@@ -17,7 +17,7 @@
 {% elif row.status == "closed" and "M10:close_admission_session" in grants %}<button name="action" value="finish">সেশন সমাপ্ত করুন</button>{% endif %}</form></section>{% endfor %}
 {% if items != None %}<section class="sheet data"><h2>আবেদন · {{ items.paginator.count }}</h2>
 <form method="get"><div class="fields"><input name="q" value="{{ query }}" aria-label="নাম বা আবেদন নম্বর" placeholder="নাম বা আবেদন নম্বর"><div><button>খুঁজুন</button></div></div></form>
-<table><tbody>{% for item in items %}<tr><td><a href="{% url 'application' item.pk %}">{{ item.application_no }}</a></td><td>{{ item.profile.name_bn }}</td><td>{{ item.display }}</td></tr>{% empty %}<tr><td>কোনো আবেদন নেই।</td></tr>{% endfor %}</tbody></table>
+<table><tbody>{% for item in items %}<tr><td><a href="{% url 'application' item.pk %}">{{ item.application_no }}</a> · {% if item.source == "ONLINE" %}অনলাইন{% else %}অফিস{% endif %}</td><td>{{ item.profile.name_bn }}</td><td>{{ item.display }}</td></tr>{% empty %}<tr><td>কোনো আবেদন নেই।</td></tr>{% endfor %}</tbody></table>
 {% if items.has_previous %}<a href="?p={{ items.previous_page_number }}&amp;q={{ query|urlencode }}">আগের পৃষ্ঠা</a>{% endif %}
 {% if items.has_next %}<a href="?p={{ items.next_page_number }}&amp;q={{ query|urlencode }}">পরের পৃষ্ঠা</a>{% endif %}
 </section>{% endif %}

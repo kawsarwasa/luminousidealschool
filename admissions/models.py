@@ -181,3 +181,40 @@ class Confirmation(Scoped):
     class Meta:
         db_table = "admission_enrollments"
         constraints = [models.UniqueConstraint(fields=["enrollment"], name="one_conversion_per_enrollment")]
+
+
+class SubmissionEvidence(SchoolScopedModel):
+    application = ref(Application, "আবেদন", related_name="declarations")
+    application_revision = models.PositiveBigIntegerField()
+    declaration_version_ref = models.CharField(max_length=80)
+    accepted_at = models.DateTimeField(default=timezone.now)
+    request_fingerprint = models.CharField(max_length=128)
+    operation_reference = models.UUIDField()
+
+    class Meta:
+        db_table = "admission_public_submission_evidence"
+        constraints = [
+            models.UniqueConstraint(fields=["school","operation_reference"], name="unique_public_submission"),
+            models.UniqueConstraint(fields=["application","application_revision"], name="one_revision_declaration")]
+
+
+class TrackingToken(SchoolScopedModel):
+    application = ref(Application,"আবেদন",related_name="tracking_tokens")
+    token_hash = models.CharField(max_length=128, unique=True)
+    expires_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(**OPTIONAL)
+
+    class Meta:
+        db_table = "admission_tracking_tokens"
+        constraints = [models.UniqueConstraint(fields=["application"], condition=Q(revoked_at=None),
+                                               name="one_current_tracking_key")]
+
+
+class PublicRate(SchoolScopedModel):
+    context_digest = models.CharField(max_length=64)
+    minute = models.PositiveBigIntegerField()
+    attempted = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        db_table = "admission_public_request_counts"
+        constraints = [models.UniqueConstraint(fields=["school","context_digest","minute"], name="public_window_count")]

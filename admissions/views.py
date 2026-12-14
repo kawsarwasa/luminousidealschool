@@ -16,7 +16,7 @@ from schools.navigation import menu
 from students.forms import Registration
 from students.services import REGISTER
 from .models import Application, Hold, Quota, Session
-from .services import CAPTURE, CHANGES, DETAIL, REPLAN, RETURN, accepting, save_draft, seats, transition
+from .services import ONLINE_READ, ONLINE_REVIEW, PREPARE, prepare_online, CAPTURE, CHANGES, DETAIL, REPLAN, RETURN, accepting, save_draft, seats, transition
 
 STATUS = {"returned":"ফেরত দেওয়া হয়েছে", "draft":"খসড়া", "open":"চলমান", "closed":"বন্ধ", "finalized":"সমাপ্ত", "submitted":"জমা হয়েছে",
           "under_review":"যাচাই চলছে", "verified":"যাচাই সম্পন্ন", "approved":"অনুমোদিত", "rejected":"প্রত্যাখ্যাত",
@@ -108,7 +108,8 @@ def desk(request):
     ctx["sessions"] = sessions
     if DETAIL <= request.grants:
         q = ctx["query"] = request.GET.get("q", "").strip()[:100]
-        apps = Application.objects.filter(school=request.school, source="MANUAL").select_related("profile")
+        sources = ["MANUAL","ONLINE"] if ONLINE_READ in request.grants else ["MANUAL"]
+        apps = Application.objects.filter(school=request.school,source__in=sources).select_related("profile")
         if q:
             apps = apps.filter(Q(application_no__icontains=q)|Q(profile__name_bn__icontains=q)|Q(profile__name_en__icontains=q))
         rows = ctx["items"] = Paginator(apps.order_by("-created_at","pk"), 25).get_page(request.GET.get("p"))
@@ -140,8 +141,23 @@ def apply(request, pk):
 @require_http_methods(["GET","POST"])
 def detail(request, pk):
     require(request, *DETAIL)
-    app = get_object_or_404(Application, pk=pk, school=request.school, source="MANUAL")
-    plan = app.plans.get(reviewed_revision=app.revision)
+    sources = ["MANUAL","ONLINE"] if ONLINE_READ in request.grants else ["MANUAL"]
+    app = get_object_or_404(Application, pk=pk, school=request.school, source__in=sources)
+    plan = app.plans.filter(reviewed_revision=app.revision).first()
+    if not plan:
+        error = None
+        if request.method == "POST":
+            if request.POST.get("action") != "prepare" or app.source != "ONLINE":
+                raise PermissionDenied
+            try:
+                roll = forms.IntegerField(min_value=1,max_value=2147483647,required=False).clean(request.POST.get("roll"))
+                prepare_online(request,pk,request.POST.get("revision"),roll)
+                return redirect("application",pk)
+            except ValidationError as exc:
+                error = " ".join(exc.messages)
+        return render(request,"admissions/detail.html",dict(title=app.application_no,menu=menu(request),app=app,
+            contact=app.contacts.get(is_primary=True),status=STATUS.get(app.status),error=error,
+            can_prepare=PREPARE <= request.grants,grants=request.grants))
     error = None
     if request.method == "POST":
         try:
@@ -166,6 +182,8 @@ def detail(request, pk):
                   and app.status in ("draft","submitted","returned"))
     if can_replan:
         actions.append(("replan","আজকের তারিখ ও রোল দিয়ে নতুন সংস্করণ করুন"))
+    if app.source == "ONLINE" and ONLINE_REVIEW not in request.grants:
+        can_replan, actions = False, []
     return render(request, "admissions/detail.html", dict(can_replan=can_replan, title=app.application_no, menu=menu(request), app=app,
         plan=plan, actions=actions, status=STATUS.get(app.status), operation=uuid4(), error=error,
         contact=app.contacts.get(is_primary=True), grants=request.grants))

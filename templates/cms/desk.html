@@ -1,0 +1,35 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if item %}
+<a href="{% url 'cms' %}">‹ তালিকা ও নতুন প্রকাশনা</a>
+<section class="sheet"><h2>{{ item.get_content_type_display }} · সংস্করণ {{ item.draft_version.version_number }}</h2>
+<p>/pages/{{ item.slug }}/</p>
+{% with draft=item.draft_version.content_snapshot %}
+<h3>{{ draft.bn.title }}</h3><p>{{ draft.bn.text|linebreaksbr }}</p>
+{% if draft.en %}<h3>{{ draft.en.title }}</h3><p>{{ draft.en.text|linebreaksbr }}</p>{% endif %}
+{% if draft.date %}<p>অনুষ্ঠানের তারিখ · {{ draft.date }}</p>{% endif %}
+{% if draft.consent_at %}<p>সম্মতি নথিভুক্ত · {{ draft.consent_at }}</p>{% endif %}{% endwith %}
+{% if item.publication_status == "published" %}<p>প্রকাশিত সংস্করণ · {{ item.published_version.version_number }} {% if item.published_expires_at %} · মেয়াদ {{ item.published_expires_at }}{% endif %}</p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ item.revision }}">
+{% if pending %}<p>নির্ধারিত প্রকাশ · {{ pending.scheduled_at }}</p>
+{% if "M02:cancel_scheduled_publication" in grants %}<div><button name="action" value="cancel">নির্ধারিত প্রকাশ বাতিল</button></div>{% endif %}
+{% else %}
+{% if can_publish %}{{ timing.as_p }}<div><button name="action" value="publish">এখন প্রকাশ করুন</button>
+{% if "M02:schedule_publication" in grants %}<button name="action" value="schedule">নির্ধারিত সময়ে প্রকাশ করুন</button>{% endif %}</div>
+{% else %}<p>প্রকাশ করতে অন্য অনুমোদিত প্রকাশকের যাচাই দরকার।</p>{% endif %}
+{% if item.publication_status == "published" and "M02:unpublish_content" in grants %}<div><button name="action" value="unpublish">প্রকাশ প্রত্যাহার করুন</button></div>{% endif %}
+{% endif %}</form>
+<details><summary>সংস্করণের ইতিহাস</summary>{% for v in history %}<p>{{ v.version_number }} · {{ v.content_snapshot.bn.title }} · {{ v.created_at }} · {{ v.change_summary|default:"" }}</p>{% endfor %}</details></section>
+{% endif %}
+{% if form and not pending %}<section class="sheet"><details {% if form.errors or error %}open{% endif %}><summary>{% if item %}নতুন সংস্করণ লিখুন{% else %}নতুন প্রকাশনা{% endif %}</summary>
+<form method="post">{% include "backoffice/fields.html" %}<input type="hidden" name="revision" value="{{ item.revision }}"><div><button name="action" value="draft">খসড়া সংরক্ষণ করুন</button></div></form></details></section>{% endif %}
+{% if not item %}<section class="sheet data">
+{% if "M02:search_filter" in grants %}<form method="get"><div class="fields"><input name="q" aria-label="বাংলা শিরোনাম" placeholder="বাংলা শিরোনাম" value="{{ query }}"><div><button>খুঁজুন</button></div></div></form>{% endif %}
+<table><thead><tr><th>শিরোনাম</th><th>ধরন</th><th>সংস্করণ</th><th>অবস্থা</th></tr></thead>
+<tbody>{% for row in rows %}<tr><td><a href="{% url 'cms_item' row.pk %}">{{ row.draft_version.content_snapshot.bn.title }}</a></td><td>{{ row.get_content_type_display }}</td><td>{{ row.draft_version.version_number }}</td><td>{% if row.expired %}মেয়াদ শেষ{% elif row.publication_status == "published" %}প্রকাশিত · {{ row.published_version.version_number }}{% elif row.publication_status == "unpublished" %}প্রত্যাহৃত{% else %}খসড়া{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">এখনো কোনো প্রকাশনা তৈরি হয়নি।</td></tr>{% endfor %}</tbody></table>
+{% if rows.has_previous %}<a href="?p={{ rows.previous_page_number }}&amp;q={{ query|urlencode }}">আগের পৃষ্ঠা</a>{% endif %}
+{% if rows.has_next %}<a href="?p={{ rows.next_page_number }}&amp;q={{ query|urlencode }}">পরের পৃষ্ঠা</a>{% endif %}
+</section>{% endif %}
+{% endblock %}
