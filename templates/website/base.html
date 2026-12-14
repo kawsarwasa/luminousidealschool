@@ -21,7 +21,7 @@
     <nav class="links" id="nav-links" aria-label="{{ labels.menu }}">
       {% for anchor, label in navigation %}<a href="{{ home_url }}#{{ anchor }}"{% if forloop.first %} class="active"{% endif %}>{{ label }}</a>{% endfor %}
     </nav>
-    <a class="btn red" href="{{ home_url }}#admissions">{% include "website/icon.html" with icon=1 %} {{ labels.apply }}</a>
+    <a class="btn red" href="{% if online %}{% url 'online_sessions' %}{% else %}{{ home_url }}#admissions{% endif %}">{% include "website/icon.html" with icon=1 %} {{ labels.apply }}</a>
   </div></header>
   <main id="main">{% block content %}{% endblock %}</main>
   <footer id="contact">

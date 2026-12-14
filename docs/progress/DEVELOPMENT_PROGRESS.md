@@ -1,6 +1,6 @@
 # Development Progress Tracker
 
-Latest development checkpoint, 2026-12-14 · [Academic structure, staff, student enrollment and manual admission](ACADEMICS_AND_ENROLLMENT.md). Phases 02–05 have partial implementation. The later requirements and production release are still open.
+Latest development checkpoint, 2026-12-14 · [Academic structure, staff, student enrollment and manual admission](ACADEMICS_AND_ENROLLMENT.md). Phases 02–06 and the Phase 14 admin overview have partial implementation. [PR #8](https://github.com/kawsarwasa/luminousidealschool/pull/8) restores the home layout and dashboard entry, with new publishing and online admission workflows. The later requirements and production release are still open.
 
 Historical requirements snapshot, 2026-12-13. Phase 00 / STEP 00.07 complete (R1 acceptance); Phase 00 logical requirements accepted; Phase 01 Foundation authorized. This tracks accepted specifications, not completed software.
 

@@ -85,7 +85,7 @@ def overview(request):
         if {"M03:seat_availability","M03:student_statistics"} <= grants:
             filled = dict(active.values("class_section_id").annotate(n=Count("student", distinct=True))
                           .values_list("class_section_id", "n"))
-            sections = list(places.select_related("grade","section","shift","group","medium","academic_year"))
+            sections = list(places.order_by("grade__level_order","section__name","id").select_related("grade","section","shift","group","medium","academic_year"))
             ctx["vacancies"] = [(p, max(0, p.capacity-filled.get(p.pk,0))) for p in sections[:6]]
     if year and "M03:admission_statistics" in grants:
         applications = Application.objects.filter(school=school, session__academic_year=year).exclude(status="draft")
@@ -106,6 +106,10 @@ def overview(request):
         names = {"M06":"শিক্ষার্থী", "M07":"শিক্ষক", "M08":"কর্মচারী", "M09":"মানবসম্পদ",
                  "M10":"ভর্তি", "M12":"একাডেমিক কাঠামো", "M13":"শিক্ষাক্রম", "M02":"ওয়েবসাইট"}
         events = CriticalEvent.objects.filter(school=school, actor=request.user, module_code__in=names).order_by("-occurred_at")
-        ctx["activity"] = [(names[e.module_code], e.occurred_at) for e in events[:5]
+        labels = {"register_student":"শিক্ষার্থী নিবন্ধন","register_teacher":"শিক্ষক নিবন্ধন",
+                  "create_academic_enrollment":"শ্রেণিতে ভর্তি","create_or_link_guardian":"অভিভাবক সংযুক্তি",
+                  "assign_validate_roll":"রোল বরাদ্দ","assign_compulsory_subjects":"আবশ্যিক বিষয় বরাদ্দ",
+                  "confirm_conversion":"ভর্তি নিশ্চিতকরণ","publish_content":"ওয়েবসাইটে প্রকাশ"}
+        ctx["activity"] = [(labels.get(e.action,names[e.module_code]+" হালনাগাদ"), e.occurred_at) for e in events[:5]
                            if e.module_code+":"+e.action in grants]
     return render(request,"backoffice/dashboard.html",ctx)

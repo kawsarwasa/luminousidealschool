@@ -119,6 +119,7 @@ async function verify(browser, width, height) {
   try {
     await verify(browser, 1440, 900);
     await verify(browser, 390, 844);
+    if (process.env.GITHUB_ACTIONS === "true" || process.env.TEST_LOCAL_DEMO === "1") await require("./online.cjs").checkAdmission(browser);
     console.log("Desktop and mobile layout, branding, navigation and language checks passed.");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

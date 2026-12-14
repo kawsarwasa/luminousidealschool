@@ -1,3 +1,4 @@
+from admissions import public as public_admission
 from cms.views import desk as cms_desk
 from dashboard.views import entry as dashboard_entry
 from admissions import views as admission_views
@@ -17,6 +18,9 @@ def health(request):
     return JsonResponse({"status": "alive"})
 
 urlpatterns = [
+    path("admission/", public_admission.apply, name="online_sessions"),
+    path("admission/apply/<uuid:pk>/", public_admission.apply, name="online_apply"),
+    path("admission/track/", public_admission.track, name="tracking"),
     path("office/cms/", cms_desk, name="cms"),
     path("office/cms/<uuid:pk>/", cms_desk, name="cms_item"),
     path("dashboard/", dashboard_entry, name="dashboard"),

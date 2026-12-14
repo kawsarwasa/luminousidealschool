@@ -75,7 +75,7 @@
   </article>{% endif %}
   {% if activity != None %}<article class="card panel activity">
     <div class="panel-title"><h2>{% include "backoffice/icon.html" with icon=29 %} আমার সাম্প্রতিক কাজ</h2></div>
-    {% for label,stamp in activity %}<div class="list-item"><i class="dot"></i><b>{{ label }} হালনাগাদ</b><time>{{ stamp|date:"d M H:i" }}</time></div>
+    {% for label,stamp in activity %}<div class="list-item"><i class="dot"></i><b>{{ label }}</b><time>{{ stamp|date:"d M H:i" }}</time></div>
     {% empty %}<p class="empty">এখনো কোনো কাজ রেকর্ড হয়নি।</p>{% endfor %}
   </article>{% endif %}
 </section>

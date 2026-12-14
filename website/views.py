@@ -9,6 +9,7 @@ from django.utils import translation
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
+from admissions.public import config, declaration, open_sessions
 from cms.services import project, published, visible
 from .home_copy import HOME_COPY, NAVIGATION
 
@@ -30,7 +31,9 @@ def context(request, language):
     school = public_id()
     preview = getattr(settings, "DEMO_MODE", False) or (settings.DEBUG and not settings.LUMINOUS_SCHOOL_ID)
     suffix = "_en" if english else ""
-    return dict(language=language, labels=labels, preview=preview,
+    enabled = bool(config() and school)
+    online = enabled and declaration(school) and open_sessions(school).exists()
+    return dict(language=language, labels=labels, preview=preview, tracking=enabled, online=online,
         contact=next(iter(published(school,"contact",language,1)),None),
         navigation=[(anchor, labels[key]) for anchor, key in NAVIGATION],
         home_url=reverse("website:home"+suffix),

@@ -54,7 +54,9 @@
     <div class="steps">{% for icon, title, text in labels.steps %}
       <div><span>{% include "website/icon.html" %}</span><b>{{ title }}</b><small>{{ text }}</small></div>
     {% endfor %}</div>
-    <a class="btn red" href="{{ admission.url|default:'#contact' }}">{% if admission %}{{ labels.admission_info }}{% else %}{{ labels.start }}{% endif %} ›</a>
+    {% if online %}<a class="btn red" href="{% url 'online_sessions' %}">{{ labels.apply }} ›</a>
+    {% else %}<a class="btn red" href="{{ admission.url|default:'#contact' }}">{% if admission %}{{ labels.admission_info }}{% else %}{{ labels.start }}{% endif %} ›</a>{% endif %}
+    {% if tracking %}<a class="track-link" href="{% url 'tracking' %}">{% if language == "en" %}Track application{% else %}আবেদনের অবস্থা{% endif %} ›</a>{% endif %}
   </article>
 </div></section>
 <section class="facilities" id="facilities"><div class="wrap facility-layout">

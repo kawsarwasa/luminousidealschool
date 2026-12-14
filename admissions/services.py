@@ -104,13 +104,20 @@ def save_draft(request, session, data):
                 {k: draft_id if k == "operation" else data.get(k) for k in actual}):
             raise ValidationError("একই অনুরোধে তথ্য পরিবর্তন করা যাবে না।")
         return previous
+    app = create_application(school,session,data,id=draft_id,source="MANUAL")
+    create_plan(app,request.user,data["place"],data.get("optional"),data["roll"])
+    trace(request, "M10:create_manual_application", app, ["status"], "AdmissionApplicationCreated")
+    return app
+
+
+def create_application(school,session,data,**identity):
     number = next_code(Sequence, school, "ADM")
     place = lock_place(school, data["place"].pk)
     if place.academic_year_id != session.academic_year_id or not session.quotas.filter(class_section=place).exists():
         raise ValidationError("সঠিক সেশন ও শাখা নির্বাচন করুন।")
     optional = data.get("optional")
     courses(place, optional)
-    app = Application.objects.create(id=draft_id, school=school, session=session, application_no=number, source="MANUAL",
+    app = Application.objects.create(school=school, session=session, application_no=number, **identity,
         applied_class=place.grade, medium=place.medium, shift=place.shift, preferred_section=place.section,
         preferred_group=place.group, preferred_optional_subject=optional.subject if optional else None)
     common = dict(school=school, application=app)
@@ -119,14 +126,42 @@ def save_draft(request, session, data):
     Contact.objects.create(**common, name=data["guardian_name"], phone=data["guardian_phone"],
         relationship=data["relationship"], is_emergency_contact=bool(data["emergency_phone"]),
         emergency_phone=data["emergency_phone"])
+    return app
+
+
+def create_plan(app,actor,place,optional,roll):
     today = timezone.localdate()
-    plan = Plan(**common, reviewed_revision=app.revision, reviewed_by=request.user, class_section=place,
-        effective_from=today, admission_date=today, optional_class_subject=optional,
-        roll_mode="manual" if data["roll"] else "auto", proposed_roll=data["roll"])
+    plan = Plan(school=app.school, application=app, reviewed_revision=app.revision, reviewed_by=actor,
+        class_section=place, effective_from=today, admission_date=today, optional_class_subject=optional,
+        roll_mode="manual" if roll else "auto", proposed_roll=roll)
     plan.fingerprint = bound_digest(app, plan, snapshot(app, plan))
     plan.save()
-    trace(request, "M10:create_manual_application", app, ["status"], "AdmissionApplicationCreated")
-    return app
+    return plan
+
+
+ONLINE_READ = "M11:find_online_applications"
+ONLINE_REVIEW = "M11:review_and_verify_application"
+PREPARE = {ONLINE_READ, ONLINE_REVIEW, "M10:assign_target_class_section", "M10:assign_academic_roll"}
+
+
+@transaction.atomic
+def prepare_online(request,pk,revision,roll):
+    require(request,*DETAIL,*PREPARE)
+    policy()
+    app = Application.objects.select_for_update().get(pk=pk,school=request.school,source="ONLINE")
+    if (app.status != "submitted" or app.session.status not in ("open","closed")
+            or app.plans.exists() or str(app.revision) != revision
+            or not app.declaration_accepted or not app.declarations.filter(application_revision=app.revision).exists()):
+        raise ValidationError("এই আবেদন থেকে বিন্যাস তৈরি করা যাচ্ছে না।")
+    quota = app.session.quotas.filter(school=request.school, class_section__grade=app.applied_class,
+        class_section__medium=app.medium, class_section__section=app.preferred_section, class_section__shift=app.shift,
+        class_section__group=app.preferred_group, class_section__academic_year=app.session.academic_year).first()
+    if not quota:
+        raise ValidationError("আবেদনের জন্য শাখা পাওয়া যায়নি।")
+    place = lock_place(request.school,quota.class_section_id)
+    courses(place,None)
+    create_plan(app,request.user,place,None,roll)
+    trace(request,"M10:assign_target_class_section",app,["class_section"],"AdmissionPlacementPrepared")
 
 
 def verify_identity(app, data):
@@ -198,16 +233,11 @@ def replan(request, app, prior, roll):
         raise PermissionDenied
     place = lock_place(app.school, prior.class_section_id)
     courses(place, prior.optional_class_subject)
-    today = timezone.localdate()
     app.revision += 1
     if app.status != "draft":
         app.status = "submitted"
     app.save()
-    plan = Plan(school=app.school, application=app, reviewed_revision=app.revision, reviewed_by=request.user,
-        class_section=place, optional_class_subject=prior.optional_class_subject, effective_from=today,
-        admission_date=today, roll_mode="manual" if roll else "auto", proposed_roll=roll)
-    plan.fingerprint = bound_digest(app, plan, snapshot(app, plan))
-    plan.save()
+    create_plan(app,request.user,place,prior.optional_class_subject,roll)
     trace(request, "M10:edit_unconverted_application", app, ["revision","status"], "AdmissionStatusChanged")
     return app
 
@@ -219,7 +249,11 @@ def transition(request, pk, action, revision, fingerprint, reason, operation, ro
         raise PermissionDenied
     before, after, required = CHANGES.get(action, (None,None,RETURN if action == "return" else REPLAN))
     require(request, *DETAIL, *required, critical=action in ("approve","reject","convert"))
-    app = Application.objects.select_for_update().get(school=request.school, pk=pk, source="MANUAL")
+    app = Application.objects.select_for_update().get(school=request.school, pk=pk)
+    if app.source == "ONLINE":
+        require(request,ONLINE_READ,ONLINE_REVIEW)
+    elif app.source != "MANUAL":
+        raise PermissionDenied
     plan = app.plans.get(reviewed_revision=app.revision)
     data = snapshot(app, plan)
     if str(app.revision) != revision or fingerprint != plan.fingerprint or bound_digest(app, plan, data) != fingerprint:

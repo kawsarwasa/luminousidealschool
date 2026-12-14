@@ -28,7 +28,7 @@ def login(request):
             key = operator_login.start(request, request.POST.get("username"), request.POST.get("password"))
             context.update(verify=True, setup_key=key)
             if key:
-                issuer = "Luminous Demo" if context["demo"] else "Luminous Ideal School"
+                issuer = ("Luminous Demo " + settings.LUMINOUS_SCHOOL_ID[:6]) if context["demo"] else "Luminous Ideal School"
                 label = quote(issuer + ":" + request.POST.get("username", "").strip(), safe=":")
                 params = urlencode({"secret": key, "issuer": issuer, "digits": 6, "period": 30})
                 context["qr"] = segno.make_qr(f"otpauth://totp/{label}?{params}").png_data_uri(scale=5)
