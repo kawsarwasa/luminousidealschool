@@ -1,0 +1,29 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<nav class="tabs">{% for k, label in tabs %}<a href="{% url 'people' k %}" {% if page == k %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if form %}
+<section class="sheet"><h2>নতুন তথ্য</h2>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+<div class="fields">{% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}</div>
+<div><button>সংরক্ষণ করুন</button></div></form></section>{% endif %}
+<section class="sheet data"><h2>তালিকা · {{ items.paginator.count }}</h2>
+{% if page == "teachers" or page == "employees" %}
+<form method="get"><div class="fields"><input name="q" value="{{ query }}" aria-label="নাম বা কোড" placeholder="নাম বা কোড"><div><button>খুঁজুন</button></div></div></form>
+{% endif %}
+<table><thead><tr>{% for header in headers %}<th>{{ header }}</th>{% endfor %}{% if page == "leave" %}<th>সিদ্ধান্ত</th>{% endif %}</tr></thead>
+<tbody>{% for row in items %}<tr>{% for value in row.cells %}<td>{{ value|default_if_none:"—" }}</td>{% endfor %}
+{% if page == "leave" %}<td>
+{% if row.status == "pending" and "M09:review_leave_eligibility" in grants %}
+<details><summary>পর্যালোচনা</summary><p>{{ row.reason|default:"—" }}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="target" value="{{ row.pk }}"><input type="hidden" name="revision" value="{{ row.updated_at.isoformat }}">
+<label>মন্তব্য<input name="remarks" maxlength="1000"></label>
+{% if "M09:approve_leave" in grants %}<button name="decision" value="approve">অনুমোদন</button>{% endif %}
+{% if "M09:reject_leave" in grants %}<button name="decision" value="reject">প্রত্যাখ্যান</button>{% endif %}</form></details>
+{% endif %}</td>{% endif %}</tr>
+{% empty %}<tr><td colspan="8">কোনো তথ্য পাওয়া যায়নি।</td></tr>{% endfor %}
+</tbody></table>
+{% if items.has_previous %}<a href="?p={{ items.previous_page_number }}&amp;q={{ query|urlencode }}">আগের পৃষ্ঠা</a>{% endif %}
+{% if items.has_next %}<a href="?p={{ items.next_page_number }}&amp;q={{ query|urlencode }}">পরের পৃষ্ঠা</a>{% endif %}
+</section>
+{% endblock %}

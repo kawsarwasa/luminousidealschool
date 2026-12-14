@@ -18,7 +18,7 @@ def trace(request, action, obj, fields, event=None):
             entity_type=obj._meta.db_table, entity_id=obj.pk, changed_fields=list(fields))
 
 
-def form_for(request, model, fields, instance=None, filters=None, **kw):
+def form_for(request, model, fields, instance=None, filters=None, bind=True, **kw):
     widgets = {}
     for key in fields:
         field = model._meta.get_field(key)
@@ -29,7 +29,7 @@ def form_for(request, model, fields, instance=None, filters=None, **kw):
         elif isinstance(field, models.TextField):
             widgets[key] = forms.Textarea(attrs={"rows": 2})
     cls = forms.modelform_factory(model, fields=fields, widgets=widgets, **kw)
-    form = cls(request.POST if request.method == "POST" else None, instance=instance or model(school=request.school))
+    form = cls(request.POST if bind and request.method == "POST" else None, instance=instance or model(school=request.school))
     for key, field in form.fields.items():
         if isinstance(field, forms.ModelChoiceField):
             target = field.queryset.model

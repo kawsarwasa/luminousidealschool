@@ -1,0 +1,24 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if new %}<section class="sheet"><details {% if new.errors %}open{% endif %}><summary>নতুন ভর্তি সেশন</summary>
+<form method="post">{% include "backoffice/fields.html" with form=new %}<div><button name="action" value="new">খসড়া তৈরি করুন</button></div></form></details></section>{% endif %}
+{% if quota %}<section class="sheet"><details {% if quota.errors %}open{% endif %}><summary>খসড়া সেশনে শাখা ও কোটা নির্ধারণ</summary>
+<form method="post">{% include "backoffice/fields.html" with form=quota %}<div><button name="action" value="quota">যোগ করুন</button></div></form></details></section>{% endif %}
+{% for row in sessions %}<section class="sheet data"><h2>{{ row }} · {{ row.display }}</h2>
+<p>{{ row.start_date|date:"d-m-Y" }} – {{ row.end_date|date:"d-m-Y" }}</p>
+{% if row.targets %}<table><thead><tr><th>শাখা</th><th>খালি</th><th>সংরক্ষণ বাদে</th><th>কোটা বাকি</th><th>ভর্তিযোগ্য</th></tr></thead><tbody>
+{% for target in row.targets %}<tr><td>{{ target.class_section }}</td><td>{{ target.stats.vacant }}</td><td>{{ target.stats.free }}</td><td>{{ target.stats.remaining }}</td><td>{{ target.stats.available }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% if row.can_apply %}<p><a href="{% url 'new_application' row.pk %}">নতুন আবেদন</a></p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="session" value="{{ row.pk }}"><input type="hidden" name="revision" value="{{ row.revision }}">
+{% if row.status == "draft" and "M10:open_admission_session" in grants %}<button name="action" value="open">আবেদন চালু করুন</button>
+{% elif row.status == "open" and "M10:close_admission_session" in grants %}<button name="action" value="close">আবেদন বন্ধ করুন</button>
+{% elif row.status == "closed" and "M10:close_admission_session" in grants %}<button name="action" value="finish">সেশন সমাপ্ত করুন</button>{% endif %}</form></section>{% endfor %}
+{% if items != None %}<section class="sheet data"><h2>আবেদন · {{ items.paginator.count }}</h2>
+<form method="get"><div class="fields"><input name="q" value="{{ query }}" aria-label="নাম বা আবেদন নম্বর" placeholder="নাম বা আবেদন নম্বর"><div><button>খুঁজুন</button></div></div></form>
+<table><tbody>{% for item in items %}<tr><td><a href="{% url 'application' item.pk %}">{{ item.application_no }}</a></td><td>{{ item.profile.name_bn }}</td><td>{{ item.display }}</td></tr>{% empty %}<tr><td>কোনো আবেদন নেই।</td></tr>{% endfor %}</tbody></table>
+{% if items.has_previous %}<a href="?p={{ items.previous_page_number }}&amp;q={{ query|urlencode }}">আগের পৃষ্ঠা</a>{% endif %}
+{% if items.has_next %}<a href="?p={{ items.next_page_number }}&amp;q={{ query|urlencode }}">পরের পৃষ্ঠা</a>{% endif %}
+</section>{% endif %}
+{% endblock %}

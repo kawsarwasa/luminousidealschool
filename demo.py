@@ -55,6 +55,11 @@ def configure(name, path):
     settings.EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
     settings.SESSION_COOKIE_NAME = "luminous_demo_session"
     settings.CSRF_COOKIE_NAME = "luminous_demo_csrf"
+    settings.SCHOOL_GENDERS = {"female": "ছাত্রী", "male": "ছাত্র", "other": "অন্যান্য"}
+    settings.SCHOOL_RELATIONSHIPS = {"mother": "মা", "father": "বাবা", "guardian": "অভিভাবক"}
+    settings.DIRECT_STUDENT_REGISTRATION = True
+    settings.ADMISSION_HOLD_HOURS = 24
+    settings.ADMISSION_MANUAL_REVIEW = True
     settings.SCHOOL_HOLIDAY_TYPES = {"demo": "নমুনা ছুটি"}
     settings.SCHOOL_DOCUMENT_SIZES = {"sample": ["A4", "A5"]}
     settings.DEMO_MODE = True
@@ -74,7 +79,7 @@ def populate(path):
     for row in _read(folder, "04_Grantable_Permission_Registry.csv"):
         key = row["action_key"]
         decisions[key] = None
-        if row["module_code"] in {"M04", "M05", "M12", "M13"} and row["scope_kind"] == "school":
+        if row["module_code"] in {"M04", "M05", "M06", "M07", "M08", "M09", "M10", "M12", "M13"} and row["scope_kind"] == "school":
             decisions[key] = {"scope": "school", "privileged_mfa": True}
     path.write_text(json.dumps(dict(school_id=settings.LUMINOUS_SCHOOL_ID, decisions=decisions,
         reviewer="synthetic test fixture", review_revision="DEMO ONLY", authority_decision="Disposable database only",
@@ -132,7 +137,8 @@ def smoke(passwords):
         otp = TOTP(b32decode(raw), 6, hashes.SHA1(), 30).generate(timezone.now().timestamp()).decode()
         if post(stage="verify", code=otp).status_code != 302:
             raise RuntimeError("MFA test failed")
-        for route in ("/office/", "/office/academics/classes/", "/office/curriculum/curriculum/"):
+        for route in ("/office/", "/office/academics/classes/", "/office/curriculum/curriculum/",
+                      "/office/students/", "/office/people/teachers/", "/office/admissions/"):
             if client.get(route).status_code != 200:
                 raise RuntimeError(f"Demo check failed for {route}")
     print("Both demo operators verified using CSRF and authenticator codes.")
