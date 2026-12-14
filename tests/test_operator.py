@@ -60,6 +60,37 @@ class OperatorFixture(PrimaryFixture):
 
 
 class LoginTests(OperatorFixture, TestCase):
+    @override_settings(DEBUG=True, DEMO_MODE=True)
+    def test_localhost_and_demo_label_alone_never_disable_mfa(self):
+        response = self.client.post("/login/", {
+            "username": self.user.username, "password": self.password, "password_demo": "1",
+        }, REMOTE_ADDR="127.0.0.1")
+        self.assertTrue(response.context["verify"])
+        self.assertFalse(response.context["password_demo"])
+        self.assertFalse(UserSession.objects.exists())
+        self.assertEqual(self.client.get("/office/").status_code, 403)
+
+    @override_settings(DEBUG=True, DEMO_MODE=True, DEMO_PASSWORD_DATABASE="luminous_demo_test")
+    def test_demo_proof_is_local_and_bound_to_launch_and_user(self):
+        data = {"username": self.user.username, "password": self.password}
+        with patch("accounts.access.connection") as db, override_settings(DEMO_PASSWORD_USERS=(self.user.pk,)):
+            db.settings_dict = {"NAME": "luminous_demo_test", "HOST": "127.0.0.1"}
+            self.assertEqual(self.client.post("/login/", dict(data, password="wrong")).status_code, 200)
+            self.assertFalse(UserSession.objects.exists())
+            self.assertRedirects(self.client.post("/login/", data), "/office/")
+            session = UserSession.objects.get()
+            self.assertIsNone(session.mfa_credential_id)
+            self.assertIsNone(session.mfa_verified_at)
+            self.assertFalse(MfaCredential.objects.exists())
+            self.assertEqual(self.client.get("/office/", REMOTE_ADDR="192.0.2.1").status_code, 403)
+            for option in (dict(DEBUG=False), dict(DEMO_MODE=False), dict(DEMO_PASSWORD_USERS=()),
+                           dict(DEMO_PASSWORD_DATABASE="luminous_demo_different")):
+                with override_settings(**option):
+                    self.assertEqual(self.client.get("/office/").status_code, 403)
+            self.assertEqual(self.client.get("/office/").status_code, 200)
+            self.client.post("/logout/")
+            self.assertEqual(self.client.get("/office/").status_code, 403)
+
     def test_missing_review_prevents_even_setup(self):
         self.review.stop()
         response = self.client.post("/login/", {"username": self.user.username, "password": self.password})

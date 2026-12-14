@@ -6,7 +6,7 @@ A Django modular monolith for one institution. The approved development sequence
 
 On Windows, install Python 3.13 and the PostgreSQL 16 command-line tools. Run **start-demo.cmd** from the repository root. The launcher prepares a Python virtual environment, installs pinned requirements, starts a temporary loopback PostgreSQL cluster and prints the two sign-in passwords. Keep the terminal open and visit [the demo homepage](http://127.0.0.1:8010/).
 
-Use **ড্যাশবোর্ড লগইন** with username `demo` and its current terminal password. Scan the first-login QR in an authenticator app and enter the six-digit code. Use `reviewer` in a separate private window for independent approval. New launches create fresh credentials. Use only fictional data. Ctrl+C ends the session and clears the demo database.
+Use **ড্যাশবোর্ড লগইন** with username `demo` and its current terminal password. The local demo opens the dashboard directly after password verification. No QR or code is needed. Use `reviewer` in a separate private window for independent approval. New launches create fresh credentials. Use only fictional data. Ctrl+C ends the session and clears the demo database.
 
 For other systems with PostgreSQL tools on PATH, install the requirements and run `python demo.py --temporary --port 8010`. A separate [walkthrough](docs/progress/ACADEMICS_AND_ENROLLMENT.md) covers an existing development server and the current roadmap.
 
@@ -53,7 +53,7 @@ python demo.py --check
 python demo.py
 ```
 
-Open [the local sign-in](http://127.0.0.1:8000/login/) and use the temporary password printed in the terminal for demo. Enroll the temporary key in an authenticator and enter the current six-digit code. Open a private window for reviewer to approve a submitted draft. Each account needs its own authenticator entry. Do not share console output, authenticator seeds or personal information. Each launch issues fresh credentials.
+Open [the local sign-in](http://127.0.0.1:8000/login/) and use the temporary password printed in the terminal for demo. Open a private window for reviewer to approve a submitted draft. Only the two generated accounts in this disposable local database have password-only access. To test MFA explicitly, run `python demo.py --temporary --with-mfa --port 8010`. Ordinary school logins still require MFA. Do not share terminal output, authenticator seeds or personal information. Each launch issues fresh credentials.
 
 The sample school includes an active year, a draft year, six classes, two subjects, synthetic students and staff, sample notices and an online admission session. In the school office, try academic structure, annual preview, draft curriculum, chapters, review, and syllabus publication. For a curriculum, first create the version, then map a subject and add a chapter before submitting. The separate reviewer can approve it. A syllabus uses approved content. Sample settings have no authority outside this disposable database.
 

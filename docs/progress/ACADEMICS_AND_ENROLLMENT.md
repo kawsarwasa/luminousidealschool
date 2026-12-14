@@ -4,7 +4,7 @@ These are development features for a single school. The demo requires no institu
 
 ## Windows quick start
 
-From PowerShell in the repository root use `.\start-demo.cmd`. Python 3.13 and PostgreSQL 16 with command-line tools are required. The script looks for the PostgreSQL bin folder on PATH or in the usual Program Files installation. It uses port 8010, a new temporary cluster and a generated database password. It requires no school database password, administrator account or changes to the existing PostgreSQL service. After the terminal prints the generated passwords, open [the demo](http://127.0.0.1:8010/), use the top login link and scan the first-login authenticator QR. On another launch, enroll the new demo entry. The launcher never creates accounts on a school database.
+From PowerShell in the repository root use `.\start-demo.cmd`. Python 3.13 and PostgreSQL 16 with command-line tools are required. The script looks for the PostgreSQL bin folder on PATH or in the usual Program Files installation. It uses port 8010, a new temporary cluster and a generated database password. It requires no school database password, administrator account or changes to the existing PostgreSQL service. After the terminal prints the generated passwords, open [the demo](http://127.0.0.1:8010/), use the top login link and enter the current password for `demo`. No authenticator is needed. To update an older running demo, stop it with Ctrl+C before restarting. This discards its temporary records. The launcher never creates accounts on a school database.
 
 To verify the temporary cluster without starting the web server, run `python demo.py --temporary --check` after installing dependencies. Running `python manage.py runserver` uses your ordinary configured database and creates no users. The demo sign-in belongs to the temporary server.
 
@@ -28,10 +28,10 @@ try {
 }
 ```
 
-Open [the local login page](http://127.0.0.1:8000/login/) with the server running. If that port is busy use `python demo.py --port 8010` and the URL shown in the terminal. The check logs both accounts in through CSRF-protected forms, verifies authenticator codes and exercises the office routes in a separate temporary database.
+Open [the local login page](http://127.0.0.1:8000/login/) with the server running. If that port is busy use `python demo.py --port 8010` and the URL shown in the terminal. The check logs both accounts in through CSRF-protected forms, checks password-only session isolation and exercises the office routes in a separate temporary database.
 
 - Use only synthetic data. Each launch creates a fresh random database, local policy file, MFA keys, demo credentials and initial class data. Email stays in memory.
-- Sign in as demo using the password printed in the terminal. Add the first-login key to an authenticator and enter a current code. Open a private window for reviewer with the other generated password and its own authenticator entry. Keep the terminal and enrollment keys private.
+- Sign in as demo using the password printed in the terminal. Open a private window for reviewer with the other generated password. For an optional authenticator test, run `python demo.py --temporary --with-mfa --check`. Only disposable demo users can sign in with a password alone. Keep the terminal and enrollment keys private.
 - Use Ctrl+C for normal shutdown. The temporary database is dropped on exit. A machine crash can leave a temporary database behind. No school data is needed for the exercise.
 - The two demo users have broad synthetic school-level actions for the development screens only. The registry digest and real approval file are never replaced in a running school installation.
 
@@ -46,7 +46,7 @@ Open [the local login page](http://127.0.0.1:8000/login/) with the server runnin
 
 ### Admission status summary
 
-Open **ভর্তি প্রতিবেদন** under a session. Pick office or online submissions, an optional class and status, and an optional submission date range. Leaving dates empty includes drafts. The summary separates applications from completed, unreversed enrollments. Preview again after any change. An authorized operator can download the same counts as a Bengali CSV within five minutes of the preview and recent MFA verification. A new login refreshes MFA. The summary omits applicant names, application numbers, contacts and tracking credentials.
+Open **ভর্তি প্রতিবেদন** under a session. Pick office or online submissions, an optional class and status, and an optional submission date range. Leaving dates empty includes drafts. The summary separates applications from completed, unreversed enrollments. Preview again after any change. An authorized operator can download the same counts as a Bengali CSV within five minutes of the preview and recent login verification. School operators verify MFA at sign-in. The summary omits applicant names, application numbers, contacts and tracking credentials.
 
 ## Dashboard, publishing and online intake
 

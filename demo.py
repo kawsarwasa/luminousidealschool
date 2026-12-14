@@ -1,6 +1,6 @@
 """Loopback-only demonstration in a newly created disposable PostgreSQL database.
 
-Usage: python demo.py [--check] [--port 8000]. No application database is opened.
+Usage: python demo.py [--temporary] [--check] [--with-mfa] [--port 8000]. No application database is opened.
 """
 import argparse
 from contextlib import contextmanager, nullcontext
@@ -66,7 +66,7 @@ def configure(name, path):
     settings.DEMO_MODE = True
 
 
-def populate(path):
+def populate(path, *, with_mfa):
     from django.conf import settings
     from django.utils import timezone
     from accounts.models import Permission, Role, RolePermission, SchoolSecurityPolicy, User, UserRole
@@ -98,12 +98,14 @@ def populate(path):
     Permission.objects.bulk_create(grants)
     RolePermission.objects.bulk_create([RolePermission(school=school, permission=p, role=role) for p in grants])
     passwords = {}
+    demo_ids = []
     for username in ("demo", "reviewer"):
-        user = User.objects.create_user(username, school, User.Identity.UNLINKED_ADMIN, mfa_required=True)
+        user = User.objects.create_user(username, school, User.Identity.UNLINKED_ADMIN, mfa_required=with_mfa)
         passwords[username] = secrets.token_urlsafe(20)
         user.set_password(passwords[username])
         user.is_active, user.force_password_change, user.activated_at = True, False, timezone.now()
         user.save()
+        demo_ids.append(user.pk)
         UserRole.objects.create(school=school, role=role, user=user)
     year = timezone.localdate().year
     years = [AcademicYear.objects.create(school=school, name=str(y), start_date=date(y, 1, 1),
@@ -121,6 +123,9 @@ def populate(path):
         subject = Subject.objects.create(school=school, name_bn=title, subject_code=code)
         ClassSubject.objects.create(**ctx, subject=subject, subject_type="compulsory", weekly_periods=5)
     populate_admission(school,years[0],place,User.objects.get(username="demo"),user)
+    if not with_mfa:
+        settings.DEMO_PASSWORD_DATABASE = settings.DATABASES["default"]["NAME"]
+        settings.DEMO_PASSWORD_USERS = tuple(demo_ids)
     return passwords
 
 
@@ -198,7 +203,7 @@ def populate_classroom(school,year,place,author):
                 emergency_phone=None,relationship="guardian",place=target))
 
 
-def smoke(passwords):
+def smoke(passwords, *, with_mfa):
     from base64 import b32decode
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.twofactor.totp import TOTP
@@ -211,16 +216,31 @@ def smoke(passwords):
         client.get("/login/")
         def post(**data):
             return client.post("/login/", {**data, "csrfmiddlewaretoken": client.cookies["luminous_demo_csrf"].value})
-        raw = post(username=name, password=password).context["setup_key"]
-        otp = TOTP(b32decode(raw), 6, hashes.SHA1(), 30).generate(timezone.now().timestamp()).decode()
-        result = post(stage="verify", code=otp)
+        if post(username=name, password="wrong").status_code != 200 or client.session.get("operator"):
+            raise RuntimeError("Incorrect password accepted")
+        result = post(username=name, password=password)
+        if with_mfa:
+            raw = result.context["setup_key"]
+            otp = TOTP(b32decode(raw), 6, hashes.SHA1(), 30).generate(timezone.now().timestamp()).decode()
+            result = post(stage="verify", code=otp)
         if result.status_code != 302 or result.url != "/dashboard/":
-            raise RuntimeError("MFA test failed")
+            raise RuntimeError("Demo sign-in failed")
         for route in ("/", "/en/", "/admission/", "/admission/track/", "/office/cms/", "/dashboard.html", "/dashboard/", "/office/", "/office/academics/classes/", "/office/curriculum/curriculum/",
                       "/office/students/", "/office/people/teachers/", "/office/admissions/"):
             if client.get(route).status_code != 200:
                 raise RuntimeError(f"Demo check failed for {route}")
-    print("Both demo operators verified using CSRF and authenticator codes.")
+        if not with_mfa:
+            from accounts.models import MfaCredential, UserSession
+            from django.test import override_settings
+            if MfaCredential.objects.exists() or UserSession.objects.filter(mfa_verified_at__isnull=False).exists():
+                raise RuntimeError("Password-only demo recorded an MFA proof")
+            with override_settings(DEMO_PASSWORD_USERS=()):
+                if client.get("/dashboard/").status_code != 302:
+                    raise RuntimeError("Demo session accepted outside its launch")
+        client.post("/logout/", {"csrfmiddlewaretoken": client.cookies["luminous_demo_csrf"].value})
+        if client.get("/dashboard/").status_code != 302:
+            raise RuntimeError("Demo logout failed")
+    print("Both demo logins and logout verified.", "MFA on." if with_mfa else "Password only.")
 
 
 def main():
@@ -228,6 +248,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--temporary", action="store_true", help="Start a private local PostgreSQL cluster")
+    parser.add_argument("--with-mfa", action="store_true", help="Exercise authenticator enrollment in the demo")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("Use a port between 1024 and 65535.")
@@ -240,14 +261,15 @@ def main():
             from django.db import connections
             try:
                 call_command("migrate", interactive=False, verbosity=0)
-                passwords = populate(path)
+                passwords = populate(path, with_mfa=args.with_mfa)
                 if args.check:
-                    smoke(passwords)
+                    smoke(passwords, with_mfa=args.with_mfa)
                 else:
                     print(f"DEMO ONLY | http://127.0.0.1:{args.port}/login/")
                     for user, password in passwords.items():
                         print(f"{user}   {password}")
-                    print("Use an authenticator app. No real data. Ctrl+C closes this temporary school.", flush=True)
+                    print("Use an authenticator app." if args.with_mfa else "Password only. No authenticator needed.")
+                    print("No real data. Ctrl+C closes this temporary school.", flush=True)
                     call_command("runserver", f"127.0.0.1:{args.port}", use_reloader=False)
             finally:
                 connections.close_all()

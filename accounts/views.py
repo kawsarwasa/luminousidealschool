@@ -9,6 +9,7 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_POST
 
 from . import operator_login
+from .access import demo_password_users
 from .recovery import redeem
 
 
@@ -18,14 +19,17 @@ from .recovery import redeem
 def login(request):
     if request.method == "POST" and request.session.get("operator"):
         operator_login.end(request)
-    context = {"demo": getattr(settings, "DEMO_MODE", False),
+    context = {"password_demo": bool(demo_password_users(request)),
+               "demo": getattr(settings, "DEMO_MODE", False),
                "unconfigured": settings.DEBUG and not settings.LUMINOUS_SCHOOL_ID}
     if request.method == "POST":
         try:
             if request.POST.get("stage") == "verify":
                 dashboard = operator_login.finish(request, request.POST.get("code"))
                 return redirect("dashboard" if dashboard else "office")
-            key = operator_login.start(request, request.POST.get("username"), request.POST.get("password"))
+            key, destination = operator_login.start(request, request.POST.get("username"), request.POST.get("password"))
+            if destination:
+                return redirect(destination)
             context.update(verify=True, setup_key=key)
             if key:
                 issuer = ("Luminous Demo " + settings.LUMINOUS_SCHOOL_ID[:6]) if context["demo"] else "Luminous Ideal School"
