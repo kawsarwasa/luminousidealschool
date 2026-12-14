@@ -81,6 +81,19 @@ async function verify(browser, width, height) {
     await live.locator(".hamb").click();
   }
   assert.equal(await live.locator(".hamb").getAttribute("aria-expanded"), "false");
+  for (const route of ["/login/", "/account/claim/", "/account/forgot/"]) {
+    await load(live, route);
+    const overflow = await live.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    assert.equal(overflow, false, route + " horizontal overflow");
+    assert.equal(await live.locator('form[method="post"] input[name="csrfmiddlewaretoken"]').count(), 1);
+  }
+  await load(live, "/login/");
+  await live.screenshot({path: path.join(out, "login-" + width + ".png"), fullPage: true});
+  await live.locator('[name="username"]').fill("synthetic-offline");
+  await live.locator('[name="password"]').fill("synthetic-test-input-only");
+  await live.locator('button[type="submit"]').click();
+  await live.locator('[role="alert"]').waitFor();
+  assert.equal(await live.locator('[name="password"]').inputValue(), "");
   assert.deepEqual(errors, []);
   await context.close();
 }

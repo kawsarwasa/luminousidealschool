@@ -32,6 +32,10 @@ def save_calendar(request, year, action, form):
         flow.record(request, year, form.cleaned_data, "WorkingDaysChanged")
     elif action == "holiday":
         require(request, "M04:add_holiday")
+        conflict = Holiday.objects.filter(school=year.school, academic_year=year, status="active",
+            start_date__lte=form.instance.end_date, end_date__gte=form.instance.start_date).exists()
+        if conflict:
+            messages.warning(request, "ছুটির তারিখ অন্য ছুটির সঙ্গে মিলেছে। একদিন একবারই গণনা হবে।")
         holiday = form.save()
         flow.record(request, holiday, form.cleaned_data, "HolidayConfigurationChanged")
     elif action == "cancel":
@@ -56,6 +60,7 @@ def save_page(request, page, ctx):
         if form is None or not form.is_valid():
             return False
     if page == "profile":
+        require(request, "M04:edit_school_information", "M04:save_configuration_draft")
         flow.draft(request, "profile", school.pk, flow.profile_data(form.instance))
     elif page == "medium":
         flow.draft(request, "medium", school.pk, form.cleaned_data)
@@ -97,9 +102,19 @@ def settings_page(request, page):
     post = request.POST if request.method == "POST" else None
     ctx = dict(title=title, detail=detail, menu=menu(request), page=page, base=flow.version_number(school),
                button="সংরক্ষণ করুন", grants=request.grants)
+    prior = {}
+    if request.GET.get("revise") and page in ("profile", "medium"):
+        require(request, "M04:read_configuration_history")
+        try:
+            item = get_object_or_404(ChangeRequest, pk=request.GET["revise"], school=school, category=page,
+                                     status="returned", submitted_by=request.user)
+        except ValidationError:
+            raise PermissionDenied from None
+        prior = item.proposed_changes
+        ctx["revise"] = item
     if page == "profile":
         # ModelForm validation mutates its instance. Isolate it from the authenticated context.
-        form = ProfileForm(post, instance=School.objects.get(pk=school.pk), **flow.profile_options())
+        form = ProfileForm(post, instance=School.objects.get(pk=school.pk), initial=prior, **flow.profile_options())
         ctx.update(form=form, button="খসড়া তৈরি করুন")
         if not {"M04:edit_school_information", "M04:save_configuration_draft"} <= request.grants:
             for field in form.fields.values():
@@ -109,7 +124,7 @@ def settings_page(request, page):
         current = SchoolSettings.objects.filter(school=school).first()
         initial = {"enabled": list(Medium.objects.filter(school=school, is_enabled=True).values_list("code", flat=True)),
                    "default": current.default_medium.code if current and current.default_medium_id else None}
-        ctx.update(form=MediumForm(post, initial=initial), button="খসড়া তৈরি করুন")
+        ctx.update(form=MediumForm(post, initial=prior or initial), button="খসড়া তৈরি করুন")
     elif page == "years":
         ctx["years"] = AcademicYear.objects.filter(school=school).order_by("-start_date")
         if "M04:create_academic_year" in request.grants:

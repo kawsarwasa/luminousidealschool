@@ -6,6 +6,9 @@
   <table><thead><tr><th>তথ্য</th><th>বর্তমান</th><th>প্রস্তাব</th></tr></thead><tbody>
   {% for label, old, new in rows %}<tr><td>{{ label }}</td><td>{{ old|default_if_none:"—" }}</td><td>{{ new|default_if_none:"—" }}</td></tr>{% endfor %}
   </tbody></table>
+  {% if change.status == "returned" and change.submitted_by_id == request.user.pk and change.category != "year" %}
+    <a href="{% url 'settings_page' change.category %}?revise={{ change.pk }}">সংশোধন করুন</a>
+  {% endif %}
   <form method="post">{% csrf_token %}
     <input type="hidden" name="fingerprint" value="{{ change.payload_hash }}">
     {% if change.status == "draft" and "M04:submit_configuration" in grants %}

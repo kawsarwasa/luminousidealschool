@@ -7,7 +7,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.serializers.json import DjangoJSONEncoder
 from django.utils import timezone
 
-from accounts.access import require
+from accounts.access import lock_policy, require, school_grants
 from accounts.models import CriticalEvent
 from .config_forms import MediumForm, ProfileForm
 from .config_models import MEDIUMS
@@ -61,6 +61,10 @@ def event(request, name, obj, fields, version=None, ref=None):
 def record(request, obj, changes, name, change=None):
     current = latest(request.school)
     snapshot = dict(current.settings_snapshot) if current else {}
+    if name == "AcademicYearLifecycleChanged":
+        for key, value in snapshot.items():
+            if key.startswith("AcademicYearLifecycleChanged:") and value.get("status") == "active":
+                value["status"] = "inactive"
     snapshot[f"{name}:{obj.pk}"] = changes
     version = ConfigurationVersion.objects.create(
         school=request.school, version=current.version + 1 if current else 1,
@@ -143,11 +147,23 @@ def draft(request, kind, target, payload):
     base = check_base(request)
     data = json.loads(canonical(payload))
     validate_target(request, kind, target, data)
-    change = ChangeRequest(school=request.school, category=kind, target_entity_type=entity, target_entity_id=target,
-                           proposed_changes=data, base_version=base)
+    previous = None
+    if request.POST.get("revise"):
+        change = ChangeRequest.objects.select_for_update().filter(
+            school=request.school, category=kind, target_entity_id=target, status="returned",
+            pk=request.POST["revise"], submitted_by=request.user, payload_hash=request.POST.get("old_hash")).first()
+        if not change or change.payload_hash != fingerprint(change):
+            raise ValidationError("সংশোধনের প্রস্তাব আর কার্যকর নেই।")
+        previous = change.status
+        change.revision_number += 1
+        change.proposed_changes, change.base_version = data, base
+        change.status, change.submitted_by, change.submitted_at = "draft", None, None
+    else:
+        change = ChangeRequest(school=request.school, category=kind, target_entity_type=entity, target_entity_id=target,
+                               proposed_changes=data, base_version=base)
     change.payload_hash = fingerprint(change)
     change.save()
-    log_step(request, change, "draft", None)
+    log_step(request, change, "draft", previous)
     return change
 
 
@@ -176,8 +192,12 @@ def transition(request, change, action):
             require(request, "M04:review_configuration")
             if request.user.pk in (author, change.submitted_by_id):
                 raise PermissionDenied
-        elif not change.actions.filter(action="approve", actor=change.approved_by, payload_hash=change.payload_hash).exists():
-            raise PermissionDenied
+        else:
+            if not change.actions.filter(action="approve", actor=change.approved_by, payload_hash=change.payload_hash).exists():
+                raise PermissionDenied
+            current_grants = school_grants(change.approved_by, lock_policy())
+            if not {"M04:approve_configuration", "M04:review_configuration"} <= current_grants:
+                raise PermissionDenied
     if action != "return":
         obj = validate_target(request, change.category, change.target_entity_id,
                               change.proposed_changes, applying=action == "apply")

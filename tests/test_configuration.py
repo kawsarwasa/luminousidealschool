@@ -135,3 +135,28 @@ class SettingsTests(OperatorFixture, TestCase):
             Holiday.objects.create(school=self.school, academic_year=year, start_date="2026-12-31", end_date="2027-01-01")
         with self.assertRaises(IntegrityError), transaction.atomic():
             CriticalEvent.objects.all().delete()
+
+    def test_return_requires_remarks_and_revision_retains_history(self):
+        self.post("profile/", name_bn="মূল", address="ঢাকা")
+        change = ChangeRequest.objects.get()
+        url = f"/office/changes/{change.pk}/"
+        body = {"fingerprint": change.payload_hash}
+        self.client.post(url, {**body, "action": "submit"})
+        self.assertEqual(self.client.post(url, {**body, "action": "return"}).status_code, 200)
+        self.client.post(url, {**body, "action": "return", "remarks": "Check name"})
+        path = f"profile/?revise={change.pk}"
+        self.assertContains(self.client.get("/office/settings/" + path), "মূল")
+        self.assertEqual(self.post(path, name_bn="সংশোধিত", address="ঢাকা", revise=change.pk,
+                                   old_hash=change.payload_hash).status_code, 302)
+        change.refresh_from_db()
+        self.assertEqual((change.revision_number, change.status), (2, "draft"))
+        self.assertNotEqual(change.payload_hash, body["fingerprint"])
+        self.assertEqual(change.actions.get(action="draft", revision_number=1).revision_snapshot["name_bn"], "মূল")
+        self.assertEqual(change.actions.get(action="draft", revision_number=2).revision_snapshot["name_bn"], "সংশোধিত")
+
+    def test_revoked_reviewer_authority_blocks_apply(self):
+        self.post("profile/", name_bn="প্রস্তাব", address="ঢাকা")
+        self.submit()
+        UserRole.objects.filter(user__username="reviewer").delete()
+        self.assertEqual(self.client.post(self.url, self.payload).status_code, 403)
+        self.assertFalse(ConfigurationVersion.objects.exists())
