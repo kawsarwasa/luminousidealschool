@@ -16,11 +16,9 @@ from schools.navigation import menu
 from students.forms import Registration
 from students.services import REGISTER
 from .models import Application, Hold, Quota, Session
+from .reports import STATUS, choices
 from .services import ONLINE_READ, ONLINE_REVIEW, PREPARE, prepare_online, CAPTURE, CHANGES, DETAIL, REPLAN, RETURN, accepting, save_draft, seats, transition
 
-STATUS = {"returned":"ফেরত দেওয়া হয়েছে", "draft":"খসড়া", "open":"চলমান", "closed":"বন্ধ", "finalized":"সমাপ্ত", "submitted":"জমা হয়েছে",
-          "under_review":"যাচাই চলছে", "verified":"যাচাই সম্পন্ন", "approved":"অনুমোদিত", "rejected":"প্রত্যাখ্যাত",
-          "confirmed":"ভর্তি সম্পন্ন"}
 LABELS = {"submit":"জমা দিন", "review":"যাচাই শুরু করুন", "verify":"যোগ্যতা, পরিচয়, কাগজপত্র ও তথ্য যাচাই করেছি",
           "approve":"অনুমোদন ও আসন সংরক্ষণ", "reject":"প্রত্যাখ্যান", "convert":"চূড়ান্ত ভর্তি নিশ্চিত করুন"}
 
@@ -81,6 +79,7 @@ def setup(request, action, form):
 def desk(request):
     require(request, "M10:view_admission_overview")
     ctx = dict(title="ভর্তি", menu=menu(request), grants=request.grants)
+    ctx["reports"] = choices(request.grants)
     action = request.POST.get("action")
     if request.method == "POST":
         try:

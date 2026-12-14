@@ -1,4 +1,5 @@
 from admissions import public as public_admission
+from admissions import reports as admission_reports
 from cms.views import desk as cms_desk
 from dashboard.views import entry as dashboard_entry
 from admissions import views as admission_views
@@ -26,6 +27,7 @@ urlpatterns = [
     path("dashboard/", dashboard_entry, name="dashboard"),
     path("dashboard.html", dashboard_entry, name="dashboard_legacy"),
     path("office/admissions/", admission_views.desk, name="admissions"),
+    path("office/admissions/<uuid:pk>/report/", admission_reports.report, name="admission_report"),
     path("office/admissions/<uuid:pk>/new/", admission_views.apply, name="new_application"),
     path("office/admissions/<uuid:pk>/", admission_views.detail, name="application"),
     path("office/students/", student_views.directory, name="students"),

@@ -7,6 +7,7 @@
 <form method="post">{% include "backoffice/fields.html" with form=quota %}<div><button name="action" value="quota">যোগ করুন</button></div></form></details></section>{% endif %}
 {% for row in sessions %}<section class="sheet data"><h2>{{ row }} · {{ row.display }}</h2>
 <p>{{ row.start_date|date:"d-m-Y" }} – {{ row.end_date|date:"d-m-Y" }}</p>
+{% if reports %}<p><a href="{% url 'admission_report' row.pk %}">ভর্তি প্রতিবেদন</a></p>{% endif %}
 {% if row.targets %}<table><thead><tr><th>শাখা</th><th>খালি</th><th>সংরক্ষণ বাদে</th><th>কোটা বাকি</th><th>ভর্তিযোগ্য</th></tr></thead><tbody>
 {% for target in row.targets %}<tr><td>{{ target.class_section }}</td><td>{{ target.stats.vacant }}</td><td>{{ target.stats.free }}</td><td>{{ target.stats.remaining }}</td><td>{{ target.stats.available }}</td></tr>{% endfor %}
 </tbody></table>{% endif %}
