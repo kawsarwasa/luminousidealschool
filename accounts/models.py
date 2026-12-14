@@ -136,3 +136,4 @@ class MfaCredential(SchoolScopedModel):
 
 
 from .security_models import CriticalEvent, PasswordResetToken, UserSession
+from .scopes import GrantScope

@@ -1,0 +1,17 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<section class="sheet">
+<p>শুধু শ্রেণি, আসন ও বিষয়ের কাঠামো কপি হবে। নতুন বর্ষের বিদ্যমান রেকর্ড অপরিবর্তিত থাকবে।</p>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+<div class="fields">{% for f in form %}<div>{{ f.label_tag }}{{ f }}{{ f.errors }}</div>{% endfor %}</div>
+<div><button name="operation" value="preview">আগে দেখে নিন</button></div>
+</form></section>
+{% if candidates %}
+<section class="sheet data"><h2>প্রস্তাবিত পরিবর্তন</h2>
+<table><thead><tr><th>কাঠামো</th><th>আসন / ক্লাস</th><th>ফলাফল</th></tr></thead>
+<tbody>{% for obj, conflict in candidates %}<tr><td>{{ obj }}</td><td>{% if obj.subject_id %}{{ obj.get_subject_type_display }} · {{ obj.weekly_periods|default_if_none:"অনির্ধারিত" }}{% else %}{{ obj.capacity }} আসন{% endif %}</td><td>{% if conflict %}আগে থেকেই আছে{% else %}যোগ হবে{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% if allowed %}<form method="post">{% csrf_token %}<input type="hidden" name="fingerprint" value="{{ fingerprint }}">
+<input type="hidden" name="source" value="{{ form.source.value }}"><input type="hidden" name="target" value="{{ form.target.value }}">
+<label><input type="checkbox" name="confirm" value="yes" required>তালিকা যাচাই করেছি</label><div><button name="operation" value="apply">কপি করুন</button></div></form>{% endif %}
+</section>{% endif %}
+{% endblock %}

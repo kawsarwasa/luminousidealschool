@@ -14,7 +14,7 @@ ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "loca
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles",
-    "schools", "accounts",
+    "schools", "accounts", "academics", "curriculum", "hr", "staff", "students", "admissions",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

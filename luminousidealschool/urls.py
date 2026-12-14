@@ -1,3 +1,8 @@
+from admissions import views as admission_views
+from students import views as student_views
+from staff import views as staff_views
+from curriculum import views as curriculum_views
+from academics import mapping, views as academic_views
 from django.http import JsonResponse
 from django.urls import include, path
 from accounts import office as account_office, views as auth_views
@@ -10,6 +15,16 @@ def health(request):
     return JsonResponse({"status": "alive"})
 
 urlpatterns = [
+    path("office/admissions/", admission_views.desk, name="admissions"),
+    path("office/admissions/<uuid:pk>/new/", admission_views.apply, name="new_application"),
+    path("office/admissions/<uuid:pk>/", admission_views.detail, name="application"),
+    path("office/students/", student_views.directory, name="students"),
+    path("office/students/<uuid:pk>/", student_views.directory, name="student"),
+    path("office/people/<slug:page>/", staff_views.people, name="people"),
+    path("office/curriculum/<slug:page>/", curriculum_views.builder, name="builder"),
+    path("office/curriculum/<slug:kind>/<uuid:pk>/", curriculum_views.detail, name="version"),
+    path("office/academics/mapping/", mapping.mapping, name="annual_mapping"),
+    path("office/academics/<slug:page>/", academic_views.catalog, name="academic"),
     path("login/", auth_views.login, name="login"),
     path("account/claim/", auth_views.claim, name="claim"),
     path("account/forgot/", auth_views.forgot, name="forgot"),

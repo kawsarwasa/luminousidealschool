@@ -1,0 +1,22 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+{% if item %}
+<a href="{% url 'students' %}">শিক্ষার্থী তালিকা</a>
+<section class="sheet"><h2>{{ item }}</h2><p>{{ item.name_en }} · জন্ম {{ item.date_of_birth|date:"d-m-Y" }}</p>
+<p>বর্তমান ঠিকানা · {{ item.present_address }}</p>
+{% for link in contacts %}<p>অভিভাবক · {{ link.guardian.name }} · {{ link.guardian.phone }}</p>{% endfor %}
+{% for entry in placements %}<h3>{{ entry.class_section }} · রোল {{ entry.roll_no }}</h3>
+{% for sub in entry.current %}<p>{{ sub.class_subject.subject }} · {{ sub.class_subject.get_subject_type_display }}</p>{% endfor %}
+{% endfor %}</section>
+{% else %}
+{% if form %}<section class="sheet"><details {% if form.errors %}open{% endif %}><summary>নতুন শিক্ষার্থী নিবন্ধন</summary>
+<form method="post">{% include "backoffice/fields.html" %}<div><button>নিবন্ধন করুন</button></div></form></details></section>{% endif %}
+<section class="sheet data"><h2>তালিকা · {{ items.paginator.count }}</h2>
+<form method="get"><div class="fields"><input name="q" value="{{ query }}" aria-label="নাম বা কোড" placeholder="নাম বা কোড"><div><button>খুঁজুন</button></div></div></form>
+<table><thead><tr><th>কোড</th><th>বাংলা নাম</th><th>ইংরেজি নাম</th></tr></thead><tbody>
+{% for row in items %}<tr><td>{% if "M06:view_student_profile" in grants %}<a href="{% url 'student' row.pk %}">{{ row.student_code }}</a>{% else %}{{ row.student_code }}{% endif %}</td><td>{{ row.name_bn }}</td><td>{{ row.name_en }}</td></tr>
+{% empty %}<tr><td colspan="3">কোনো তথ্য পাওয়া যায়নি।</td></tr>{% endfor %}</tbody></table>
+{% if items.has_previous %}<a href="?p={{ items.previous_page_number }}&amp;q={{ query|urlencode }}">আগের পৃষ্ঠা</a>{% endif %}
+{% if items.has_next %}<a href="?p={{ items.next_page_number }}&amp;q={{ query|urlencode }}">পরের পৃষ্ঠা</a>{% endif %}
+</section>{% endif %}
+{% endblock %}

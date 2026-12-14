@@ -18,7 +18,7 @@ from .navigation import PAGES, menu
 @require_GET
 @operator
 def office(request):
-    return render(request, "backoffice/office.html", {"menu": menu(request)})
+    return render(request, "backoffice/office.html", {"menu": menu(request), "demo": getattr(settings, "DEMO_MODE", False)})
 
 
 def save_calendar(request, year, action, form):

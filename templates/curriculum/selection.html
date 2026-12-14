@@ -1,0 +1,6 @@
+<p class="muted">নির্বাচিত বিষয়ের পুরো অধ্যায় অথবা সেই অধ্যায়ের নির্দিষ্ট পাঠ বেছে নিন।</p>
+{% for link in choices %}<details open><summary>{{ link }}</summary>
+{% for c in link.chapters.all %}<div>
+<label><input type="checkbox" name="chapters" value="{{ c.pk }}" {% if c.pk in selected %}checked{% endif %}>{{ c.chapter_no }} · {{ c.title }} (পুরো অধ্যায়)</label>
+{% for topic in c.topics.all %}<label><input type="checkbox" name="topics" value="{{ topic.pk }}" {% if topic.pk in partial %}checked{% endif %}>{{ topic.title }}</label> {% endfor %}
+</div>{% endfor %}</details>{% empty %}<p>অনুমোদিত শিক্ষাক্রমের বিষয় নেই।</p>{% endfor %}

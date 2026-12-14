@@ -1,0 +1,38 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<a href="{% url 'builder' kind %}">তালিকায় ফিরুন</a>
+<section class="sheet">
+<h2>{{ item.status }} · সংশোধনী {{ item.revision }}</h2>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if kind == "curriculum" %}
+{% for link in links %}<details open><summary>{{ link.grade }} · {{ link.subject }}</summary>
+{% for chapter in link.chapters.all %}<p>{{ chapter.chapter_no }} · {{ chapter.title }}</p>
+<ul>{% for t in chapter.topics.all %}<li>{{ t.title }}</li>{% endfor %}</ul>
+{% empty %}<p>অধ্যায় নেই।</p>{% endfor %}</details>
+{% empty %}<p>এখনও বিষয় যোগ করা হয়নি।</p>{% endfor %}
+{% else %}
+<h2>{{ item.curriculum_subject }}</h2>
+<ul>{% for entry in item.full_chapters.all %}<li>{{ entry.chapter.title }} · সম্পূর্ণ</li>{% endfor %}
+{% for entry in item.partial_topics.all %}<li>{{ entry.topic.chapter.title }} · {{ entry.topic.title }}</li>{% endfor %}</ul>
+{% if item.status == "draft" and "M13:save_syllabus_draft" in grants %}
+<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ item.updated_at.isoformat }}">
+{% include "curriculum/selection.html" %}<div><button name="action" value="revise">নির্বাচন সংশোধন করুন</button></div></form>
+{% endif %}
+{% endif %}
+<form method="post">{% csrf_token %}
+<input type="hidden" name="revision" value="{{ item.updated_at.isoformat }}">
+<input type="hidden" name="fingerprint" value="{{ item.review_fingerprint|default:'' }}">
+{% if item.status == "draft" and "M13:submit_exact_version_for_review" in grants %}
+<div><button name="action" value="submit">পর্যালোচনার জন্য জমা দিন</button></div>
+{% elif item.status == "review" and can_review %}
+<label>মন্তব্য বা ফেরত দেওয়ার কারণ<textarea name="reason" maxlength="1000" rows="2"></textarea></label>
+<div class="actions">{% if can_approve %}<button name="action" value="approve">অনুমোদন করুন</button>{% endif %}
+{% if can_reject %}<button name="action" value="reject">ফেরত দিন</button>{% endif %}</div>
+{% elif item.status == "approved" %}
+{% if kind == "syllabus" and "M13:publish_approved_syllabus" in grants %}<div><button name="action" value="publish">প্রকাশ করুন</button></div>
+{% elif kind == "curriculum" and "M13:clone_curriculum_to_new_version" in grants %}<label>নতুন সংস্করণের নাম<input name="version" required maxlength="40"></label><div><button name="action" value="clone">খসড়া কপি তৈরি করুন</button></div>{% endif %}
+{% endif %}
+</form></section>
+<section class="sheet"><h2>পর্যালোচনার ইতিহাস</h2>
+{% for row in history %}<p>{{ row.reviewed_at|date:"d-m-Y H:i" }} · {{ row.decision }} · {{ row.reason|default:"" }}</p>{% empty %}কোনো সিদ্ধান্ত নেই।{% endfor %}</section>
+{% endblock %}

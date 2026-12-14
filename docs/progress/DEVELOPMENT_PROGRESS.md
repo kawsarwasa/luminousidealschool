@@ -1,6 +1,8 @@
 # Development Progress Tracker
 
-Updated 2026-12-13. Phase 00 / STEP 00.07 complete (R1 acceptance); Phase 00 logical requirements accepted; Phase 01 Foundation authorized. This tracks accepted specifications, not completed software.
+Latest development checkpoint, 2026-12-14 · [Academic structure, staff, student enrollment and manual admission](ACADEMICS_AND_ENROLLMENT.md). Phases 02–05 have partial implementation. The later requirements and production release are still open.
+
+Historical requirements snapshot, 2026-12-13. Phase 00 / STEP 00.07 complete (R1 acceptance); Phase 00 logical requirements accepted; Phase 01 Foundation authorized. This tracks accepted specifications, not completed software.
 
 - Accepted modules: 27/27 (100%).
 - Remaining module requirements: 0/27; all implementation and technical gates remain pending.

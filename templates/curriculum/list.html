@@ -1,0 +1,22 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<nav class="tabs">{% for k, title in tabs %}<a href="{% url 'builder' k %}" {% if page == k %}aria-current="page"{% endif %}>{{ title }}</a>{% endfor %}</nav>
+{% if form %}
+<section class="sheet">
+<h2>খসড়ায় যোগ করুন</h2>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+<div class="fields">{% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}</div>
+{% if page == 'syllabus' %}{% include "curriculum/selection.html" %}{% endif %}
+<div><button>সংরক্ষণ করুন</button></div></form></section>
+{% endif %}
+<section class="sheet data">
+<h2>সংস্করণ</h2>
+<table><thead><tr><th>নাম</th><th>অবস্থা</th><th>সংশোধনী</th></tr></thead><tbody>
+{% for d in docs %}<tr><td>
+{% if "M13:read_version_history" in request.grants %}
+<a href="{% url 'version' kind d.pk %}">{{ d }}</a>
+{% else %}{{ d }}{% endif %}
+</td><td>{{ d.status }}</td><td>{{ d.revision }}</td></tr>
+{% empty %}<tr><td colspan="3">কোনো সংস্করণ নেই।</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

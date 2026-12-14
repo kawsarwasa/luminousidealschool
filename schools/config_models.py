@@ -33,6 +33,9 @@ class AcademicYear(SchoolScopedModel):
 
 
 class Medium(SchoolScopedModel):
+    def __str__(self):
+        return self.name
+
     name = models.CharField(max_length=80)
     code = models.CharField(max_length=20, choices=MEDIUMS)
     is_enabled = models.BooleanField(default=True)
@@ -125,3 +128,48 @@ class DocumentTemplate(SchoolScopedModel):
             models.CheckConstraint(condition=Q(is_default=False) | Q(status="active"), name="only_active_default"),
             models.CheckConstraint(condition=Q(version__gte=1), name="template_positive_version"),
         ]
+
+
+class PeriodSetting(SchoolScopedModel):
+    academic_year = models.ForeignKey(AcademicYear, verbose_name="শিক্ষাবর্ষ", on_delete=models.PROTECT)
+    shift = models.ForeignKey("academics.Shift", verbose_name="শিফট", null=True, blank=True, on_delete=models.PROTECT)
+    period_count = models.PositiveSmallIntegerField("ক্লাসের সংখ্যা")
+    duration_minutes = models.PositiveSmallIntegerField("প্রতি ক্লাসের সময় (মিনিট)")
+    start_time = models.TimeField("প্রথম ক্লাস")
+    break_after = models.PositiveSmallIntegerField("কত ক্লাস পর বিরতি", blank=True, null=True)
+    break_duration = models.PositiveSmallIntegerField("বিরতি (মিনিট)", blank=True, null=True)
+
+    class Meta:
+        db_table = "period_settings"
+        constraints = [
+            models.UniqueConstraint(fields=["academic_year", "shift"], name="period_per_shift", nulls_distinct=False),
+            models.CheckConstraint(condition=Q(period_count__gt=0, duration_minutes__gt=0), name="period_positive"),
+            models.CheckConstraint(condition=Q(break_after=None, break_duration=None) |
+                Q(break_after__isnull=False, break_duration__isnull=False, break_after__gt=0,
+                  break_after__lt=F("period_count"), break_duration__gt=0), name="break_in_schedule"),
+        ]
+
+    def periods(self):
+        from datetime import datetime, timedelta, date
+        start = datetime.combine(date.min, self.start_time)
+        for i in range(1, self.period_count + 1):
+            end = start + timedelta(minutes=self.duration_minutes)
+            yield i, start, end
+            start = end + timedelta(minutes=self.break_duration if self.break_after == i else 0)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if not self.academic_year_id or self.academic_year.school_id != self.school_id:
+            raise ValidationError("নিজের স্কুলের শিক্ষাবর্ষ নির্বাচন করুন।")
+        if self.shift_id and (self.shift.school_id != self.school_id or not self.shift.is_active):
+            raise ValidationError("শিফটটি ব্যবহার করা যাবে না।")
+        if not (self.period_count and self.duration_minutes and self.start_time):
+            raise ValidationError("সময় ও ক্লাস সংখ্যা সঠিকভাবে লিখুন।")
+        minutes = self.period_count * self.duration_minutes + (self.break_duration or 0)
+        total = self.start_time.hour * 60 + self.start_time.minute + minutes
+        if total >= 1440:
+            raise ValidationError("ক্লাস মধ্যরাত পর্যন্ত চলতে পারে না।")
+        if self.shift_id:
+            end = self.shift.end_time
+            if self.start_time < self.shift.start_time or (total, self.start_time.second) > (end.hour*60+end.minute, end.second):
+                raise ValidationError("সব ক্লাস শিফটের মধ্যেই শেষ হতে হবে।")

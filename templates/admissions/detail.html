@@ -1,0 +1,23 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<a href="{% url 'admissions' %}">ভর্তি তালিকা</a>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<section class="sheet">
+{% if form %}<form method="post">{% include "backoffice/fields.html" %}<div><button>খসড়া সংরক্ষণ করুন</button></div></form>
+{% else %}<h2>{{ app.profile.name_bn }} · {{ status }}</h2>
+<p>{{ app.profile.name_en }} · {{ app.profile.dob|date:"d-m-Y" }} · {{ app.profile.gender }}</p>
+<p>জন্মনিবন্ধন · {{ app.profile.birth_registration_no|default:"—" }}</p>
+<p>বর্তমান ঠিকানা · {{ app.profile.present_address }}</p>
+<p>অভিভাবক · {{ contact.name }} · {{ contact.relationship }} · {{ contact.phone }}</p>
+<p>{{ plan.class_section }} · {{ plan.optional_class_subject|default:"ঐচ্ছিক বিষয় নেই" }}</p>
+<p>ভর্তির তারিখ · {{ plan.admission_date|date:"d-m-Y" }} · প্রস্তাবিত রোল · {{ plan.proposed_roll|default:"স্বয়ংক্রিয়" }}</p>
+{% if app.status == "confirmed" and "M10:view_confirmed_admission" in grants %}<p>শিক্ষার্থী · {{ app.confirmation.confirmation_snapshot.code }} · রোল {{ app.confirmation.confirmation_snapshot.roll }}</p>{% endif %}
+{% if actions %}<form method="post">{% csrf_token %}
+<input type="hidden" name="operation" value="{{ operation }}"><input type="hidden" name="revision" value="{{ app.revision }}"><input type="hidden" name="fingerprint" value="{{ plan.fingerprint }}">
+{% if can_replan %}<label>সংশোধিত রোল (শুধু নতুন সংস্করণের জন্য, খালি রাখলে স্বয়ংক্রিয়)<input type="number" min="1" max="2147483647" name="roll" value="{{ plan.proposed_roll|default_if_none:'' }}"></label>{% endif %}
+{% if app.status == "approved" %}<label>ফেরত দেওয়ার কারণ (শুধু ফেরতের জন্য)<textarea maxlength="1000" name="reason"></textarea></label>{% endif %}
+{% if app.status == "under_review" or app.status == "verified" %}<label>যাচাইয়ের প্রমাণের রেফারেন্স অথবা সিদ্ধান্তের কারণ<textarea name="reason" maxlength="1000" required></textarea></label>{% endif %}
+<div>{% for key, label in actions %}<button name="action" value="{{ key }}">{{ label }}</button> {% endfor %}</div></form>{% endif %}
+{% if "M10:view_decision_history" in grants %}{% for decision in app.decisions.all %}<p>{{ decision.decided_at }} · {{ decision.remarks }}</p>{% endfor %}{% endif %}
+{% endif %}</section>
+{% endblock %}

@@ -26,5 +26,20 @@ PAGES = {
 
 
 def menu(request):
-    return [{"title": title, "detail": detail, "url": reverse("settings_page", args=[key])}
+    sections = []
+    if "M10:view_admission_overview" in request.grants:
+        sections.append(dict(title="ভর্তি", detail="আবেদন, যাচাই, আসন ও চূড়ান্ত ভর্তি", url=reverse("admissions")))
+    if "M06:view_search_students" in request.grants:
+        sections.append(dict(title="শিক্ষার্থী", detail="নিবন্ধন, অভিভাবক, রোল ও বিষয়", url=reverse("students")))
+    if "M12:academic_structure_report" in request.grants:
+        sections.append(dict(title="একাডেমিক কাঠামো", detail="শ্রেণি, শাখা, শিফট, কক্ষ ও বিষয়",
+                             url=reverse("academic", args=["classes"])))
+    if "M13:curriculum_hierarchy_report" in request.grants:
+        sections.append(dict(title="শিক্ষাক্রম ও সিলেবাস", detail="বিষয়, অধ্যায়, পাঠ ও অনুমোদন",
+                             url=reverse("builder", args=["curriculum"])))
+    from staff.views import PAGES as people_pages
+    first = next((key for key, row in people_pages.items() if row[2] in request.grants), None)
+    if first:
+        sections.append(dict(title="শিক্ষক ও কর্মচারী", detail="মানবসম্পদ, নিয়োগ, দায়িত্ব ও ছুটি", url=reverse("people", args=[first])))
+    return sections + [{"title": title, "detail": detail, "url": reverse("settings_page", args=[key])}
             for key, (title, detail, grant) in PAGES.items() if "M04:" + grant in request.grants] + access_navigation(request)
