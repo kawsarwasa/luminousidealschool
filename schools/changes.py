@@ -93,3 +93,27 @@ class OutboxEvent(SchoolScopedModel):
 
     class Meta:
         db_table = "event_outbox"
+        constraints = [models.UniqueConstraint(fields=["school", "id"], name="event_tenant_id")]
+
+
+class EventDelivery(SchoolScopedModel):
+    event = models.ForeignKey(OutboxEvent, on_delete=models.PROTECT)
+    consumer_code = models.CharField(max_length=100)
+    status = models.CharField(max_length=20, default="pending")
+    attempt_count = models.PositiveIntegerField(default=0)
+    next_retry_at = models.DateTimeField(null=True)
+    lease_token = models.UUIDField(null=True)
+    lease_until = models.DateTimeField(null=True)
+    processed_at = models.DateTimeField(null=True)
+    last_error_code = models.CharField(max_length=100, null=True)
+
+    class Meta:
+        db_table = "event_deliveries"
+        constraints = [
+            models.UniqueConstraint(fields=["event", "consumer_code"], name="one_event_delivery"),
+            models.CheckConstraint(condition=Q(status__in=["pending", "processing", "retry", "processed", "failed"]),
+                                   name="delivery_state"),
+            models.CheckConstraint(condition=Q(status="processing", lease_token__isnull=False, lease_until__isnull=False)
+                | (~Q(status="processing") & Q(lease_token=None, lease_until=None)), name="delivery_has_lease"),
+        ]
+        indexes = [models.Index(fields=["school", "consumer_code", "status", "next_retry_at"], name="outbox_ready")]

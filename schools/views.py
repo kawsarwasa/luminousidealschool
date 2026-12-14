@@ -3,7 +3,6 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
 from django.views.decorators.http import require_GET, require_http_methods
 
 from accounts.access import operator, require
@@ -13,20 +12,7 @@ from .config_forms import HolidayForm, LocalizationForm, MediumForm, ProfileForm
 from .models import (AcademicYear, ChangeRequest, DocumentTemplate, Holiday, Medium, School, SchoolSettings,
                      TemplateFamily, WorkingDay)
 
-PAGES = {
-    "profile": ("বিদ্যালয়ের পরিচিতি", "নাম, ঠিকানা, বোর্ড ও যোগাযোগ", "view_school_profile"),
-    "years": ("শিক্ষাবর্ষ", "সময়সীমা ও চলতি শিক্ষাবর্ষ", "view_academic_years"),
-    "medium": ("শিক্ষার মাধ্যম", "ভার্সন ও প্রধান মাধ্যম", "manage_academic_mediums"),
-    "calendar": ("শিক্ষাপঞ্জি", "কর্মদিবস ও ছুটি", "view_academic_calendar"),
-    "locale": ("ভাষা ও সময়", "ভাষা, তারিখ ও সময়ের বিন্যাস", "manage_localization_settings"),
-    "templates": ("নথির টেমপ্লেট", "খসড়া ও নমুনা", "create_template_draft"),
-    "changes": ("পরিবর্তনের ইতিহাস", "প্রস্তাব, সিদ্ধান্ত ও কার্যকর সংস্করণ", "read_configuration_history"),
-}
-
-
-def menu(request):
-    return [{"title": title, "detail": detail, "url": reverse("settings_page", args=[key])}
-            for key, (title, detail, grant) in PAGES.items() if "M04:" + grant in request.grants]
+from .navigation import PAGES, menu
 
 
 @require_GET
@@ -64,6 +50,8 @@ def save_page(request, page, ctx):
     school, action = request.school, request.POST.get("action")
     form = ctx.get("holiday_form" if action == "holiday" else "form")
     flow.check_base(request)
+    if page == "calendar" and ("year" not in ctx or action not in ("week", "holiday", "cancel")):
+        raise PermissionDenied
     if (page, action) not in (("years", "activate"), ("calendar", "cancel")):
         if form is None or not form.is_valid():
             return False

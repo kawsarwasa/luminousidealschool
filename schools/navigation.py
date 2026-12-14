@@ -1,0 +1,30 @@
+from django.urls import reverse
+
+ACCOUNT_PAGES = {
+    "roles": ("রোল ব্যবস্থাপনা", "view_search_roles"),
+    "users": ("ব্যবহারকারী", "view_search_users"),
+    "permissions": ("পারমিশন তালিকা", "view_module_action_registry"),
+    "logins": ("লগইনের ইতিহাস", "view_login_history"),
+    "sessions": ("চলমান সেশন", "read_authorized_sessions"),
+}
+
+
+def access_navigation(request):
+    return [dict(title=title, detail="অ্যাকাউন্ট ও অনুমতি", url=reverse("accounts_page", args=[key]))
+            for key, (title, grant) in ACCOUNT_PAGES.items() if "M05:" + grant in request.grants]
+
+
+PAGES = {
+    "profile": ("বিদ্যালয়ের পরিচিতি", "নাম, ঠিকানা, বোর্ড ও যোগাযোগ", "view_school_profile"),
+    "years": ("শিক্ষাবর্ষ", "সময়সীমা ও চলতি শিক্ষাবর্ষ", "view_academic_years"),
+    "medium": ("শিক্ষার মাধ্যম", "ভার্সন ও প্রধান মাধ্যম", "manage_academic_mediums"),
+    "calendar": ("শিক্ষাপঞ্জি", "কর্মদিবস ও ছুটি", "view_academic_calendar"),
+    "locale": ("ভাষা ও সময়", "ভাষা, তারিখ ও সময়ের বিন্যাস", "manage_localization_settings"),
+    "templates": ("নথির টেমপ্লেট", "খসড়া ও নমুনা", "create_template_draft"),
+    "changes": ("পরিবর্তনের ইতিহাস", "প্রস্তাব, সিদ্ধান্ত ও কার্যকর সংস্করণ", "read_configuration_history"),
+}
+
+
+def menu(request):
+    return [{"title": title, "detail": detail, "url": reverse("settings_page", args=[key])}
+            for key, (title, detail, grant) in PAGES.items() if "M04:" + grant in request.grants] + access_navigation(request)

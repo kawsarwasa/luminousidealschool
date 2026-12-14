@@ -41,5 +41,5 @@ class School(TimestampedModel):
         return self.name_bn
 
 
-from .changes import ChangeAction, ChangeRequest, ConfigurationVersion, OutboxEvent
+from .changes import ChangeAction, ChangeRequest, ConfigurationVersion, EventDelivery, OutboxEvent
 from .config_models import AcademicYear, DocumentTemplate, Holiday, Medium, SchoolSettings, TemplateFamily, WorkingDay

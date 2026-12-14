@@ -60,6 +60,8 @@ def operator(view):
     @never_cache
     @transaction.atomic
     def wrapped(request, *args, **kwargs):
+        if request.session.get("operator") is not True:
+            raise PermissionDenied
         policy = lock_policy()
         now = timezone.now()
         session = UserSession.objects.select_for_update(of=("self",)).filter(

@@ -133,3 +133,74 @@ class LoginTests(OperatorFixture, TestCase):
         self.assertTrue(CriticalEvent.objects.filter(action="reset").exists())
         with self.assertRaises(PermissionDenied):
             redeem(purpose="reset", token=tokens[1], password=password)
+
+
+@override_settings(DEFAULT_FROM_EMAIL="school@example.invalid", EMAIL_HOST="mail.invalid",
+                   EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class RecoveryDeliveryTests(OperatorFixture, TestCase):
+    def test_generic_replies_lease_and_retry(self):
+        from django.core import mail
+        from schools.models import EventDelivery
+        from accounts.reset_delivery import dispatch_one
+        self.user.email = "fixture@example.invalid"
+        self.user.email_verified_at = timezone.now()
+        self.user.save()
+        for username in ("unknown", self.user.username, self.user.username):
+            response = self.client.post("/account/forgot/", {"username": username})
+            self.assertContains(response, "যাচাইকৃত ইমেইলে কোড পাঠানো হবে")
+        self.assertEqual(EventDelivery.objects.count(), 1)
+        with patch("accounts.reset_delivery.deliver", side_effect=RuntimeError("private")) as failing:
+            self.assertTrue(dispatch_one())
+            previous = failing.call_args.args[2]
+        task = EventDelivery.objects.get()
+        self.assertEqual((task.status, task.last_error_code), ("retry", "transport_failure"))
+        self.assertFalse(dispatch_one())
+        with patch("accounts.reset_delivery.timezone.now", return_value=task.next_retry_at + timedelta(seconds=1)):
+            self.assertTrue(dispatch_one())
+        self.assertFalse(dispatch_one())
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn(previous, mail.outbox[0].body)
+        redeem(purpose="reset", token=previous, password="independent new test phrase")
+        self.assertEqual(EventDelivery.objects.get().status, "processed")
+
+
+class DirectoryTests(OperatorFixture, TestCase):
+    actions = ["M05:" + grant for grant in (
+        "view_search_roles create_role edit_role remove_role view_search_users view_module_action_registry "
+        "read_authorized_sessions view_login_history revoke_authorized_session").split()]
+
+    def setUp(self):
+        super().setUp()
+        self.sign_in()
+
+    def test_list_pagination_redaction_and_default_deny_role(self):
+        for page in ("roles", "users", "permissions", "sessions", "logins"):
+            result = self.client.get(f"/office/access/{page}/")
+            self.assertEqual(result.status_code, 200)
+            for secret in (UserSession.objects.get().session_key_hash, self.user.password,
+                           self.client.session.session_key, MfaCredential.objects.get().credential_reference):
+                self.assertNotContains(result, secret)
+        url = "/office/access/roles/"
+        self.assertEqual(self.client.post(url, {"action": "save", "name": "New"}).status_code, 302)
+        role = Role.objects.get(name="New")
+        self.assertFalse(role.rolepermission_set.exists())
+        previous = role.updated_at.isoformat()
+        link = url + "?role=" + str(role.pk)
+        self.assertEqual(self.client.post(link, {"action": "save", "name": "Other", "revision": previous}).status_code, 302)
+        self.assertEqual(self.client.post(link, {"action": "save", "name": "Stale", "revision": previous}).status_code, 200)
+        role.refresh_from_db()
+        self.assertEqual(role.name, "Other")
+        self.assertEqual(self.client.post(link, {"action": "retire", "confirm": "yes", "reason": "fixture",
+                                                 "revision": role.updated_at.isoformat()}).status_code, 302)
+        role.refresh_from_db()
+        self.assertIsNotNone(role.retired_at)
+
+    def test_used_role_and_other_school_protected(self):
+        url = "/office/access/roles/?role="
+        other = Role.objects.create(school=self.other, name="Hidden")
+        self.assertEqual(self.client.get(url+str(other.pk)).status_code, 404)
+        self.client.post(url + str(self.role.pk), {"action": "retire", "confirm": "yes", "reason": "fixture",
+                                                   "revision": self.role.updated_at.isoformat()})
+        self.role.refresh_from_db()
+        self.assertIsNone(self.role.retired_at)
+        self.assertEqual(self.client.get("/office/").status_code, 200)

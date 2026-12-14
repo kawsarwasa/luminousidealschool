@@ -1,7 +1,6 @@
 """Load a deployment-pinned, independently reviewed list. No fallback to proposals."""
 import hashlib
 import json
-from functools import lru_cache
 from pathlib import Path
 
 from django.conf import settings
@@ -19,7 +18,6 @@ def source_digest(directory):
     return digest.hexdigest()
 
 
-@lru_cache(maxsize=4)
 def load_decisions(path, fingerprint, school_id):
     raw = Path(path).read_bytes()
     if not fingerprint or hashlib.sha256(raw).hexdigest() != fingerprint:

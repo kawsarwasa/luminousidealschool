@@ -51,3 +51,22 @@ def claim(request):
 def logout(request):
     operator_login.end(request)
     return redirect("login")
+
+
+@never_cache
+@sensitive_post_parameters()
+@require_http_methods(["GET", "POST"])
+def forgot(request):
+    from .delivery import verify_channel
+    from .reset_delivery import request_reset
+
+    sent = request.method == "POST"
+    if sent:
+        try:
+            verify_channel()
+            username = request.POST.get("username", "")
+            if 0 < len(username) <= 150:
+                request_reset(username, request.META.get("REMOTE_ADDR"))
+        except (ImproperlyConfigured, PermissionDenied, ValueError):
+            pass
+    return render(request, "accounts/login.html", {"forgot": True, "sent": sent})
