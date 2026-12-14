@@ -1,3 +1,4 @@
+from curriculum import views as curriculum_views
 from academics import mapping, views as academic_views
 from django.http import JsonResponse
 from django.urls import include, path
@@ -11,6 +12,8 @@ def health(request):
     return JsonResponse({"status": "alive"})
 
 urlpatterns = [
+    path("office/curriculum/<slug:page>/", curriculum_views.builder, name="builder"),
+    path("office/curriculum/<slug:kind>/<uuid:pk>/", curriculum_views.detail, name="version"),
     path("office/academics/mapping/", mapping.mapping, name="annual_mapping"),
     path("office/academics/<slug:page>/", academic_views.catalog, name="academic"),
     path("login/", auth_views.login, name="login"),

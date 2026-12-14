@@ -30,5 +30,8 @@ def menu(request):
     if "M12:academic_structure_report" in request.grants:
         sections.append(dict(title="একাডেমিক কাঠামো", detail="শ্রেণি, শাখা, শিফট, কক্ষ ও বিষয়",
                              url=reverse("academic", args=["classes"])))
+    if "M13:curriculum_hierarchy_report" in request.grants:
+        sections.append(dict(title="শিক্ষাক্রম ও সিলেবাস", detail="বিষয়, অধ্যায়, পাঠ ও অনুমোদন",
+                             url=reverse("builder", args=["curriculum"])))
     return sections + [{"title": title, "detail": detail, "url": reverse("settings_page", args=[key])}
             for key, (title, detail, grant) in PAGES.items() if "M04:" + grant in request.grants] + access_navigation(request)

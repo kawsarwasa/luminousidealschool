@@ -13,6 +13,7 @@
 <h1>{{ title|default:"স্কুল অফিস" }}</h1>
 {% for message in messages %}<p class="success" role="status">{{ message }}</p>{% endfor %}
 {% block panel %}
+  {% if demo %}<p class="success">ডেমো স্কুল · শুধুই নমুনা তথ্য ব্যবহার করুন। সার্ভার বন্ধ হলে এই ডেটাবেস মুছে যাবে।</p>{% endif %}
   <div class="cards">
     {% for item in menu %}
       <section class="sheet"><h2><a href="{{ item.url }}">{{ item.title }}</a></h2><p class="muted">{{ item.detail }}</p></section>
