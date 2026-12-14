@@ -1,0 +1,56 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if form or role %}
+<section class="sheet">
+  {% if form %}
+    <h2>{% if role %}রোলের তথ্য সম্পাদনা{% else %}নতুন রোল{% endif %}</h2>
+    <p class="muted">নতুন রোলে কোনো অনুমতি থাকে না। নাম বদলালেও অনুমতি বদলাবে না।</p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ role.updated_at.isoformat }}">
+      <div class="fields">{{ form.as_div }}</div>
+      <div><button name="action" value="save">সংরক্ষণ করুন</button></div>
+    </form>
+  {% endif %}
+  {% if role and "M05:remove_role" in grants %}
+    <details><summary>অব্যবহৃত রোল বন্ধ করুন</summary>
+    <form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ role.updated_at.isoformat }}">
+      <label>কারণ<input name="reason" maxlength="1000" required></label>
+      <label><input name="confirm" type="checkbox" value="yes" required>সিদ্ধান্ত নিশ্চিত করছি</label>
+      <button name="action" value="retire">রোল বন্ধ করুন</button>
+    </form></details>
+  {% endif %}
+  {% if role %}<a href="?">তালিকায় ফিরুন</a>{% endif %}
+</section>
+{% endif %}
+<section class="sheet data">
+  <form method="get"><div class="fields"><input type="search" name="q" maxlength="150" value="{{ query }}" aria-label="অনুসন্ধান"><div><button>খুঁজুন</button></div></div></form>
+  {% if page == "logins" %}<p class="muted">গত ৩০ দিনের তথ্য</p>{% endif %}
+  <table><thead><tr>
+  {% if page == "roles" %}<th>রোল</th><th>বিবরণ</th>
+  {% elif page == "users" %}<th>নাম</th><th>ধরন</th><th>অবস্থা</th>
+  {% elif page == "permissions" %}<th>মডিউল</th><th>কাজ</th><th>পরিসর</th>
+  {% elif page == "logins" %}<th>নাম</th><th>সময়</th><th>ধাপ</th><th>ফলাফল</th>
+  {% else %}<th>নাম</th><th>সর্বশেষ ব্যবহার</th><th>করণীয়</th>{% endif %}
+  </tr></thead><tbody>
+  {% for row in items %}<tr>
+    {% if page == "roles" %}<td><a href="?role={{ row.pk }}">{{ row.name }}</a></td><td>{{ row.description|default:"—" }}</td>
+    {% elif page == "users" %}<td>{{ row.username }}</td><td>{{ row.get_user_type_display }}</td><td>{{ row.is_active|yesno:"সক্রিয়,নিষ্ক্রিয়" }}</td>
+    {% elif page == "permissions" %}<td>{{ row.module_code }}</td><td>{{ row.action_code }}</td><td>{{ row.get_scope_kind_display }}</td>
+    {% elif page == "logins" %}<td>{{ row.user.username|default:"—" }}</td><td>{{ row.occurred_at|date:"d-m-Y H:i" }}</td><td>{{ row.event_type }}</td><td>{{ row.outcome }}</td>
+    {% else %}<td>{{ row.user.username }}</td><td>{{ row.last_activity_at|date:"d-m-Y H:i" }}</td><td>
+      {% if "M05:revoke_authorized_session" in grants and row.user_id != request.user.pk %}
+        <details><summary>সেশন বন্ধ করুন</summary>
+        <form method="post">{% csrf_token %}<input type="hidden" name="target" value="{{ row.pk }}">
+          <label>কারণ<input name="reason" maxlength="1000" required></label><label><input type="checkbox" name="confirm" required value="yes">নিশ্চিত করছি</label>
+          <button>বন্ধ করুন</button>
+        </form></details>
+      {% else %}—{% endif %}
+    </td>{% endif %}
+  </tr>{% empty %}<tr><td colspan="4">কোনো তথ্য পাওয়া যায়নি।</td></tr>{% endfor %}
+  </tbody></table>
+  <div class="actions">
+    {% if items.has_previous %}<a href="?p={{ items.previous_page_number }}&amp;q={{ query|urlencode }}">আগের পৃষ্ঠা</a>{% endif %}
+    {% if items.has_next %}<a href="?p={{ items.next_page_number }}&amp;q={{ query|urlencode }}">পরের পৃষ্ঠা</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

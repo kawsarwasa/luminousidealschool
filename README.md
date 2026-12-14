@@ -15,7 +15,7 @@ python manage.py test tests
 python manage.py runserver
 ```
 
-The Bengali homepage is at `/` and the English version at `/en/`. Both show publication empty states. `/health/` reports process liveness. Protected reference files stay at the repository root. Backoffice pages inherit `templates/backoffice/base.html` and require their owning module's authorization before routing. Authentication is currently disabled.
+The Bengali homepage is at `/` and the English version at `/en/`. Both show publication empty states. `/health/` reports process liveness. Protected reference files stay at the repository root. Backoffice pages inherit `templates/backoffice/base.html` and require their owning module's authorization before routing. The operator sign-in at `/login/` uses its own reviewed, school-scoped MFA and session checks. Generic Django authentication remains disabled. The office at `/office/` requires explicit provisioned access. See the [Phase 02 deployment guide](docs/progress/PHASE_02_OPERATORS.md).
 
 ## Foundation verification
 

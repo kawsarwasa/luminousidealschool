@@ -1,0 +1,31 @@
+{% extends "backoffice/office.html" %}
+{% block panel %}
+<section class="sheet data">
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  <h2>{{ change.status }} · সংশোধনী {{ change.revision_number }}</h2>
+  <table><thead><tr><th>তথ্য</th><th>বর্তমান</th><th>প্রস্তাব</th></tr></thead><tbody>
+  {% for label, old, new in rows %}<tr><td>{{ label }}</td><td>{{ old|default_if_none:"—" }}</td><td>{{ new|default_if_none:"—" }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% if change.status == "returned" and change.submitted_by_id == request.user.pk and change.category != "year" %}
+    <a href="{% url 'settings_page' change.category %}?revise={{ change.pk }}">সংশোধন করুন</a>
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="fingerprint" value="{{ change.payload_hash }}">
+    {% if change.status == "draft" and "M04:submit_configuration" in grants %}
+      <div><button name="action" value="submit">পর্যালোচনার জন্য জমা দিন</button></div>
+    {% elif change.status == "pending_review" and "M04:review_configuration" in grants %}
+      <label>মন্তব্য (ফেরত দিলে আবশ্যক)<textarea name="remarks" maxlength="1000" rows="2"></textarea></label>
+      {% if "M04:approve_configuration" in grants and request.user.pk != change.submitted_by_id %}
+        <label><input type="checkbox" name="confirm" value="yes">প্রস্তাব যাচাই করেছি</label>
+        <div><button name="action" value="approve">অনুমোদন করুন</button></div>
+      {% endif %}
+      <div><button name="action" value="return">ফেরত দিন</button></div>
+    {% elif change.status == "approved" and "M04:apply_configuration" in grants %}
+      <label><input type="checkbox" name="confirm" value="yes" required>কার্যকর করার সিদ্ধান্ত নিশ্চিত করছি</label>
+      <div><button name="action" value="apply">কার্যকর করুন</button></div>
+    {% endif %}
+  </form>
+</section>
+<section class="sheet"><h2>সিদ্ধান্তের ইতিহাস</h2>
+{% for step in history %}<p>{{ step.action_at|date:"d-m-Y H:i" }} · {{ step.action }} · {{ step.remarks }}</p>{% endfor %}</section>
+{% endblock %}

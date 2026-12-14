@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>অ্যাকাউন্ট • Luminous Ideal School</title>
+  <link rel="stylesheet" href="{% static 'admin/office.css' %}">
+</head>
+<body class="entry">
+  <main class="sheet">
+    <a href="{% url 'website:home' %}" class="crest"><img src="{% static 'school-logo.svg' %}" alt=""> Luminous Ideal School</a>
+    <h1>{% if forgot %}পাসওয়ার্ড পুনরুদ্ধার{% elif claim %}পাসওয়ার্ড সেট করুন{% elif verify %}দুই ধাপে যাচাই{% else %}স্কুল অফিসে লগইন{% endif %}</h1>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    {% if sent %}
+    <p role="status">অ্যাকাউন্টটি উপযুক্ত হলে যাচাইকৃত ইমেইলে কোড পাঠানো হবে।</p>
+    <a href="{% url 'claim' %}">কোড ব্যবহার করুন</a>
+    {% else %}
+    <form method="post">
+      {% csrf_token %}
+      {% if forgot %}
+        <label>ইউজারনেম<input name="username" maxlength="150" required autocomplete="username"></label>
+      {% elif claim %}
+        <label>কাজ<select name="purpose"><option value="activate">অ্যাকাউন্ট চালু</option><option value="reset">পাসওয়ার্ড পরিবর্তন</option></select></label>
+        <label>প্রাপ্ত কোড<input type="password" name="token" required autocomplete="off"></label>
+        <label>নতুন পাসওয়ার্ড (১৫–১২৮ অক্ষর)<input type="password" name="password" autocomplete="new-password" required></label>
+        <label>আবার লিখুন<input type="password" name="confirm" autocomplete="new-password" required></label>
+      {% elif verify %}
+        {% if setup_key %}
+          <p>অথেন্টিকেটর অ্যাপে এই গোপন কী একবার যোগ করুন। কাউকে দেবেন না।</p>
+          <code>{{ setup_key }}</code>
+        {% endif %}
+        <input type="hidden" name="stage" value="verify">
+        <label>অ্যাপের ছয় সংখ্যার কোড<input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+      {% else %}
+        <label>ইউজারনেম<input name="username" maxlength="150" required autocomplete="username"></label>
+        <label>পাসওয়ার্ড<input type="password" name="password" required autocomplete="current-password"></label>
+      {% endif %}
+      <button type="submit">{% if claim %}সংরক্ষণ করুন{% elif verify %}যাচাই করুন{% else %}পরবর্তী ধাপ{% endif %}</button>
+    </form>
+    {% endif %}
+    {% if claim or verify or forgot %}<a href="{% url 'login' %}">লগইনে ফিরুন</a>{% else %}<a href="{% url 'claim' %}">অ্যাকাউন্ট চালু বা রিসেট কোড ব্যবহার করুন</a><br>
+    <a href="{% url 'forgot' %}">পাসওয়ার্ড ভুলে গেছেন?</a>{% endif %}
+  </main>
+</body>
+</html>

@@ -215,3 +215,20 @@ Designated school reviewer handoff (G06-02). Reconciled 839 actions, 733 grantab
 Implementation commit `7b112de71ee1b5ddce0dce1b502af9d30d5453cc` passed [PostgreSQL CI run 49110287156](https://github.com/kawsarwasa/luminousidealschool/actions/runs/49110287156) in PR #5. PostgreSQL 16.16 applied the migrations; no drift; all 34 automated tests passed, including all four PostgreSQL-only cases. Chromium desktop/mobile and both PDF renderer checks passed. On the reviewed tree, index.html, dashboard.html and all four original assets match their pre-implementation Git blob IDs.
 
 Next decision: independent reviewer to return the reviewed registry revision and action/scope/MFA/approval decisions under G06-02. No roles or permissions were seeded by the implementation. Next user-facing outcome: enroll an authorized operator, establish an eligible session, and open the permitted school configuration screens. MFA enrollment and verified recovery, session lifecycle and grant-specific enforcement are still incomplete. M01/M03 have base layouts; the 27 functional modules, school UAT and production release are not accepted.
+
+## 2026-12-14 — Phase 02 implementation checkpoint, PR #6
+
+The previous status about absent operator routes is superseded for this checkpoint. School-scoped operator access now has a two-step HTTP sign-in, first authenticator setup, private invitations, verified password recovery, session revalidation and logout. Generic authentication remains disabled. G06-02 remains a deployment dependency. The user reports that independent review has finished. Its actual decision record and approved provisioning inputs have not been supplied to this implementation. No production grants have been seeded.
+
+| Step | Implemented and exercised | Still open |
+|---|---|---|
+| 02.01 | Profile edit, draft, return and revision, independent approval, apply, version, immutable history and transactional outbox | Approved private media, logo, seal and publication integration |
+| 02.02 | Password verification, first TOTP enrollment, login, logout, protected office, activation, email reset queue, idle/absolute session controls | Real delivery, verified administrative recovery, all identity types and in-session step-up |
+| 02.03 | Review matching, initial explicit roles, operator directories, empty role creation, rename and unused-role retirement | Review evidence, ongoing delegation, assignment changes and last-admin decisions |
+| 02.04 | Current complete school grant paths, same-school references and object checks for implemented screens | M12 class/subject references, M07 assignment and linked owner scopes |
+| 02.05 | Draft academic year, activation with active-year handover, medium enable/default | Overlap dependency review, archive and operational medium disable |
+| 02.06 | Seven weekday states, draft-year calendar, holiday creation/cancellation, inclusive deduplicated totals | School holiday codes, publish conflicts and calendar edits for operational years |
+| 02.07 | Language, date and time settings, versioned direct save | Shared consumption across future screens |
+| 02.08 | Template families, draft creation with authorized size mapping and escaped sample preview | Official format registry, signatories, issued snapshots and full version lifecycle |
+
+Verification on an isolated PostgreSQL 16.2 instance with Django 5.2.20 and Python 3.12 included forward migrations, reversal of the new migrations on an empty development database, reapplication, no model drift and 54 passing tests. GitHub runs the pinned Python 3.13 suite and rendering checks. See [PR #6](https://github.com/kawsarwasa/luminousidealschool/pull/6) for the current commit's CI status and [operator setup](PHASE_02_OPERATORS.md) for prerequisites. Existing auth.W004 is retained. No school UAT or release claim. All later phases remain subject to the approved roadmap.
