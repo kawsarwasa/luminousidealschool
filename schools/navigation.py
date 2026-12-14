@@ -27,6 +27,8 @@ PAGES = {
 
 def menu(request):
     sections = []
+    if "M02:preview_content" in request.grants:
+        sections.append(dict(title="ওয়েবসাইট প্রকাশনা", detail="নোটিশ, অনুষ্ঠান ও তথ্য প্রকাশ", url=reverse("cms")))
     if "M10:view_admission_overview" in request.grants:
         sections.append(dict(title="ভর্তি", detail="আবেদন, যাচাই, আসন ও চূড়ান্ত ভর্তি", url=reverse("admissions")))
     if "M06:view_search_students" in request.grants:

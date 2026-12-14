@@ -3,7 +3,8 @@
 Usage: python demo.py [--check] [--port 8000]. No application database is opened.
 """
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
+from scripts.local_postgres import temporary_cluster
 from datetime import date
 import hashlib
 import json
@@ -79,7 +80,7 @@ def populate(path):
     for row in _read(folder, "04_Grantable_Permission_Registry.csv"):
         key = row["action_key"]
         decisions[key] = None
-        if row["module_code"] in {"M04", "M05", "M06", "M07", "M08", "M09", "M10", "M12", "M13"} and row["scope_kind"] == "school":
+        if row["module_code"] in {"M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M12", "M13"} and row["scope_kind"] == "school":
             decisions[key] = {"scope": "school", "privileged_mfa": True}
     path.write_text(json.dumps(dict(school_id=settings.LUMINOUS_SCHOOL_ID, decisions=decisions,
         reviewer="synthetic test fixture", review_revision="DEMO ONLY", authority_decision="Disposable database only",
@@ -137,9 +138,10 @@ def smoke(passwords):
             return client.post("/login/", {**data, "csrfmiddlewaretoken": client.cookies["luminous_demo_csrf"].value})
         raw = post(username=name, password=password).context["setup_key"]
         otp = TOTP(b32decode(raw), 6, hashes.SHA1(), 30).generate(timezone.now().timestamp()).decode()
-        if post(stage="verify", code=otp).status_code != 302:
+        result = post(stage="verify", code=otp)
+        if result.status_code != 302 or result.url != "/dashboard/":
             raise RuntimeError("MFA test failed")
-        for route in ("/office/", "/office/academics/classes/", "/office/curriculum/curriculum/",
+        for route in ("/", "/en/", "/dashboard.html", "/dashboard/", "/office/", "/office/academics/classes/", "/office/curriculum/curriculum/",
                       "/office/students/", "/office/people/teachers/", "/office/admissions/"):
             if client.get(route).status_code != 200:
                 raise RuntimeError(f"Demo check failed for {route}")
@@ -150,11 +152,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--temporary", action="store_true", help="Start a private local PostgreSQL cluster")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("Use a port between 1024 and 65535.")
     try:
-        with tempfile.TemporaryDirectory() as folder, sandbox_database() as name:
+        cluster = temporary_cluster() if args.temporary else nullcontext()
+        with cluster, tempfile.TemporaryDirectory() as folder, sandbox_database() as name:
             path = Path(folder)/"synthetic.json"
             configure(name, path)
             from django.core.management import call_command

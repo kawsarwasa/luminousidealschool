@@ -1,3 +1,5 @@
+from cms.views import desk as cms_desk
+from dashboard.views import entry as dashboard_entry
 from admissions import views as admission_views
 from students import views as student_views
 from staff import views as staff_views
@@ -15,6 +17,10 @@ def health(request):
     return JsonResponse({"status": "alive"})
 
 urlpatterns = [
+    path("office/cms/", cms_desk, name="cms"),
+    path("office/cms/<uuid:pk>/", cms_desk, name="cms_item"),
+    path("dashboard/", dashboard_entry, name="dashboard"),
+    path("dashboard.html", dashboard_entry, name="dashboard_legacy"),
     path("office/admissions/", admission_views.desk, name="admissions"),
     path("office/admissions/<uuid:pk>/new/", admission_views.apply, name="new_application"),
     path("office/admissions/<uuid:pk>/", admission_views.detail, name="application"),

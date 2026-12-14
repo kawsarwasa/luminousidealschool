@@ -54,7 +54,7 @@ class OperatorFixture(PrimaryFixture):
         code = TOTP(b32decode(raw), 6, hashes.SHA1(), 30).generate(timezone.now().timestamp()).decode()
         key = client.session.session_key
         response = client.post("/login/", {"stage": "verify", "code": code})
-        self.assertRedirects(response, "/office/")
+        self.assertRedirects(response, "/dashboard/" if "M03:dashboard_overview" in self.actions else "/office/")
         self.assertNotEqual(client.session.session_key, key)
         return code
 

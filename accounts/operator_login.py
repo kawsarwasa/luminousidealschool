@@ -29,8 +29,8 @@ def _challenge(policy, token, stage):
     user = User.objects.select_for_update().get(school_id=policy.school_id, pk=challenge.user_id)
     if user.password_changed_at and user.password_changed_at >= challenge.primary_verified_at:
         raise PermissionDenied
-    school_grants(user, policy)
-    return challenge, user
+    grants = school_grants(user, policy)
+    return challenge, user, grants
 
 
 def start(request, username, password):
@@ -38,7 +38,7 @@ def start(request, username, password):
     setup_key = None
     with transaction.atomic():
         policy = lock_policy()
-        challenge, user = _challenge(policy, token, "primary_verified")
+        challenge, user, _ = _challenge(policy, token, "primary_verified")
         factors = MfaCredential.objects.select_for_update().filter(school=user.school, user=user)
         active = list(factors.filter(status="active")[:2])
         if len(active) == 1:
@@ -73,7 +73,7 @@ def finish(request, code):
         raise PermissionDenied from None
     with transaction.atomic():
         policy = lock_policy()
-        challenge, user = _challenge(policy, token, stage)
+        challenge, user, grants = _challenge(policy, token, stage)
         enrolling = stage == "operator_setup"
         factor = MfaCredential.objects.select_for_update().filter(
             school_id=policy.school_id, user=user, pk=factor_id,
@@ -115,6 +115,7 @@ def finish(request, code):
                                       ip_address=peer, outcome="verified")
     if step is None:
         raise PermissionDenied
+    return "M03:dashboard_overview" in grants
 
 
 @transaction.atomic

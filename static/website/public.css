@@ -1,0 +1,18 @@
+.top .login-link { font-weight: 700; }
+.top .right { white-space: nowrap; }
+.top a:hover, .top a:focus-visible, .notice:hover b, .event a:hover { text-decoration: underline; }
+:lang(bn) .hero h1 { line-height: 1.18; }
+:lang(bn) .links { gap: clamp(9px,1.15vw,24px); }
+.public-article { max-width: 780px; margin: 3rem auto; padding-inline: 5%; min-height: 42vh; }
+.public-article p { line-height: 1.85; margin-block: 1em; }
+.public-article, .panel b, .reviews, .faq, .principal, footer p { overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .top .wrap { justify-content: space-between; gap: 6px; }
+  .top .right { display: block; margin-left: auto; }
+  .top .contact span + span { display: none; }
+}
+@media (max-width: 600px) {
+  .top .contact { display: none; }
+  .top .right { margin: auto; font-size: 12px; line-height: 14.5px; }
+  .top .right a { display: inline-block; padding: 0 3px; }
+}

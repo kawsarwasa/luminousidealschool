@@ -1,0 +1,16 @@
+.filters form { display:flex; gap:6px; }
+.filters button, .office-link, .logout button { display:inline-flex; align-items:center; white-space:nowrap; background:#00785f; color:white; border:0; border-radius:8px; font:inherit; padding:8px 12px; cursor:pointer; }
+.logout { margin-left:auto; }
+.logout button { color:#073b78; background:white; border:1px solid #d8e3ef; }
+.empty { margin-top:1rem; color:#53637a; }
+.usertext, .greeting h1 { overflow-wrap:anywhere; }
+.bar-col { min-width:55px; }
+.plot { overflow-x:auto; }
+.panel .list-item a { color:#06458c; }
+@media(max-width:720px) {
+  .topbar .user { display:none; }
+  .topbar .search { flex:1; min-width:0; }
+  .greeting .filters { display:flex; flex-wrap:wrap; }
+  .filters form { max-width:100%; }
+  .filters select { min-width:0; }
+}

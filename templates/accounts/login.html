@@ -11,6 +11,11 @@
   <main class="sheet">
     <a href="{% url 'website:home' %}" class="crest"><img src="{% static 'school-logo.svg' %}" alt=""> Luminous Ideal School</a>
     <h1>{% if forgot %}পাসওয়ার্ড পুনরুদ্ধার{% elif claim %}পাসওয়ার্ড সেট করুন{% elif verify %}দুই ধাপে যাচাই{% else %}স্কুল অফিসে লগইন{% endif %}</h1>
+    {% if demo and not verify %}
+    <p>ডেমো অ্যাকাউন্ট <strong>demo</strong> অথবা <strong>reviewer</strong>। যে টার্মিনাল থেকে ডেমো চালিয়েছেন, সেখানে এই সেশনের পাসওয়ার্ড পাবেন।</p>
+    {% elif unconfigured %}
+    <p role="status">এখানে স্কুলের অ্যাকাউন্ট সেটআপ হয়নি। ডেমো দেখতে প্রজেক্ট ফোল্ডারে <strong>start-demo.cmd</strong> চালিয়ে সেখানে দেখানো লিংক খুলুন।</p>
+    {% endif %}
     {% if error %}<p role="alert">{{ error }}</p>{% endif %}
     {% if sent %}
     <p role="status">অ্যাকাউন্টটি উপযুক্ত হলে যাচাইকৃত ইমেইলে কোড পাঠানো হবে।</p>
@@ -27,9 +32,12 @@
         <label>আবার লিখুন<input type="password" name="confirm" autocomplete="new-password" required></label>
       {% elif verify %}
         {% if setup_key %}
-          <p>অথেন্টিকেটর অ্যাপে এই গোপন কী একবার যোগ করুন। কাউকে দেবেন না।</p>
-          <code>{{ setup_key }}</code>
+          <p>অথেন্টিকেটর অ্যাপে নতুন অ্যাকাউন্ট যোগ করে এই QR কোড স্ক্যান করুন। তারপর অ্যাপের ছয় সংখ্যার কোড দিন।</p>
+          <img src="{{ qr }}" width="216" height="216" style="max-width:100%;height:auto;margin:auto" alt="অথেন্টিকেটর সেটআপ">
+          <details><summary>স্ক্যান করতে না পারলে গোপন কী দেখুন</summary><code>{{ setup_key }}</code></details>
+          <small>কী বা QR কোড কাউকে দেবেন না।</small>
         {% endif %}
+        {% if not setup_key %}<p>আগে যোগ করা অ্যাকাউন্ট থেকে নতুন কোড দিন। ফোনে তারিখ ও সময় স্বয়ংক্রিয় রাখুন।</p>{% endif %}
         <input type="hidden" name="stage" value="verify">
         <label>অ্যাপের ছয় সংখ্যার কোড<input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
       {% else %}

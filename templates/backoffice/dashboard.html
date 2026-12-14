@@ -1,0 +1,82 @@
+{% extends "backoffice/base.html" %}
+{% load static %}
+{% block title %}ড্যাশবোর্ড · {{ school.name_bn }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'admin/overview.css' %}"><script defer src="{% static 'admin/overview.js' %}"></script>{% endblock %}
+{% block navigation %}
+<a class="active" aria-current="page" href="{% url 'dashboard' %}"><span class="sym">{% include "backoffice/icon.html" with icon=1 %}</span>ড্যাশবোর্ড</a>
+{% for icon, item in nav %}<a href="{{ item.url }}"><span class="sym">{% include "backoffice/icon.html" %}</span>{{ item.title }}<span class="next">›</span></a>{% endfor %}
+<a href="{% url 'office' %}"><span class="sym">{% include "backoffice/icon.html" with icon=12 %}</span>স্কুল অফিস ও সেটিংস<span class="next">›</span></a>
+{% endblock %}
+{% block user_info %}{% endblock %}
+{% block toolbar %}
+{% if "M06:view_search_students" in grants %}
+<form class="search" action="{% url 'students' %}" method="get">{% include "backoffice/icon.html" with icon=15 %}
+<input type="search" id="student-search" name="q" maxlength="100" placeholder="শিক্ষার্থীর নাম বা কোড" aria-label="শিক্ষার্থী খুঁজুন"><kbd>Ctrl + K</kbd></form>
+{% endif %}
+<form method="post" action="{% url 'logout' %}" class="logout">{% csrf_token %}<button>লগআউট</button></form>
+<div class="user"><div class="avatar">{% include "backoffice/icon.html" with icon=17 %}</div><div class="usertext"><b>{{ request.user.get_username }}</b><small>{{ school.name_bn }}</small></div></div>
+{% endblock %}
+{% block content %}
+<div class="greeting">
+  <div><h1>স্বাগতম, {{ request.user.get_username }} 👋</h1>
+  <p>{{ school.name_bn }}{% if demo %} · ডেমো চলছে, শুধু নমুনা তথ্য ব্যবহার করুন{% endif %}</p></div>
+  <div class="filters">
+    {% if years %}<form method="get"><select name="year" aria-label="শিক্ষাবর্ষ">
+    {% for row in years %}<option value="{{ row.pk }}" {% if row == year %}selected{% endif %}>শিক্ষাবর্ষ · {{ row.name }}</option>{% endfor %}
+    </select><button>দেখুন</button></form>{% elif year %}<b>{{ year.name }}</b>{% endif %}
+    <a class="office-link" href="{% url 'office' %}">স্কুল অফিস ›</a>
+  </div>
+</div>
+{% if not year %}<p>চলতি শিক্ষাবর্ষ নির্ধারিত হয়নি।</p>{% endif %}
+{% if cards %}<section class="kpis" aria-label="বিদ্যালয়ের সারসংক্ষেপ">
+  {% for icon,label,n in cards %}<article class="card kpi"><div class="metric-icon">{% include "backoffice/icon.html" %}</div>
+  <div><p>{{ label }}</p><b class="value">{{ n }}</b></div></article>{% endfor %}
+</section>{% endif %}
+{% if progress %}<section class="progress-grid" aria-label="ভর্তি আবেদন">
+  {% for icon,label,n,total,percent in progress %}<article class="card progress-card">
+    <div class="metric-icon">{% include "backoffice/icon.html" %}</div><div><b>{{ label }}</b><strong class="value">{{ n }} / {{ total }}</strong></div>
+    <div class="bar-side">{% if percent != None %}{{ percent }}%{% else %}আবেদন নেই{% endif %}<div class="track"><span style="width:{{ percent|default:0 }}%"></span></div></div>
+  </article>{% endfor %}
+</section>{% endif %}
+<section class="middle">
+  {% if chart %}<article class="card panel">
+    <div class="panel-title"><h2>{% include "backoffice/icon.html" with icon=24 %} শ্রেণিভিত্তিক শিক্ষার্থী</h2><span class="date">{{ year.name }}</span></div>
+    <div class="chart-number">{{ chart.total }}</div><div class="chart-caption">বর্তমানে অধ্যয়নরত</div>
+    {% if chart.bars %}<div class="table-scroll"><div class="chart">
+      <div class="axis">{% for tick in chart.axis %}<span>{{ tick }}</span>{% endfor %}</div>
+      <div class="plot">{% for name,n,height in chart.bars %}<div class="bar-col"><b>{{ n }}</b><span style="height:{{ height }}%"></span><small>{{ name }}</small></div>{% endfor %}</div>
+    </div></div>{% else %}<p class="empty">এই শিক্ষাবর্ষে সক্রিয় ভর্তি নেই।</p>{% endif %}
+  </article>{% endif %}
+  {% if vacancies != None %}<article class="card panel">
+    <div class="panel-title"><h2>{% include "backoffice/icon.html" with icon=25 %} শাখাভিত্তিক আসন</h2></div>
+    <div class="table-scroll"><table><thead><tr><th>শ্রেণি ও শাখা</th><th>মোট</th><th>খালি</th></tr></thead><tbody>
+    {% for place,free in vacancies %}<tr><td>{{ place.grade }} · {{ place.section|default:place.medium }} {{ place.shift|default:"" }} {{ place.group|default:"" }}</td><td>{{ place.capacity }}</td><td><span class="pill">{{ free }}</span></td></tr>
+    {% empty %}<tr><td colspan="3">কোনো শাখা নেই।</td></tr>{% endfor %}</tbody></table></div>
+    <p class="chart-caption">খালি আসনে সাময়িক সংরক্ষণ অন্তর্ভুক্ত।</p>
+  </article>{% endif %}
+  <article class="card panel">
+    <div class="panel-title"><h2>{% include "backoffice/icon.html" with icon=26 %} ক্যালেন্ডার</h2><span class="mini">{{ today|date:"F Y" }}</span></div>
+    <div class="calendar-layout"><div class="calendar">
+      <b>রবি</b><b>সোম</b><b>মঙ্গল</b><b>বুধ</b><b>বৃহ</b><b>শুক্র</b><b>শনি</b>
+      {% for day in days %}<span class="{% if day == today %}selected{% elif day.month != today.month %}dim{% endif %}">{{ day.day }}</span>{% endfor %}
+    </div><div class="upcoming"><b>আজ</b><p>{{ today|date:"d F Y" }}</p>
+    {% for item in holidays %}<p><strong>{{ item.start_date|date:"d M" }}</strong>{{ item.title }}</p>{% endfor %}</div></div>
+  </article>
+</section>
+<section class="bottom">
+  <article class="card panel"><div class="panel-title"><h2>{% include "backoffice/icon.html" with icon=27 %} প্রকাশিত নোটিশ</h2></div>
+    {% for item in notices %}<div class="list-item"><i class="dot"></i><div><b><a href="{{ item.url }}">{{ item.title }}</a></b><small>{{ item.day }} {{ item.month }}</small></div></div>
+    {% empty %}<p class="empty">কোনো নোটিশ প্রকাশিত হয়নি।</p>{% endfor %}
+  </article>
+  {% if recent != None %}<article class="card panel"><div class="panel-title"><h2>{% include "backoffice/icon.html" with icon=28 %} সাম্প্রতিক ভর্তি</h2></div>
+    <div class="table-scroll"><table><thead><tr><th>নাম</th><th>শ্রেণি</th><th>তারিখ</th></tr></thead><tbody>
+    {% for row in recent %}<tr><td>{{ row.student.name_bn }}</td><td>{{ row.enrollment.class_section.grade }}</td><td>{{ row.confirmed_at|date:"d M Y" }}</td></tr>
+    {% empty %}<tr><td colspan="3">ভর্তি নিশ্চিত হয়নি।</td></tr>{% endfor %}</tbody></table></div>
+  </article>{% endif %}
+  {% if activity != None %}<article class="card panel activity">
+    <div class="panel-title"><h2>{% include "backoffice/icon.html" with icon=29 %} আমার সাম্প্রতিক কাজ</h2></div>
+    {% for label,stamp in activity %}<div class="list-item"><i class="dot"></i><b>{{ label }} হালনাগাদ</b><time>{{ stamp|date:"d M H:i" }}</time></div>
+    {% empty %}<p class="empty">এখনো কোনো কাজ রেকর্ড হয়নি।</p>{% endfor %}
+  </article>{% endif %}
+</section>
+{% endblock %}

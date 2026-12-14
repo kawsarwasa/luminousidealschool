@@ -1,3 +1,7 @@
+from urllib.parse import quote, urlencode
+
+import segno
+from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ValidationError
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
@@ -14,14 +18,20 @@ from .recovery import redeem
 def login(request):
     if request.method == "POST" and request.session.get("operator"):
         operator_login.end(request)
-    context = {}
+    context = {"demo": getattr(settings, "DEMO_MODE", False),
+               "unconfigured": settings.DEBUG and not settings.LUMINOUS_SCHOOL_ID}
     if request.method == "POST":
         try:
             if request.POST.get("stage") == "verify":
-                operator_login.finish(request, request.POST.get("code"))
-                return redirect("office")
+                dashboard = operator_login.finish(request, request.POST.get("code"))
+                return redirect("dashboard" if dashboard else "office")
             key = operator_login.start(request, request.POST.get("username"), request.POST.get("password"))
             context.update(verify=True, setup_key=key)
+            if key:
+                issuer = "Luminous Demo" if context["demo"] else "Luminous Ideal School"
+                label = quote(issuer + ":" + request.POST.get("username", "").strip(), safe=":")
+                params = urlencode({"secret": key, "issuer": issuer, "digits": 6, "period": 30})
+                context["qr"] = segno.make_qr(f"otpauth://totp/{label}?{params}").png_data_uri(scale=5)
         except (PermissionDenied, ImproperlyConfigured):
             context.update(error="যাচাই করা যায়নি। তথ্য পরীক্ষা করে আবার চেষ্টা করুন।",
                            verify=request.POST.get("stage") == "verify" and "operator_challenge" in request.session)
