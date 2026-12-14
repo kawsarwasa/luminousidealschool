@@ -72,7 +72,7 @@ def populate(path):
     from accounts.registry_review import _read
     from accounts.review import source_digest
     from academics.models import SchoolClass, Section, Shift, Subject, ClassSection, ClassSubject
-    from schools.models import AcademicYear, Medium, School, SchoolSettings
+    from schools.models import AcademicYear, Medium, School, SchoolSettings, WorkingDay
 
     folder = settings.BASE_DIR / "docs/master/permissions/STEP_00.07_R1"
     decisions = {}
@@ -107,6 +107,8 @@ def populate(path):
     year = timezone.localdate().year
     years = [AcademicYear.objects.create(school=school, name=str(y), start_date=date(y, 1, 1),
         end_date=date(y, 12, 31), status="active" if y == year else "draft") for y in (year, year+1)]
+    for day in range(7):
+        WorkingDay.objects.create(school=school, academic_year=years[0], weekday=day, is_working=day not in (4,5))
     medium = Medium.objects.create(school=school, name="বাংলা ভার্সন", code="BN_VERSION")
     SchoolSettings.objects.create(school=school, default_medium=medium)
     grade = SchoolClass.objects.create(school=school, name_bn="ষষ্ঠ", level_order=6)

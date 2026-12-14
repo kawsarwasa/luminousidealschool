@@ -75,3 +75,25 @@ class PeopleTests(AcademicFixture, TestCase):
         decision.update(target=new.pk, revision=new.updated_at.isoformat())
         self.assertEqual(second.post("/office/people/leave/", decision).status_code, 200)
         self.assertEqual(remaining(allowance), 1)
+
+    def test_qualifications_limits_and_teaching_calendar(self):
+        from schools.models import WorkingDay
+        from staff.models import Availability, Workload, Qualification
+        degree = dict(staff=Staff.objects.get().pk, degree="BSc", institution="Test", passing_year=2020)
+        self.send("employee-education", 200, **degree)
+        self.send("teacher-education", **degree)
+        self.assertEqual(Qualification.objects.count(), 1)
+        base = dict(teacher=Teacher.objects.get().pk, academic_year=self.year.pk, effective_from="2026-01-01")
+        self.send("limits", 200, **base, max_daily_periods=5, max_weekly_periods=4)
+        self.send("limits", **base, max_daily_periods=5, max_weekly_periods=25)
+        self.send("limits", 200, **base, max_daily_periods=3, max_weekly_periods=20)
+        self.assertEqual(Workload.objects.count(), 1)
+        body = dict(base, weekday=0, start_time="09:00", end_time="11:00", availability_type="available")
+        self.send("availability", 200, **body)
+        for day in range(7):
+            WorkingDay.objects.create(school=self.school, academic_year=self.year, weekday=day, is_working=day<5)
+        self.send("availability", 200, **dict(body, weekday=5))
+        self.send("availability", **body)
+        self.send("availability", 200, **dict(body, start_time="10:00", end_time="12:00"))
+        self.send("availability", **dict(body, start_time="11:00", end_time="12:00"))
+        self.assertEqual(Availability.objects.count(), 2)

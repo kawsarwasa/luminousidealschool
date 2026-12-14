@@ -83,7 +83,7 @@ class Command(BaseCommand):
                 scope, mfa = approved[key]
                 module, action = key.split(":")
                 if scope != "school" or module not in {"M04", "M05", "M06", "M07", "M08", "M09", "M10", "M12", "M13"}:
-                    raise CommandError("Initial provisioning supports school-level settings, access and academics.")
+                    raise CommandError("Unsupported module or scope for initial school provisioning.")
                 permission, _ = Permission.objects.get_or_create(module_code=module, action_code=action,
                     defaults={"scope_kind": scope, "requires_privileged_mfa": mfa})
                 if not permission.is_enabled or (permission.scope_kind, permission.requires_privileged_mfa) != (scope, mfa):

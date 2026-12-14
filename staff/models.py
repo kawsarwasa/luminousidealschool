@@ -134,3 +134,98 @@ class Assignment(Scoped):
             conflicts = conflicts.filter(effective_from__lt=self.effective_to)
         if conflicts.filter(Q(effective_to=None) | Q(effective_to__gt=self.effective_from)).exists():
             raise ValidationError("একই সময়ে এই দায়িত্ব ইতিমধ্যে বরাদ্দ আছে।")
+
+
+class Qualification(Scoped):
+    staff = ref(Staff, "কর্মী")
+    degree = label("ডিগ্রি", 160)
+    institution = label("প্রতিষ্ঠান", 200)
+    subject = models.CharField("বিষয়", max_length=160, **OPTIONAL)
+    passing_year = models.PositiveSmallIntegerField("পাসের বছর", **OPTIONAL)
+    result = models.CharField("ফলাফল", max_length=80, **OPTIONAL)
+    revision = models.PositiveBigIntegerField(default=1)
+    archived_at = models.DateTimeField(**OPTIONAL)
+    supersedes = ref("self", "আগের তথ্য", **OPTIONAL)
+
+    class Meta:
+        db_table = "staff_qualifications"
+        constraints = [tenant_key("qualifications")]
+
+    def clean(self):
+        super().clean()
+        if self.passing_year is not None and not 1 <= self.passing_year <= timezone.localdate().year:
+            raise ValidationError("পাসের বছর যাচাই করুন।")
+
+
+class TeachingPolicy(Scoped):
+    teacher = ref(Teacher, "শিক্ষক")
+    academic_year = ref("schools.AcademicYear", "শিক্ষাবর্ষ")
+    effective_from = models.DateField("কার্যকর শুরুর দিন")
+    effective_to = models.DateField("শেষের পরের দিন", **OPTIONAL)
+
+    class Meta:
+        abstract = True
+
+    def conflicts(self):
+        qs = type(self).objects.filter(teacher=self.teacher, academic_year=self.academic_year).exclude(pk=self.pk)
+        if self.effective_to:
+            qs = qs.filter(effective_from__lt=self.effective_to)
+        return qs.filter(Q(effective_to=None) | Q(effective_to__gt=self.effective_from))
+
+    def clean(self):
+        super().clean()
+        if not (self.teacher_id and self.academic_year_id and self.effective_from):
+            return
+        year = self.academic_year
+        if (year.status not in ("active","draft") or not year.start_date <= self.effective_from <= year.end_date
+                or self.effective_to and (self.effective_to <= self.effective_from
+                or self.effective_to.toordinal() > year.end_date.toordinal()+1)):
+            raise ValidationError("শিক্ষাবর্ষের মধ্যে সঠিক সময়সীমা দিন।")
+        person = self.teacher.staff
+        if person.status != "active" or not person.appointments.filter(
+                effective_from__lte=self.effective_from, effective_to=None).exists():
+            raise ValidationError("শিক্ষকের কার্যকর নিয়োগ প্রয়োজন।")
+        self.validate_schedule()
+
+
+class Workload(TeachingPolicy):
+    max_daily_periods = models.PositiveSmallIntegerField("দৈনিক সর্বোচ্চ পিরিয়ড")
+    max_weekly_periods = models.PositiveSmallIntegerField("সাপ্তাহিক সর্বোচ্চ পিরিয়ড")
+
+    class Meta:
+        db_table = "teacher_workload_policies"
+        constraints = [models.CheckConstraint(condition=Q(max_daily_periods__gt=0,
+            max_weekly_periods__gte=F("max_daily_periods"), effective_to__gt=F("effective_from")),
+            name="valid_workload_limits")]
+
+    def validate_schedule(self):
+        if self.conflicts().exists():
+            raise ValidationError("এই সময়ে শিক্ষকের পিরিয়ড সীমা ইতিমধ্যে নির্ধারিত।")
+
+
+class Availability(TeachingPolicy):
+    weekday = models.PositiveSmallIntegerField("বার", choices=list(enumerate(
+        ["সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার","রবিবার"])))
+    start_time = models.TimeField("শুরু")
+    end_time = models.TimeField("শেষ")
+    availability_type = models.CharField("ধরন", max_length=20,
+        choices=[("available","সময় আছে"),("unavailable","সময় নেই")])
+    revision = models.PositiveBigIntegerField(default=1)
+
+    class Meta:
+        db_table = "teacher_availability"
+        constraints = [models.CheckConstraint(condition=Q(weekday__lte=6, end_time__gt=F("start_time"),
+            effective_to__gt=F("effective_from")), name="valid_teacher_times")]
+
+    def validate_schedule(self):
+        from schools.models import WorkingDay
+        if self.weekday is None or not self.start_time or not self.end_time:
+            return
+        days = dict(WorkingDay.objects.filter(school_id=self.school_id, academic_year=self.academic_year)
+                    .values_list("weekday","is_working"))
+        start = self.effective_from.toordinal() + (self.weekday - self.effective_from.weekday()) % 7
+        end = self.effective_to.toordinal() if self.effective_to else self.academic_year.end_date.toordinal()+1
+        if len(days) != 7 or not days.get(self.weekday) or start >= end:
+            raise ValidationError("শিক্ষাপঞ্জি অনুযায়ী কর্মদিবস নির্বাচন করুন।")
+        if self.conflicts().filter(weekday=self.weekday, start_time__lt=self.end_time, end_time__gt=self.start_time).exists():
+            raise ValidationError("এই সময়ে শিক্ষকের অন্য সময়সীমা রয়েছে।")

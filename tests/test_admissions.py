@@ -17,7 +17,7 @@ from .test_students import StudentFixture
 
 class AdmissionFixture(StudentFixture):
     actions = sorted(set(StudentFixture.actions) | CAPTURE | CONVERT | DETAIL | VERIFY | grants(
-        "approve_application", "reject_application", "view_admission_overview", "view_seat_availability",
+        "edit_unconverted_application", "approve_application", "reject_application", "view_admission_overview", "view_seat_availability",
         "create_admission_session", "configure_session_seat_limits", "open_admission_session",
         "close_admission_session", "retry_conversion", "view_confirmed_admission"))
 
@@ -48,7 +48,7 @@ class AdmissionFixture(StudentFixture):
         self.assertContains(self.client.get(self.url), "নতুন আবেদন")
 
     def step(self, action, expected=302, client=None, **data):
-        body = dict(action=action, revision=1, fingerprint=self.app.plans.get().fingerprint,
+        body = dict(action=action, revision=self.app.revision, fingerprint=self.app.plans.get(reviewed_revision=self.app.revision).fingerprint,
                     reason="নমুনা নথি ১", operation=uuid4())
         client = client or (self.client if action in ("submit","convert") else self.second)
         result = client.post(self.url+str(self.app.pk)+"/", body | data)
@@ -61,6 +61,8 @@ class AdmissionFixture(StudentFixture):
         self.assertEqual(self.client.post(url, dict(self.body, guardian_phone="")).status_code, 200)
         self.assertFalse(Application.objects.exists())
         self.assertEqual(self.client.post(url, dict(self.body, source="ONLINE")).status_code, 302)
+        self.assertEqual(self.client.post(url, self.body).status_code, 302)
+        self.assertEqual(self.client.post(url, dict(self.body,name_en="changed")).status_code, 200)
         self.app = Application.objects.get()
         self.assertEqual(self.app.source, "MANUAL")
         self.step("submit")
@@ -98,6 +100,21 @@ class AdmissionTests(AdmissionFixture, TestCase):
         self.client.post(self.url, dict(action="finish", session=self.session.pk, revision=3))
         self.session.refresh_from_db()
         self.assertEqual(self.session.status, "finalized")
+
+    def test_return_and_revise_releases_hold_and_requires_fresh_review(self):
+        self.approved()
+        first = self.app.plans.get().fingerprint
+        self.step("return")
+        self.assertEqual(Hold.objects.get().status, "released")
+        self.step("replan", client=self.client, roll="17")
+        self.assertEqual(self.app.revision, 2)
+        self.step("convert", 200, fingerprint=first)
+        self.step("approve", 200)
+        self.step("review")
+        self.step("verify")
+        self.step("approve")
+        self.step("convert")
+        self.assertEqual(Enrollment.objects.get().roll_no, 17)
 
     def test_expired_hold_does_not_guarantee_a_seat(self):
         self.approved()

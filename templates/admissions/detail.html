@@ -14,6 +14,8 @@
 {% if app.status == "confirmed" and "M10:view_confirmed_admission" in grants %}<p>শিক্ষার্থী · {{ app.confirmation.confirmation_snapshot.code }} · রোল {{ app.confirmation.confirmation_snapshot.roll }}</p>{% endif %}
 {% if actions %}<form method="post">{% csrf_token %}
 <input type="hidden" name="operation" value="{{ operation }}"><input type="hidden" name="revision" value="{{ app.revision }}"><input type="hidden" name="fingerprint" value="{{ plan.fingerprint }}">
+{% if can_replan %}<label>সংশোধিত রোল (শুধু নতুন সংস্করণের জন্য, খালি রাখলে স্বয়ংক্রিয়)<input type="number" min="1" max="2147483647" name="roll" value="{{ plan.proposed_roll|default_if_none:'' }}"></label>{% endif %}
+{% if app.status == "approved" %}<label>ফেরত দেওয়ার কারণ (শুধু ফেরতের জন্য)<textarea maxlength="1000" name="reason"></textarea></label>{% endif %}
 {% if app.status == "under_review" or app.status == "verified" %}<label>যাচাইয়ের প্রমাণের রেফারেন্স অথবা সিদ্ধান্তের কারণ<textarea name="reason" maxlength="1000" required></textarea></label>{% endif %}
 <div>{% for key, label in actions %}<button name="action" value="{{ key }}">{{ label }}</button> {% endfor %}</div></form>{% endif %}
 {% if "M10:view_decision_history" in grants %}{% for decision in app.decisions.all %}<p>{{ decision.decided_at }} · {{ decision.remarks }}</p>{% endfor %}{% endif %}

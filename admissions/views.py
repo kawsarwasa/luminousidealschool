@@ -16,9 +16,9 @@ from schools.navigation import menu
 from students.forms import Registration
 from students.services import REGISTER
 from .models import Application, Hold, Quota, Session
-from .services import CAPTURE, CHANGES, DETAIL, accepting, save_draft, seats, transition
+from .services import CAPTURE, CHANGES, DETAIL, REPLAN, RETURN, accepting, save_draft, seats, transition
 
-STATUS = {"draft":"খসড়া", "open":"চলমান", "closed":"বন্ধ", "finalized":"সমাপ্ত", "submitted":"জমা হয়েছে",
+STATUS = {"returned":"ফেরত দেওয়া হয়েছে", "draft":"খসড়া", "open":"চলমান", "closed":"বন্ধ", "finalized":"সমাপ্ত", "submitted":"জমা হয়েছে",
           "under_review":"যাচাই চলছে", "verified":"যাচাই সম্পন্ন", "approved":"অনুমোদিত", "rejected":"প্রত্যাখ্যাত",
           "confirmed":"ভর্তি সম্পন্ন"}
 LABELS = {"submit":"জমা দিন", "review":"যাচাই শুরু করুন", "verify":"যোগ্যতা, পরিচয়, কাগজপত্র ও তথ্য যাচাই করেছি",
@@ -147,7 +147,8 @@ def detail(request, pk):
         try:
             transition(request, pk, request.POST.get("action"), request.POST.get("revision"),
                        request.POST.get("fingerprint"), request.POST.get("reason","").strip(),
-                       forms.UUIDField().clean(request.POST.get("operation")))
+                       forms.UUIDField().clean(request.POST.get("operation")),
+                       forms.IntegerField(min_value=1, max_value=2147483647, required=False).clean(request.POST.get("roll")))
             messages.success(request, "আবেদনের অবস্থা হালনাগাদ হয়েছে।")
             return redirect("application", pk)
         except ValidationError as exc:
@@ -158,6 +159,13 @@ def detail(request, pk):
         if app.status == state and required <= request.grants
         and (key not in ("review","verify","approve","reject") or request.user.pk != plan.reviewed_by_id)
         and (key != "convert" or REGISTER <= request.grants)]
-    return render(request, "admissions/detail.html", dict(title=app.application_no, menu=menu(request), app=app,
+    if (request.user.pk != plan.reviewed_by_id and RETURN <= request.grants
+            and app.status in ("approved","verified","under_review")):
+        actions.append(("return","সংশোধনের জন্য ফেরত দিন"))
+    can_replan = (request.user.pk == plan.reviewed_by_id and REPLAN <= request.grants
+                  and app.status in ("draft","submitted","returned"))
+    if can_replan:
+        actions.append(("replan","আজকের তারিখ ও রোল দিয়ে নতুন সংস্করণ করুন"))
+    return render(request, "admissions/detail.html", dict(can_replan=can_replan, title=app.application_no, menu=menu(request), app=app,
         plan=plan, actions=actions, status=STATUS.get(app.status), operation=uuid4(), error=error,
         contact=app.contacts.get(is_primary=True), grants=request.grants))

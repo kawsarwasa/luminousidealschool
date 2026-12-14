@@ -246,3 +246,10 @@ PR #5 implementation verification: 34 tests passed on PostgreSQL 16.16, browser 
 ## Phase 02 continued — operator access and configuration
 
 Added protected operator screens, reviewed initial provisioning, MFA enrollment, session lifecycle, private recovery, controlled role management, school configuration and transactional history. Added seven migrations across accounts and schools, PostgreSQL tenant/history guards and standalone regression tests. Original root HTML and assets are unchanged. See [progress](DEVELOPMENT_PROGRESS.md) and [setup](PHASE_02_OPERATORS.md) for remaining work and external prerequisites.
+
+## 2026-12-14 — Academic structure, people and manual admission
+
+- Added school-scoped academic masters, annual mapping, M04 period defaults, academic grant references and versioned curriculum and syllabus review.
+- Added staff records, qualifications, appointments, teaching schedules and limits, subject assignment and leave decisions. Added student and guardian registration, exact subject matching and permanent roll reservations.
+- Added manual admission sessions, capacity, application snapshots, separate approval and confirmation, re-review, seat expiry and transactional conversion. Added a disposable local MFA demo and [walkthrough](ACADEMICS_AND_ENROLLMENT.md).
+- No institutional authorization, personal school records or deployment included. Protected reference designs remain unchanged.

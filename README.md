@@ -2,6 +2,10 @@
 
 A Django modular monolith for one institution. The approved development sequence is in `docs/master/School_Management_Master_Plan.md`; the current layout is in `docs/master/ARCHITECTURE_V1.1_ROOT_LAYOUT.md`.
 
+## Try the school office locally
+
+With a local PostgreSQL development role that can create a temporary database, run `python demo.py --check` and then `python demo.py`. The demo creates two temporary operators and sample academic data. See [PowerShell setup, walkthrough and roadmap status](docs/progress/ACADEMICS_AND_ENROLLMENT.md) for the prerequisites, independent review flow and remaining work.
+
 ## Development
 
 Use Python 3.13 and PostgreSQL 16. Create an isolated database and a database user with access to it. Create a virtual environment, install `pip install -r requirements.txt`, and export the variables listed in `.env.example`. Generate the local secret with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. Keep real credentials out of Git.

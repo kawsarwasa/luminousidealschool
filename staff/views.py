@@ -14,11 +14,13 @@ from hr.models import Appointment, Department, Designation, EmploymentType, Enti
 from hr.services import count_dates, decide_leave, remaining
 from schools.models import Medium
 from schools.navigation import menu
-from .models import Assignment, Employee, Expertise, Staff, StaffSequence, Teacher, TeacherMedium
+from .models import Availability, Qualification, Workload, Assignment, Employee, Expertise, Staff, StaffSequence, Teacher, TeacherMedium
 
 
 IDENTITY = ("name_bn","name_en","joining_date","designation","employment_type","phone","email","address","dob","nid")
 # Resource name, model, read permission, write permission, explicitly editable attributes.
+QUALIFICATIONS = ("staff","degree","institution","subject","passing_year","result")
+SCHEDULE = ("teacher","academic_year","effective_from","effective_to")
 PAGES = {
     "departments": ("বিভাগ", Department, "M09:manage_departments", "M09:manage_departments", ("name","description")),
     "employment": ("নিয়োগের ধরন", EmploymentType, "M09:manage_employment_types", "M09:manage_employment_types", ("name","description")),
@@ -28,6 +30,14 @@ PAGES = {
     "subjects": ("দক্ষতা", Expertise, "M07:view_teacher_expertise", "M07:assign_subject_expertise", ("teacher","subject")),
     "assignments": ("পাঠদানের দায়িত্ব", Assignment, "M07:view_assigned_classes_subjects", "M07:assign_teacher_to_class_subject",
                     ("teacher","class_section","class_subject","effective_from","effective_to")),
+    "teacher-education": ("শিক্ষকের শিক্ষা", Qualification, "M07:manage_educational_qualifications",
+                          "M07:add_educational_qualification", QUALIFICATIONS),
+    "employee-education": ("কর্মচারীর শিক্ষা", Qualification, "M08:manage_qualifications",
+                           "M08:add_qualification", QUALIFICATIONS),
+    "availability": ("শিক্ষকের সময়", Availability, "M07:manage_availability_schedule",
+                     "M07:configure_teacher_availability", SCHEDULE+("weekday","start_time","end_time","availability_type")),
+    "limits": ("পিরিয়ড সীমা", Workload, "M07:view_teacher_workload",
+               "M07:configure_teacher_workload_limits", SCHEDULE+("max_daily_periods","max_weekly_periods")),
     "appointments": ("নিয়োগ", Appointment, "M09:view_staff_appointments", "", ("staff","designation","employment_type","effective_from")),
     "types": ("ছুটির ধরন", LeaveType, "M09:manage_leave_types", "M09:manage_leave_types", ("name","applicable_staff_type","day_count_policy")),
     "allowance": ("প্রাপ্য ছুটি", Entitlement, "M09:view_leave_entitlements", "M09:set_leave_entitlement",
@@ -67,7 +77,8 @@ def save_record(request, form, grant):
         count_dates(obj)
     obj.full_clean()
     obj.save()
-    event = {Assignment: "TeacherAssignmentChanged", Entitlement: "LeaveEntitlementChanged"}.get(type(obj))
+    event = {Availability: "TeacherAvailabilityChanged", Workload: "TeacherWorkloadPolicyChanged",
+             Assignment: "TeacherAssignmentChanged", Entitlement: "LeaveEntitlementChanged"}.get(type(obj))
     trace(request, grant, obj, form.changed_data, event)
 
 
@@ -93,6 +104,10 @@ def people(request, page):
         if query:
             rows = rows.filter(Q(staff_code__icontains=query) | Q(name_bn__icontains=query) | Q(name_en__icontains=query))
         display = ("staff_code", "name_bn", "name_en", "designation")
+    if model == Qualification:
+        kind = page.split("-")[0]
+        filters["staff"] = {"staff_type": kind}
+        rows = rows.filter(staff__staff_type=kind, archived_at=None).select_related("staff")
     if model == Leave:
         display = ("staff", "leave_type", "start_date", "end_date", "status", "counted_days")
         rows = rows.select_related("staff", "leave_type")

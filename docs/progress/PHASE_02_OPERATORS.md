@@ -48,7 +48,7 @@ A scope correction or a change to the mandatory classification requires a reconc
 | school_id, review_sha256 | Same deployment UUID and exact pinned review digest |
 | approval_reference | Evidence of the authorized initial deployment plan |
 | identity | School identity fields from the README preflight, including name_bn and address. Preserve EIIN as text. |
-| operators | Array of approved entries. Each has username, role, email, verification_reference and actions. Use distinct verified addresses and distinct initial role names. The actions array contains only the specifically approved school-level M04/M05 keys for that role. |
+| operators | Array of approved entries. Each has username, role, email, verification_reference and actions. Use distinct verified addresses and distinct initial role names. The actions array contains only the specifically approved school-level M04–M10, M12 or M13 keys for that role. |
 
 Each initial role gets only those actions, with no delegation. Provide distinct responsible operators for authoring and independent review. The history page requires read_configuration_history. An authorized reviewer needs the corresponding source read, review_configuration and approve_configuration. Applying requires apply_configuration. Review alone cannot apply. Use the registry for exact action keys and each additional operation. Never grant all actions to make a missing page appear.
 
