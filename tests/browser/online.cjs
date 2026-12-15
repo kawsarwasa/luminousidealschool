@@ -14,7 +14,9 @@ async function checkAdmission(browser) {
   const exited = once(server, "exit");
   const lines = createInterface({ input: server.stdout });
   let ready = false;
+  let password;
   lines.on("line", line => {
+    if (line.startsWith("demo   ")) password = line.slice(7).trim();
     if (line.startsWith("DEMO ONLY | " + root + "/login/")) ready = true;
   });
   const context = await browser.newContext({viewport: {width:390,height:844}});
@@ -31,6 +33,16 @@ async function checkAdmission(browser) {
       await delay(500);
     }
     assert.ok(ready && server.exitCode === null && page.url() === root + "/", "Demo failed to start");
+    assert.ok(password, "Temporary password missing");
+    await page.locator(".login-link").click();
+    await page.fill("[name=username]", "demo");
+    await page.fill("[name=password]", password);
+    password = undefined;
+    await page.click("form button");
+    await page.waitForURL(root + "/dashboard/");
+    await page.click(".logout button");
+    await page.waitForURL(root + "/login/");
+    await page.goto(root + "/");
     await page.locator("#admissions a.btn").click();
     await page.locator("a[href*='/admission/apply/']").click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false);

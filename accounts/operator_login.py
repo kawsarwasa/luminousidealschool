@@ -1,4 +1,4 @@
-"""Two-step operator sign-in. Only the final transaction issues operator access."""
+"""Operator sign-in. Only the final transaction issues operator access."""
 from base64 import b32encode
 from datetime import timedelta
 from ipaddress import ip_address
@@ -10,7 +10,7 @@ from django.db import transaction
 from django.middleware.csrf import rotate_token
 from django.utils import timezone
 
-from .access import lock_policy, school_grants, session_hash
+from .access import demo_password_users, lock_policy, school_grants, session_hash
 from .mfa import _keyring, _matching_step, seal_totp_seed
 from .models import (AuthenticationChallenge, CriticalEvent, LoginEvent, MfaCredential,
                      User, UserSession)
@@ -33,12 +33,39 @@ def _challenge(policy, token, stage):
     return challenge, user, grants
 
 
+def _issue_session(request, challenge, user, policy, factor, peer, now):
+    challenge.consumed_at, challenge.stage = now, "consumed"
+    challenge.save(update_fields=["consumed_at", "stage", "updated_at"])
+    request.session.flush()
+    request.session.create()
+    request.session["operator"] = True
+    request.session.set_expiry(43200)
+    rotate_token(request)
+    UserSession.objects.create(
+        school=user.school, user=user, session_key_hash=session_hash(request.session.session_key),
+        authenticated_at=now, last_activity_at=now, expires_at=now + timedelta(hours=12),
+        verified_security_revision=policy.authorization_revision, mfa_credential=factor,
+        mfa_verified_at=now if factor is not None else None, last_reverified_at=now,
+    )
+    user.last_login = now
+    user.save(update_fields=["last_login", "updated_at"])
+    LoginEvent.objects.create(school=user.school, user=user, event_type="login", occurred_at=now,
+                              ip_address=peer, outcome="verified")
+
+
 def start(request, username, password):
+    """Return a setup key and an optional immediate destination for the local demo."""
     token = begin_password_verification(username=username, password=password, peer_address=request.META["REMOTE_ADDR"])
     setup_key = None
     with transaction.atomic():
         policy = lock_policy()
-        challenge, user, _ = _challenge(policy, token, "primary_verified")
+        challenge, user, grants = _challenge(policy, token, "primary_verified")
+        demo_ids = demo_password_users(request)
+        if demo_ids:
+            if user.pk not in demo_ids or user.mfa_required:
+                raise PermissionDenied
+            _issue_session(request, challenge, user, policy, None, request.META["REMOTE_ADDR"], timezone.now())
+            return None, "dashboard" if "M03:dashboard_overview" in grants else "office"
         factors = MfaCredential.objects.select_for_update().filter(school=user.school, user=user)
         active = list(factors.filter(status="active")[:2])
         if len(active) == 1:
@@ -61,7 +88,7 @@ def start(request, username, password):
         request.session["operator_challenge"] = _keyring().encrypt(
             f"{token}:{factor.pk}:{challenge.stage}".encode()).decode("ascii")
         request.session.set_expiry(300)
-    return setup_key
+    return setup_key, None
 
 
 def finish(request, code):
@@ -96,23 +123,7 @@ def finish(request, code):
                                              object_type="mfa_credential", object_id=factor.pk)
             factor.last_accepted_step = step
             factor.save()
-            challenge.consumed_at, challenge.stage = now, "consumed"
-            challenge.save(update_fields=["consumed_at", "stage", "updated_at"])
-            request.session.flush()
-            request.session.create()
-            request.session["operator"] = True
-            request.session.set_expiry(43200)
-            rotate_token(request)
-            UserSession.objects.create(
-                school=user.school, user=user, session_key_hash=session_hash(request.session.session_key),
-                authenticated_at=now, last_activity_at=now, expires_at=now + timedelta(hours=12),
-                verified_security_revision=policy.authorization_revision, mfa_credential=factor,
-                mfa_verified_at=now, last_reverified_at=now,
-            )
-            user.last_login = now
-            user.save(update_fields=["last_login", "updated_at"])
-            LoginEvent.objects.create(school=user.school, user=user, event_type="login", occurred_at=now,
-                                      ip_address=peer, outcome="verified")
+            _issue_session(request, challenge, user, policy, factor, peer, now)
     if step is None:
         raise PermissionDenied
     return "M03:dashboard_overview" in grants

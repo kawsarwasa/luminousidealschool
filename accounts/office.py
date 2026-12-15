@@ -12,7 +12,7 @@ from django.views.decorators.http import require_http_methods
 
 from schools.models import OutboxEvent
 from schools.navigation import ACCOUNT_PAGES, menu
-from .access import operator, require
+from .access import operator, require, session_proof
 from .models import CriticalEvent, LoginEvent, Permission, Role, User, UserSession
 
 
@@ -62,10 +62,11 @@ def write_role(request, role, form):
     return True
 
 
-def active_sessions(school):
+def active_sessions(request):
+    school = request.school
     now = timezone.now()
-    return UserSession.objects.filter(school=school, user__school=school, user__is_active=True, revoked_at=None,
-        expires_at__gt=now, last_activity_at__gt=now-timedelta(minutes=30), mfa_credential__status="active",
+    return UserSession.objects.filter(session_proof(request), school=school, user__school=school, user__is_active=True, revoked_at=None,
+        expires_at__gt=now, last_activity_at__gt=now-timedelta(minutes=30), last_reverified_at__isnull=False,
         verified_security_revision=school.schoolsecuritypolicy_set.get().authorization_revision)
 
 
@@ -113,7 +114,7 @@ def directory(request, page):
         if search:
             rows = rows.filter(user__username__icontains=search)
     else:
-        rows = active_sessions(school)
+        rows = active_sessions(request)
         if request.method == "POST":
             require(request, "M05:revoke_authorized_session", critical=True)
             try:

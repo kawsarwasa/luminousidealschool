@@ -2,8 +2,10 @@
 from datetime import timedelta
 from functools import wraps
 
+from django.conf import settings
 from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from django.db import connection, transaction
+from django.db.models import F, Q
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 from django.views.decorators.cache import never_cache
@@ -54,6 +56,27 @@ def require(request, *actions, critical=False):
         raise PermissionDenied
 
 
+def demo_password_users(request):
+    """Only demo.py supplies the IDs of its newly created, disposable users."""
+    db = connection.settings_dict
+    if (settings.DEBUG and getattr(settings, "DEMO_MODE", False)
+            and request.META.get("REMOTE_ADDR") in ("127.0.0.1", "::1")
+            and db["HOST"] in ("127.0.0.1", "::1")
+            and db["NAME"].startswith("luminous_demo_")
+            and db["NAME"] == getattr(settings, "DEMO_PASSWORD_DATABASE", None)):
+        return getattr(settings, "DEMO_PASSWORD_USERS", ())
+    return ()
+
+
+def session_proof(request):
+    demo_ids = demo_password_users(request)
+    if demo_ids:
+        return Q(user_id__in=demo_ids, user__mfa_required=False,
+                 mfa_credential__isnull=True, mfa_verified_at__isnull=True)
+    return Q(mfa_credential__school_id=F("school_id"), mfa_credential__user_id=F("user_id"),
+             mfa_credential__status="active", mfa_credential__revoked_at=None, mfa_verified_at__isnull=False)
+
+
 def operator(view):
     """Hold the policy lock through the owner's transaction, including any write."""
     @wraps(view)
@@ -65,13 +88,13 @@ def operator(view):
         policy = lock_policy()
         now = timezone.now()
         session = UserSession.objects.select_for_update(of=("self",)).filter(
+            session_proof(request),
             school_id=policy.school_id, session_key_hash=session_hash(request.session.session_key),
             expires_at__gt=now, revoked_at=None, last_activity_at__gt=now - timedelta(minutes=30),
             authenticated_at__gt=now - timedelta(hours=12), verified_security_revision=policy.authorization_revision,
-            mfa_credential__school_id=policy.school_id, mfa_credential__status="active",
-            mfa_credential__revoked_at=None, mfa_verified_at__isnull=False, last_reverified_at__isnull=False,
+            last_reverified_at__isnull=False,
         ).first()
-        if not session or session.mfa_credential.user_id != session.user_id:
+        if not session:
             raise PermissionDenied
         user = User.objects.select_for_update().get(pk=session.user_id, school_id=policy.school_id)
         if user.password_changed_at and user.password_changed_at >= session.authenticated_at:
